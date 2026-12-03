@@ -24,6 +24,7 @@ let lastReplySource = '';
 let memoryType = 'facts';
 let searchTimer;
 let historyRequest = 0;
+let noticeTimer;
 
 async function request(path, { body, timeout = 2400 } = {}) {
   const options = { signal: AbortSignal.timeout(timeout) };
@@ -126,8 +127,11 @@ function render(next) {
 }
 
 function inform(text) {
-  element('stage-message').textContent = text;
-  element('stage-bubble').hidden = false;
+  const notice = element('stage-notice');
+  notice.textContent = text;
+  notice.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, 4000);
 }
 
 function pressKey(key) {

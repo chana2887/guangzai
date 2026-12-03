@@ -26,6 +26,8 @@ export class Display {
     this.videos = videos;
     this.activeVideo = null;
     this.loadingVideo = null;
+    this.outgoingVideo = null;
+    this.crossfade = null;
     this.form = form;
     this.decor = decor;
     this.roomImages = { scene: sceneArt, lamp: lampArt, books: booksArt };
@@ -45,14 +47,8 @@ export class Display {
     for (const video of videos) {
       video.addEventListener('playing', () => {
         if (video !== this.loadingVideo || video.currentSrc !== video.src) return;
-        if (this.activeVideo) {
-          this.activeVideo.hidden = true;
-          this.activeVideo.pause();
-        }
-        this.activeVideo = video;
         this.loadingVideo = null;
-        video.hidden = false;
-        character.hidden = true;
+        this.present(video);
       });
       video.addEventListener('error', () => {
         if (video.error && (video === this.loadingVideo ||
@@ -115,6 +111,34 @@ export class Display {
     this.show(this.scene.state, this.scene.direction);
   }
 
+  present(video) {
+    this.outgoingVideo = this.activeVideo;
+    this.outgoingVideo?.pause();
+    this.outgoingVideo?.classList.remove('is-front');
+    this.activeVideo = video;
+    video.classList.add('is-front');
+    video.hidden = false;
+    this.character.hidden = true;
+    if (!this.outgoingVideo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.finishTransition();
+      return;
+    }
+    this.crossfade = video.animate({ opacity: [0, 1] }, { duration: 140, easing: 'ease-out' });
+    this.crossfade.onfinish = () => this.finishTransition();
+  }
+
+  finishTransition() {
+    if (this.crossfade) {
+      this.crossfade.onfinish = null;
+      this.crossfade.cancel();
+      this.crossfade = null;
+    }
+    if (this.outgoingVideo) {
+      this.outgoingVideo.hidden = true;
+      this.outgoingVideo = null;
+    }
+  }
+
   play(clip, loop) {
     const filename = clip || '';
     if (filename === this.source) {
@@ -122,6 +146,7 @@ export class Display {
       if (video) video.loop = loop;
       return;
     }
+    this.finishTransition();
     this.loadingVideo?.pause();
     this.loadingVideo = null;
     this.source = filename;
@@ -129,6 +154,7 @@ export class Display {
       for (const video of this.videos) {
         video.pause();
         video.hidden = true;
+        video.classList.remove('is-front');
         video.removeAttribute('src');
         video.load();
       }
