@@ -172,6 +172,8 @@ h2 { font-size: 1rem; }
   inset: 0;
 }
 .pet-clip.is-front { z-index: 1; }
+/* Keep the incoming video in the viewport so the browser can paint its first frame. */
+.pet-clip.is-loading { z-index: -1; }
 #scene-decor {
   display: none;
   position: absolute;

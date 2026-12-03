@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { Display } from '../public/js/display.js';
+
+class Video extends EventTarget {
+  hidden = true;
+  paused = true;
+  readyState = 4;
+  ended = false;
+  classList = { add() {}, remove() {} };
+  frame = null;
+
+  async play() { this.paused = false; }
+
+  pause() {
+    this.paused = true;
+    this.dispatchEvent(new Event('pause'));
+  }
+
+  requestVideoFrameCallback(callback) {
+    this.frame = callback;
+    return 1;
+  }
+
+  cancelVideoFrameCallback() { this.frame = null; }
+}
+
+function fixture() {
+  globalThis.document = new EventTarget();
+  globalThis.document.hidden = false;
+  globalThis.window = new EventTarget();
+  globalThis.window.matchMedia = () => ({ matches: true });
+  globalThis.IntersectionObserver = class { observe() {} };
+  const optics = new EventTarget();
+  optics.style = { setProperty() {} };
+  const form = new EventTarget();
+  form.elements = Object.assign([], {
+    flipX: {}, flipY: {}, rotation: { value: 0 },
+    x: { value: 0 }, y: { value: 0 }, scale: { value: 100 },
+  });
+  const character = { hidden: false };
+  const videos = [new Video(), new Video()];
+  const display = new Display({
+    optics, character, videos, form, decor: { dataset: {} },
+    sceneArt: new EventTarget(), lampArt: new EventTarget(), booksArt: new EventTarget(),
+  });
+  display.updateRoom = () => {};
+  display.clips = { idle: 'idle.mp4', play: 'play.mp4', sleep: 'sleep.mp4' };
+  return { display, character, videos };
+}
+
+async function firstFrame(video) {
+  await Promise.resolve();
+  video.frame();
+}
+
+test('keeps a still or the outgoing video until the first usable frame', async () => {
+  const { display, character, videos: [idle, action] } = fixture();
+  display.show('idle');
+  assert.equal(character.hidden, false);
+  await firstFrame(idle);
+  assert.equal(character.hidden, true);
+
+  display.show('play');
+  assert.equal(idle.hidden, false);
+  assert.equal(idle.paused, false);
+  await firstFrame(action);
+  assert.equal(action.hidden, false);
+  assert.equal(idle.hidden, true);
+  assert.equal(display.activeVideo, action);
+});
+
+test('restores the still on an unexpected pause and resumes when a frame arrives', async () => {
+  const { display, character, videos: [idle] } = fixture();
+  display.show('idle');
+  await firstFrame(idle);
+  idle.pause();
+  assert.equal(character.hidden, false);
+  assert.equal(display.activeVideo, null);
+  await firstFrame(idle);
+  assert.equal(character.hidden, true);
+  assert.equal(display.activeVideo, idle);
+});
+
+test('a superseded frame cannot replace the current still during rapid switching', async () => {
+  const { display, character, videos: [video] } = fixture();
+  display.show('idle');
+  await Promise.resolve();
+  const staleFrame = video.frame;
+
+  display.show('play');
+  staleFrame();
+  assert.equal(character.hidden, false);
+  await firstFrame(video);
+  assert.equal(display.activeVideo.src, '/animations/play.mp4');
+});
+
+test('retains the final pose on a normal end without replaying the animation', async () => {
+  const { display, character, videos: [sleep] } = fixture();
+  display.show('sleep');
+  await firstFrame(sleep);
+  sleep.ended = true;
+  sleep.pause();
+  assert.equal(display.activeVideo, sleep);
+  assert.equal(character.hidden, true);
+});
+
+test('a video with no first frame times out to the still instead of covering it', async () => {
+  const { display, character, videos: [video] } = fixture();
+  display.show('idle');
+  await new Promise((resolve) => setTimeout(resolve, 3100));
+  assert.equal(character.hidden, false);
+  assert.equal(video.hidden, true);
+  assert.equal(video.paused, true);
+});

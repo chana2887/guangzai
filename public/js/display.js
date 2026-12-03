@@ -1,5 +1,6 @@
 const OPTICS_KEY = 'guangzai.optics.v1';
 const ANIMATIONS = '/animations/manifest.json';
+const FRAME_TIMEOUT_MS = 3000;
 const LOOPING = new Set(['idle', 'focus', 'bored', 'think']);
 const IDLE_MOTIONS = {
   idle_glance: 'idle', idle_lean: 'idle', idle_hop: 'idle',
@@ -25,9 +26,10 @@ export class Display {
     this.character = character;
     this.videos = videos;
     this.activeVideo = null;
-    this.loadingVideo = null;
+    this.loading = null;
     this.outgoingVideo = null;
     this.crossfade = null;
+    this.lastRetryAt = -Infinity;
     this.form = form;
     this.decor = decor;
     this.roomImages = { scene: sceneArt, lamp: lampArt, books: booksArt };
@@ -44,15 +46,33 @@ export class Display {
     window.addEventListener('storage', (event) => {
       if (event.key === OPTICS_KEY && event.newValue) this.loadOptics();
     });
+    const resume = () => {
+      if (document.hidden) return;
+      this.lastRetryAt = -Infinity;
+      if (this.activeVideo?.paused && !this.activeVideo.ended) this.recover(this.activeVideo);
+      if (this.activeVideo || this.loading) return;
+      this.show(this.scene.state, this.scene.direction);
+    };
+    document.addEventListener('visibilitychange', resume);
+    optics.addEventListener('pointerdown', resume);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) resume();
+    });
+    observer.observe(optics);
     for (const video of videos) {
-      video.addEventListener('playing', () => {
-        if (video !== this.loadingVideo || video.currentSrc !== video.src) return;
-        this.loadingVideo = null;
-        this.present(video);
+      video.addEventListener('pause', () => {
+        if (video.paused && !video.ended) this.recover(video);
+      });
+      video.addEventListener('waiting', () => {
+        if (video.readyState < 2) this.recover(video);
       });
       video.addEventListener('error', () => {
-        if (video.error && (video === this.loadingVideo ||
-            (!this.loadingVideo && video === this.activeVideo))) this.fallback(this.source);
+        if (!video.error) return;
+        if (video === this.loading?.video) this.fallback(this.loading.clip);
+        else if (video === this.activeVideo) {
+          this.clearActive();
+          if (!this.loading) this.fallback(this.source);
+        }
       });
     }
     for (const image of Object.values(this.roomImages)) {
@@ -113,11 +133,11 @@ export class Display {
 
   present(video) {
     this.outgoingVideo = this.activeVideo;
+    this.activeVideo = video;
     this.outgoingVideo?.pause();
     this.outgoingVideo?.classList.remove('is-front');
-    this.activeVideo = video;
+    video.classList.remove('is-loading');
     video.classList.add('is-front');
-    video.hidden = false;
     this.character.hidden = true;
     if (!this.outgoingVideo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.finishTransition();
@@ -139,37 +159,85 @@ export class Display {
     }
   }
 
+  clearActive() {
+    this.finishTransition();
+    const video = this.activeVideo;
+    this.activeVideo = null;
+    this.character.hidden = false;
+    if (video) {
+      video.hidden = true;
+      video.classList.remove('is-front');
+      video.pause();
+    }
+  }
+
+  recover(video) {
+    if (video !== this.activeVideo) return;
+    this.clearActive();
+    const now = performance.now();
+    if (this.loading || document.hidden || now - this.lastRetryAt < FRAME_TIMEOUT_MS) return;
+    this.lastRetryAt = now;
+    this.show(this.scene.state, this.scene.direction);
+  }
+
+  clearLoading() {
+    const loading = this.loading;
+    this.loading = null;
+    if (!loading) return;
+    clearTimeout(loading.timeout);
+    if (loading.frame !== undefined) loading.video.cancelVideoFrameCallback(loading.frame);
+    loading.video.classList.remove('is-loading');
+    loading.video.hidden = true;
+    loading.video.pause();
+  }
+
   play(clip, loop) {
     const filename = clip || '';
-    if (filename === this.source) {
-      const video = this.loadingVideo || this.activeVideo;
-      if (video) video.loop = loop;
+    const current = this.loading?.video || this.activeVideo;
+    if (filename === this.source && current) {
+      current.loop = loop;
       return;
     }
+    if (filename !== this.source) this.lastRetryAt = -Infinity;
     this.finishTransition();
-    this.loadingVideo?.pause();
-    this.loadingVideo = null;
+    this.clearLoading();
     this.source = filename;
     if (!clip) {
-      for (const video of this.videos) {
-        video.pause();
-        video.hidden = true;
-        video.classList.remove('is-front');
-        video.removeAttribute('src');
-        video.load();
-      }
-      this.activeVideo = null;
-      this.character.hidden = false;
+      this.clearActive();
       return;
     }
-    const url = `/animations/${clip}`;
     const video = this.videos.find((item) => item !== this.activeVideo);
-    this.loadingVideo = video;
+    const loading = { video, clip };
+    this.loading = loading;
+    loading.timeout = setTimeout(() => {
+      if (this.loading !== loading) return;
+      this.clearLoading();
+      this.clearActive();
+    }, FRAME_TIMEOUT_MS);
+    video.classList.add('is-loading');
+    video.hidden = false;
     video.loop = loop;
-    video.src = url;
-    video.play().catch((error) => {
-      if (error.name === 'AbortError' || this.loadingVideo !== video || this.source !== clip) return;
-      this.fallback(clip);
+    video.src = `/animations/${clip}`;
+    video.play().then(() => {
+      if (this.loading !== loading) return;
+      const frameReady = () => {
+        if (this.loading !== loading || video.paused || video.readyState < 2) return;
+        clearTimeout(loading.timeout);
+        this.loading = null;
+        this.present(video);
+      };
+      if (video.requestVideoFrameCallback) {
+        loading.frame = video.requestVideoFrameCallback(frameReady);
+      } else {
+        frameReady();
+      }
+    }).catch((error) => {
+      if (this.loading !== loading) return;
+      if (error.name === 'NotSupportedError') this.fallback(clip);
+      else {
+        this.clearLoading();
+        this.clearActive();
+      }
     });
   }
 
