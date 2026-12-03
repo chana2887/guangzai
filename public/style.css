@@ -68,8 +68,7 @@ h2 { font-size: 1rem; }
   isolation: isolate;
   min-width: 0;
   overflow: hidden;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #d6e1d6;
+  background: #000;
   border-radius: 24px;
   container-type: size;
   height: max(365px, min(69dvh, 680px));
@@ -94,26 +93,38 @@ h2 { font-size: 1rem; }
   background: #548a61;
 }
 .stage-message {
-  z-index: 2;
-  bottom: 4%;
-  max-width: 90%;
-  max-height: 60%;
+  min-height: 0;
   overflow-y: auto;
-  padding: .6em 1em;
-  border: 1px solid #b9d4be;
-  border-radius: 16px;
-  font-size: clamp(.94rem, 3.2cqmin, 1.65rem);
+  padding: .65em .9em;
+  border: 1px solid #d3e2ed;
+  border-radius: 12px;
+  color: #192b41;
+  font-size: clamp(.9rem, 3.2cqmin, 1.55rem);
   line-height: 1.45;
-  text-align: center;
   overflow-wrap: anywhere;
-  background: #f5faf3;
-  box-shadow: 0 8px 26px #21473014;
+  background: #eff7ff;
+  box-shadow: 0 3px 16px #a3cdff28;
+}
+.stage-hud {
+  position: absolute;
+  inset: clamp(10px, 4cqh, 28px) clamp(12px, 4cqw, 40px) auto auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  width: min(39cqw, 33rem);
+  max-height: 43cqh;
+}
+.stage-hud > :not([hidden]) { position: static; }
+@container (max-aspect-ratio: 4 / 5) {
+  .stage-hud { width: min(78cqw, 24rem); max-height: 32cqh; }
 }
 #stage-message, #growth-rewards { white-space: pre-line; }
 #stage-choices {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: .3em;
   margin: .45em 0 0;
   padding: 0;
@@ -149,26 +160,12 @@ h2 { font-size: 1rem; }
   transform: translate(var(--move-x, 0%), var(--move-y, 0%)) rotate(var(--rotation, 0deg))
     scale(var(--scale-x, 1), var(--scale-y, 1));
 }
-#clip {
+.pet-clip {
   width: 100%;
   height: 100%;
   object-fit: contain;
   position: absolute;
   inset: 0;
-  filter: brightness(1.048);
-  transition: translate .2s ease, scale .2s ease;
-}
-.optics:not(.choosing):has(.stage-message:not([hidden])) #clip { translate: 0 -4cqh; }
-.optics.choosing #clip { translate: 0 -7cqh; }
-@container (max-height: 400px) {
-  .optics.choosing #clip { scale: .9; translate: 0 -8.5cqh; }
-}
-@container (max-aspect-ratio: 3 / 4) {
-  .stage-message { top: calc(50% + min(29cqw, 29cqh)); bottom: auto; }
-  .optics.choosing #clip { translate: 0 -5cqh; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #clip { transition: none; }
 }
 #scene-decor { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 #scene-decor[data-room=study] { display: block; }
@@ -270,11 +267,11 @@ dialog::backdrop { background: #0a1526aa; }
 #optics-form { display: grid; gap: 9px; margin-top: 12px; }
 #optics-form label { display: flex; gap: 12px; align-items: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.projection, .projection body { background: #fff; overflow: hidden; }
+.projection, .projection body { background: #000; overflow: hidden; }
 .projection .console { display: none !important; }
 .projection .shell { display: block; max-width: none; padding: 0; }
 .projection .display-column { display: block; }
-.projection .stage { width: 100vw; height: 100dvh; background: #fff; box-shadow: none; border-radius: 0; cursor: none; }
+.projection .stage { width: 100vw; height: 100dvh; border-radius: 0; cursor: none; }
 @media (max-width: 720px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .stage { height: max(245px, min(48dvh, 445px)); }

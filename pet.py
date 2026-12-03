@@ -281,7 +281,7 @@ class Pet:
         if now - self.cooldowns.get(action, -100) < COOLDOWNS[action]:
             return False, "", "等我缓一缓。"
         if self.mode == "sleep" and action not in {"sleep", "focus"}:
-            return False, "", "小黑正在睡觉，叫醒它就能继续玩。"
+            return False, "", "小白狐正在睡觉，叫醒它就能继续玩。"
         if self.focus_phase == "work" and action not in {"sleep", "focus"}:
             return False, "", "我陪你自习呢，休息了再玩。"
         if action == "feed" and self.fullness >= 96:

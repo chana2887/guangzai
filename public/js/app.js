@@ -3,7 +3,7 @@ import { Display } from './display.js';
 const element = (id) => document.getElementById(id);
 const display = new Display({
   optics: element('optics'), character: element('character'),
-  video: element('clip'), form: element('optics-form'),
+  videos: [...document.querySelectorAll('video.pet-clip')], form: element('optics-form'),
   decor: element('scene-decor'),
   sceneArt: element('scene-art'), lampArt: element('lamp-art'), booksArt: element('books-art'),
 });
@@ -83,7 +83,6 @@ function render(next) {
     renderedMenuRevision = menu.revision;
     const choices = element('stage-choices');
     choices.hidden = !menu.choices.length;
-    element('optics').classList.toggle('choosing', !choices.hidden);
     choices.replaceChildren(...menu.choices.map((label, index) => {
       const choice = document.createElement('li');
       choice.textContent = label;
@@ -185,7 +184,7 @@ chat.addEventListener('submit', async (event) => {
   if (!text || submittingChat) return;
   submittingChat = true;
   element('send').disabled = true;
-  chatStatus.textContent = '小黑正在想…';
+  chatStatus.textContent = '小白狐正在想…';
   chatInput.value = '';
   try {
     const result = await request('/api/chat', { body: { text }, timeout: 12000 });
@@ -215,7 +214,7 @@ function historyRow(item) {
     meta.textContent = `${formatted} · ${item.label}${item.current === 0 ? ' · 已更新' : ''}`;
   }
   row.append(item.display || item.text);
-  if (item.data?.reply) row.appendChild(document.createElement('p')).textContent = `小黑 · ${item.data.reply}`;
+  if (item.data?.reply) row.appendChild(document.createElement('p')).textContent = `小白狐 · ${item.data.reply}`;
   return row;
 }
 
@@ -231,7 +230,7 @@ async function loadHistory() {
     list.replaceChildren(...items.map(historyRow));
     if (!items.length) {
       list.appendChild(document.createElement('li')).textContent =
-        query ? '没有找到相关记录。' : '还没有记录。试着告诉小黑一件你喜欢的事。';
+        query ? '没有找到相关记录。' : '还没有记录。试着告诉小白狐一件你喜欢的事。';
     }
   } catch {
     if (historyRequest === id) {

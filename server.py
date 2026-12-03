@@ -179,7 +179,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.json_response(400, {"error": "说点什么吧，最多 240 字。"})
         result = self.companion.chat(text.strip())
         if result is None:
-            return self.json_response(409, {"error": "小黑还在想上一句话。"})
+            return self.json_response(409, {"error": "小白狐还在想上一句话。"})
         return self.json_response(200, result)
 
 

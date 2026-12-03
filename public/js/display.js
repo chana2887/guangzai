@@ -1,12 +1,12 @@
 const OPTICS_KEY = 'guangzai.optics.v1';
 const ANIMATIONS = '/animations/manifest.json';
-const LOOPING = new Set(['idle', 'sleep', 'focus', 'bored', 'think']);
+const LOOPING = new Set(['idle', 'focus', 'bored', 'think']);
 const IDLE_MOTIONS = {
   idle_glance: 'idle', idle_lean: 'idle', idle_hop: 'idle',
   sleep_shift: 'sleep', focus_stretch: 'focus',
 };
 const ONE_SHOTS = new Set([
-  'pat', 'feed', 'play', 'happy', 'sad', 'look', 'look-left', 'look-right',
+  'pat', 'feed', 'play', 'happy', 'sad', 'sleep', 'look', 'look-left', 'look-right',
   'wave', 'wave-left', 'wave-right', 'focus_invite',
   ...Object.keys(IDLE_MOTIONS),
 ]);
@@ -20,10 +20,12 @@ function readClips(clips) {
 }
 
 export class Display {
-  constructor({ optics, character, video, form, decor, sceneArt, lampArt, booksArt }) {
+  constructor({ optics, character, videos, form, decor, sceneArt, lampArt, booksArt }) {
     this.optics = optics;
     this.character = character;
-    this.video = video;
+    this.videos = videos;
+    this.activeVideo = null;
+    this.loadingVideo = null;
     this.form = form;
     this.decor = decor;
     this.roomImages = { scene: sceneArt, lamp: lampArt, books: booksArt };
@@ -40,14 +42,23 @@ export class Display {
     window.addEventListener('storage', (event) => {
       if (event.key === OPTICS_KEY && event.newValue) this.loadOptics();
     });
-    video.addEventListener('playing', () => {
-      if (video.currentSrc !== video.src || !this.source) return;
-      video.hidden = false;
-      character.hidden = true;
-    });
-    video.addEventListener('error', () => {
-      if (this.source && video.error) this.fallback(this.source);
-    });
+    for (const video of videos) {
+      video.addEventListener('playing', () => {
+        if (video !== this.loadingVideo || video.currentSrc !== video.src) return;
+        if (this.activeVideo) {
+          this.activeVideo.hidden = true;
+          this.activeVideo.pause();
+        }
+        this.activeVideo = video;
+        this.loadingVideo = null;
+        video.hidden = false;
+        character.hidden = true;
+      });
+      video.addEventListener('error', () => {
+        if (video.error && (video === this.loadingVideo ||
+            (!this.loadingVideo && video === this.activeVideo))) this.fallback(this.source);
+      });
+    }
     for (const image of Object.values(this.roomImages)) {
       image.addEventListener('load', () => { image.hidden = !image.hasAttribute('src'); });
       image.addEventListener('error', () => { image.hidden = true; });
@@ -72,9 +83,6 @@ export class Display {
   show(state, direction = '', appearance = this.appearance) {
     this.scene = { state, direction };
     this.appearance = appearance;
-    this.character.dataset.state = state;
-    this.character.dataset.direction = direction;
-    this.character.dataset.outfit = appearance.outfit;
     this.updateRoom(appearance.room);
     const directional = direction && `${state}-${direction}`;
     const scarf = appearance.outfit === 'scarf' ? this.scarfClips : {};
@@ -108,25 +116,33 @@ export class Display {
   }
 
   play(clip, loop) {
-    this.video.loop = loop;
-    if ((clip || '') === this.source) {
-      if (clip && this.video.ended) this.video.play().catch((error) => {
-        if (error.name !== 'AbortError' && this.source === clip) this.fallback(clip);
-      });
+    const filename = clip || '';
+    if (filename === this.source) {
+      const video = this.loadingVideo || this.activeVideo;
+      if (video) video.loop = loop;
       return;
     }
-    this.video.pause();
-    this.source = clip || '';
+    this.loadingVideo?.pause();
+    this.loadingVideo = null;
+    this.source = filename;
     if (!clip) {
-      this.video.hidden = true;
+      for (const video of this.videos) {
+        video.pause();
+        video.hidden = true;
+        video.removeAttribute('src');
+        video.load();
+      }
+      this.activeVideo = null;
       this.character.hidden = false;
-      this.video.removeAttribute('src');
-      this.video.load();
       return;
     }
-    this.video.src = `/animations/${clip}`;
-    this.video.play().catch((error) => {
-      if (error.name === 'AbortError' || this.source !== clip) return;
+    const url = `/animations/${clip}`;
+    const video = this.videos.find((item) => item !== this.activeVideo);
+    this.loadingVideo = video;
+    video.loop = loop;
+    video.src = url;
+    video.play().catch((error) => {
+      if (error.name === 'AbortError' || this.loadingVideo !== video || this.source !== clip) return;
       this.fallback(clip);
     });
   }
