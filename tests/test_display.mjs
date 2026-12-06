@@ -38,7 +38,9 @@ function fixture() {
     flipX: {}, flipY: {}, rotation: { value: 0 },
     x: { value: 0 }, y: { value: 0 }, scale: { value: 100 },
   });
-  const character = { hidden: false };
+  const character = new EventTarget();
+  character.hidden = false;
+  character.getAttribute = () => character.src;
   const videos = [new Video(), new Video()];
   const display = new Display({
     optics, character, videos, form, decor: { dataset: {} },
@@ -112,4 +114,20 @@ test('a video with no first frame times out to the still instead of covering it'
   assert.equal(character.hidden, false);
   assert.equal(video.hidden, true);
   assert.equal(video.paused, true);
+});
+
+test('equipped outfits keep their look direction and fall back to their own idle and poster', async () => {
+  const { display, character, videos: [first, second] } = fixture();
+  display.outfits.set('forest', {
+    clips: { idle: 'forest-idle.mp4', 'look-right': 'forest-right.mp4' },
+    poster: 'forest-poster.png',
+  });
+  display.show('look', 'right', { room: 'plain', outfit: 'forest' });
+  await firstFrame(first);
+  assert.equal(first.src, '/animations/forest-right.mp4');
+  display.show('play');
+  await firstFrame(second);
+  assert.equal(second.src, '/animations/forest-idle.mp4');
+  assert.equal(second.loop, true);
+  assert.equal(character.src, '/animations/forest-poster.png');
 });

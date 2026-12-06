@@ -63,7 +63,7 @@ class CompanionTests(unittest.TestCase):
         self.assertEqual(profile["appearance"], {"room": "plain", "outfit": "plain"})
         self.assertEqual(profile["growth"]["unlocked"], [])
         self.choose("换装")
-        self.assertNotIn("围巾", self.pet.state()["menu"]["choices"])
+        self.assertNotIn("红披风", self.pet.state()["menu"]["choices"])
         self.choose("返回")
         self.choose("返回")
         self.pet.interact("pat")
@@ -77,7 +77,7 @@ class CompanionTests(unittest.TestCase):
         self.assertEqual(self.pet.state()["direction"], "left")
         unlocks = [row for row in self.pet.history("events") if row["kind"] == "unlock"]
         self.assertEqual(len(unlocks), 1)
-        self.assertEqual(unlocks[0]["data"]["rewards"], ["wave", "scarf"])
+        self.assertEqual(unlocks[0]["data"]["rewards"], ["wave", "scarf", "forest"])
 
     def test_appearance_is_independent_and_survives_restart(self):
         self.set_xp(180)
@@ -86,7 +86,7 @@ class CompanionTests(unittest.TestCase):
         self.pet = self.open()
         self.assertEqual(self.pet.state()["appearance"], {"room": "plain", "outfit": "plain"})
         self.choose("换装")
-        self.choose("围巾")
+        self.choose("红披风")
         self.choose("换场景")
         self.choose("书房")
         self.pet = self.open()
@@ -97,6 +97,23 @@ class CompanionTests(unittest.TestCase):
         self.choose("换装")
         self.choose("默认服装")
         self.assertEqual(self.pet.state()["appearance"], {"room": "plain", "outfit": "plain"})
+
+    def test_outfits_unlock_by_stage_and_keep_their_sleep_actions(self):
+        for xp, expected in ((60, 4), (180, 6), (400, 8)):
+            self.set_xp(xp)
+            state = self.choose("换装")
+            self.assertEqual(len(state["menu"]["choices"]), expected)
+            self.choose("返回")
+        self.choose("换装")
+        self.choose("白纱云纹礼服")
+        self.assertEqual(self.pet.state()["appearance"]["outfit"], "cloud")
+        self.assertEqual(self.pet.interact("sleep")["state"]["scene"], "sleep")
+        self.clock.step(4)
+        self.pet = self.open()
+        waking = self.pet.interact("sleep")["state"]
+        self.assertEqual((waking["scene"], waking["appearance"]["outfit"]), ("wake", "cloud"))
+        self.clock.step(3)
+        self.assertEqual(self.pet.state()["scene"], "idle")
 
     def test_grown_demo_pet_can_propose_study_with_three_buttons(self):
         self.set_xp(180)

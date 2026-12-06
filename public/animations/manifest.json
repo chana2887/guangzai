@@ -27,5 +27,157 @@
       "lamp": "lxh-study-lamp.png",
       "books": "lxh-study-books.png"
     }
+  },
+  "outfits": {
+    "scarf": {
+      "poster": "outfit-scarf-poster.png",
+      "clips": {
+        "idle": "outfit-scarf-idle.mp4",
+        "focus": "outfit-scarf-idle.mp4",
+        "bored": "outfit-scarf-idle.mp4",
+        "think": "outfit-scarf-idle.mp4",
+        "sleep": "outfit-scarf-sleep.mp4",
+        "sleep_shift": "outfit-scarf-sleep.mp4",
+        "wake": "outfit-scarf-wake.mp4",
+        "doze": "outfit-scarf-doze.mp4",
+        "idle_glance": "outfit-scarf-glance.mp4",
+        "idle_lean": "outfit-scarf-glance.mp4",
+        "look": "outfit-scarf-glance.mp4",
+        "look-left": "outfit-scarf-look-left.mp4",
+        "look-right": "outfit-scarf-look-right.mp4",
+        "pat": "outfit-scarf-happy.mp4",
+        "feed": "outfit-scarf-happy.mp4",
+        "play": "outfit-scarf-happy.mp4",
+        "happy": "outfit-scarf-happy.mp4",
+        "wave-left": "outfit-scarf-happy.mp4",
+        "wave-right": "outfit-scarf-happy.mp4",
+        "focus_invite": "outfit-scarf-happy.mp4"
+      }
+    },
+    "forest": {
+      "poster": "outfit-forest-poster.png",
+      "clips": {
+        "idle": "outfit-forest-idle.mp4",
+        "focus": "outfit-forest-idle.mp4",
+        "bored": "outfit-forest-idle.mp4",
+        "think": "outfit-forest-idle.mp4",
+        "sleep": "outfit-forest-sleep.mp4",
+        "sleep_shift": "outfit-forest-sleep.mp4",
+        "wake": "outfit-forest-wake.mp4",
+        "doze": "outfit-forest-doze.mp4",
+        "idle_glance": "outfit-forest-glance.mp4",
+        "idle_lean": "outfit-forest-glance.mp4",
+        "look": "outfit-forest-glance.mp4",
+        "look-left": "outfit-forest-look-left.mp4",
+        "look-right": "outfit-forest-look-right.mp4",
+        "pat": "outfit-forest-happy.mp4",
+        "feed": "outfit-forest-happy.mp4",
+        "play": "outfit-forest-happy.mp4",
+        "happy": "outfit-forest-happy.mp4",
+        "wave-left": "outfit-forest-happy.mp4",
+        "wave-right": "outfit-forest-happy.mp4",
+        "focus_invite": "outfit-forest-happy.mp4"
+      }
+    },
+    "navy": {
+      "poster": "outfit-navy-poster.png",
+      "clips": {
+        "idle": "outfit-navy-idle.mp4",
+        "focus": "outfit-navy-idle.mp4",
+        "bored": "outfit-navy-idle.mp4",
+        "think": "outfit-navy-idle.mp4",
+        "sleep": "outfit-navy-sleep.mp4",
+        "sleep_shift": "outfit-navy-sleep.mp4",
+        "wake": "outfit-navy-wake.mp4",
+        "doze": "outfit-navy-doze.mp4",
+        "idle_glance": "outfit-navy-glance.mp4",
+        "idle_lean": "outfit-navy-glance.mp4",
+        "look": "outfit-navy-glance.mp4",
+        "look-left": "outfit-navy-look-left.mp4",
+        "look-right": "outfit-navy-look-right.mp4",
+        "pat": "outfit-navy-happy.mp4",
+        "feed": "outfit-navy-happy.mp4",
+        "play": "outfit-navy-happy.mp4",
+        "happy": "outfit-navy-happy.mp4",
+        "wave-left": "outfit-navy-happy.mp4",
+        "wave-right": "outfit-navy-happy.mp4",
+        "focus_invite": "outfit-navy-happy.mp4"
+      }
+    },
+    "mint": {
+      "poster": "outfit-mint-poster.png",
+      "clips": {
+        "idle": "outfit-mint-idle.mp4",
+        "focus": "outfit-mint-idle.mp4",
+        "bored": "outfit-mint-idle.mp4",
+        "think": "outfit-mint-idle.mp4",
+        "sleep": "outfit-mint-sleep.mp4",
+        "sleep_shift": "outfit-mint-sleep.mp4",
+        "wake": "outfit-mint-wake.mp4",
+        "doze": "outfit-mint-doze.mp4",
+        "idle_glance": "outfit-mint-glance.mp4",
+        "idle_lean": "outfit-mint-glance.mp4",
+        "look": "outfit-mint-glance.mp4",
+        "look-left": "outfit-mint-look-left.mp4",
+        "look-right": "outfit-mint-look-right.mp4",
+        "pat": "outfit-mint-happy.mp4",
+        "feed": "outfit-mint-happy.mp4",
+        "play": "outfit-mint-happy.mp4",
+        "happy": "outfit-mint-happy.mp4",
+        "wave-left": "outfit-mint-happy.mp4",
+        "wave-right": "outfit-mint-happy.mp4",
+        "focus_invite": "outfit-mint-happy.mp4"
+      }
+    },
+    "moon": {
+      "poster": "outfit-moon-poster.png",
+      "clips": {
+        "idle": "outfit-moon-idle.mp4",
+        "focus": "outfit-moon-idle.mp4",
+        "bored": "outfit-moon-idle.mp4",
+        "think": "outfit-moon-idle.mp4",
+        "sleep": "outfit-moon-sleep.mp4",
+        "sleep_shift": "outfit-moon-sleep.mp4",
+        "wake": "outfit-moon-wake.mp4",
+        "doze": "outfit-moon-doze.mp4",
+        "idle_glance": "outfit-moon-glance.mp4",
+        "idle_lean": "outfit-moon-glance.mp4",
+        "look": "outfit-moon-glance.mp4",
+        "look-left": "outfit-moon-look-left.mp4",
+        "look-right": "outfit-moon-look-right.mp4",
+        "pat": "outfit-moon-happy.mp4",
+        "feed": "outfit-moon-happy.mp4",
+        "play": "outfit-moon-happy.mp4",
+        "happy": "outfit-moon-happy.mp4",
+        "wave-left": "outfit-moon-happy.mp4",
+        "wave-right": "outfit-moon-happy.mp4",
+        "focus_invite": "outfit-moon-happy.mp4"
+      }
+    },
+    "cloud": {
+      "poster": "outfit-cloud-poster.png",
+      "clips": {
+        "idle": "outfit-cloud-idle.mp4",
+        "focus": "outfit-cloud-idle.mp4",
+        "bored": "outfit-cloud-idle.mp4",
+        "think": "outfit-cloud-idle.mp4",
+        "sleep": "outfit-cloud-sleep.mp4",
+        "sleep_shift": "outfit-cloud-sleep.mp4",
+        "wake": "outfit-cloud-wake.mp4",
+        "doze": "outfit-cloud-doze.mp4",
+        "idle_glance": "outfit-cloud-glance.mp4",
+        "idle_lean": "outfit-cloud-glance.mp4",
+        "look": "outfit-cloud-glance.mp4",
+        "look-left": "outfit-cloud-look-left.mp4",
+        "look-right": "outfit-cloud-look-right.mp4",
+        "pat": "outfit-cloud-happy.mp4",
+        "feed": "outfit-cloud-happy.mp4",
+        "play": "outfit-cloud-happy.mp4",
+        "happy": "outfit-cloud-happy.mp4",
+        "wave-left": "outfit-cloud-happy.mp4",
+        "wave-right": "outfit-cloud-happy.mp4",
+        "focus_invite": "outfit-cloud-happy.mp4"
+      }
+    }
   }
 }

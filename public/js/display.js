@@ -4,15 +4,16 @@ const FRAME_TIMEOUT_MS = 3000;
 const LOOPING = new Set(['idle', 'focus', 'bored', 'think']);
 const IDLE_MOTIONS = {
   idle_glance: 'idle', idle_lean: 'idle', idle_hop: 'idle',
-  sleep_shift: 'sleep', focus_stretch: 'focus',
+  sleep_shift: 'sleep', focus_stretch: 'focus', doze: 'idle',
 };
 const ONE_SHOTS = new Set([
-  'pat', 'feed', 'play', 'happy', 'sad', 'sleep', 'look', 'look-left', 'look-right',
+  'pat', 'feed', 'play', 'happy', 'sad', 'sleep', 'wake', 'look', 'look-left', 'look-right',
   'wave', 'wave-left', 'wave-right', 'focus_invite',
   ...Object.keys(IDLE_MOTIONS),
 ]);
 const CLIP_NAME = /^[a-zA-Z0-9_-]+\.(mp4|webm)$/;
 const IMAGE_NAME = /^[a-zA-Z0-9_-]+\.(png|webp)$/;
+const DEFAULT_POSTER = '/animations/fox-idle.png';
 
 function readClips(clips) {
   return Object.fromEntries(Object.entries(clips || {}).filter(([name, clip]) =>
@@ -34,7 +35,7 @@ export class Display {
     this.decor = decor;
     this.roomImages = { scene: sceneArt, lamp: lampArt, books: booksArt };
     this.clips = {};
-    this.scarfClips = {};
+    this.outfits = new Map();
     this.studyArt = {};
     this.failed = new Set();
     this.scene = { state: 'idle', direction: '' };
@@ -45,6 +46,9 @@ export class Display {
     form.addEventListener('reset', () => setTimeout(() => this.applyOptics(), 0));
     window.addEventListener('storage', (event) => {
       if (event.key === OPTICS_KEY && event.newValue) this.loadOptics();
+    });
+    character.addEventListener('error', () => {
+      if (character.getAttribute('src') !== DEFAULT_POSTER) character.src = DEFAULT_POSTER;
     });
     const resume = () => {
       if (document.hidden) return;
@@ -87,7 +91,9 @@ export class Display {
       if (!response.ok) return;
       const manifest = await response.json();
       this.clips = readClips(manifest.clips);
-      this.scarfClips = readClips(manifest.outfits?.scarf);
+      this.outfits = new Map(Object.entries(manifest.outfits || {}).map(([key, outfit]) => [
+        key, { clips: readClips(outfit?.clips || outfit), poster: outfit?.poster },
+      ]));
       const study = manifest.scenes?.study;
       this.studyArt = typeof study === 'string' ? { scene: study } : (study || {});
       this.show(this.scene.state, this.scene.direction);
@@ -101,10 +107,16 @@ export class Display {
     this.appearance = appearance;
     this.updateRoom(appearance.room);
     const directional = direction && `${state}-${direction}`;
-    const scarf = appearance.outfit === 'scarf' ? this.scarfClips : {};
-    const requested = [scarf[directional], scarf[state], this.clips[directional], this.clips[state]]
-      .find((clip) => clip && !this.failed.has(clip));
-    this.play(requested || this.baseClip(state, scarf), !requested || LOOPING.has(state));
+    const outfit = this.outfits.get(appearance.outfit);
+    const poster = typeof outfit?.poster === 'string' && IMAGE_NAME.test(outfit.poster)
+      ? `/animations/${outfit.poster}` : DEFAULT_POSTER;
+    if (this.character.getAttribute('src') !== poster) this.character.src = poster;
+    const dressed = this.availableClip(outfit?.clips[directional], outfit?.clips[state]);
+    const dressedIdle = this.availableClip(outfit?.clips.idle);
+    const requested = this.availableClip(this.clips[directional], this.clips[state]);
+    if (dressed) this.play(dressed, LOOPING.has(state));
+    else if (dressedIdle) this.play(dressedIdle, true);
+    else this.play(requested || this.baseClip(state), !requested || LOOPING.has(state));
   }
 
   updateRoom(room) {
@@ -120,10 +132,12 @@ export class Display {
     }
   }
 
-  baseClip(state, outfit) {
-    const base = IDLE_MOTIONS[state];
-    return [outfit[base], this.clips[base], outfit.idle, this.clips.idle]
-      .find((clip) => clip && !this.failed.has(clip));
+  availableClip(...clips) {
+    return clips.find((clip) => clip && !this.failed.has(clip));
+  }
+
+  baseClip(state) {
+    return this.availableClip(this.clips[IDLE_MOTIONS[state]], this.clips.idle);
   }
 
   fallback(clip) {

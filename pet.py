@@ -16,23 +16,32 @@ MOODS = {
     "focus": "陪你自习",
 }
 STAGES = [(0, "幼体"), (60, "幼崽"), (180, "成长期"), (400, "成熟期")]
+OUTFIT_REWARDS = {
+    60: (("scarf", "红披风"), ("forest", "绿衣")),
+    180: (("navy", "深蓝斗篷"), ("mint", "薄荷绿背带裤")),
+    400: (("moon", "银白月纹斗篷"), ("cloud", "白纱云纹礼服")),
+}
 REWARDS = {
-    60: (("wave", "挥手"), ("scarf", "围巾")),
-    180: (("study_invite", "主动邀约自习"), ("study", "书房")),
+    60: (("wave", "挥手"), *OUTFIT_REWARDS[60]),
+    180: (("study_invite", "主动邀约自习"), ("study", "书房"),
+          *OUTFIT_REWARDS[180]),
+    400: OUTFIT_REWARDS[400],
 }
 APPEARANCE = {
     "room": (("plain", "默认场景"), ("study", "书房")),
-    "outfit": (("plain", "默认服装"), ("scarf", "围巾")),
+    "outfit": (("plain", "默认服装"),) + tuple(
+        outfit for rewards in OUTFIT_REWARDS.values() for outfit in rewards
+    ),
 }
 COOLDOWNS = {"pat": 4, "feed": 6, "play": 20, "sleep": 1, "focus": 1}
 SCENE_SECONDS = {
     "pat": 4.6, "feed": 4.8, "play": 4.8, "look": 3.6,
-    "happy": 4.7, "sad": 4.7, "focus_invite": 5.3,
+    "happy": 4.7, "sad": 4.7, "focus_invite": 5.3, "wake": 2.8,
 }
 WAVE_SECONDS = 3.6
 IDLE_MOTION_SECONDS = {
     "idle_glance": 4.8, "idle_lean": 4.8, "idle_hop": 4.8,
-    "sleep_shift": 4.8, "focus_stretch": 4.8,
+    "sleep_shift": 4.8, "focus_stretch": 4.8, "doze": 4.8,
 }
 MAX_OFFLINE_SECONDS = 8 * 3600
 MENU_TIMEOUT = 30
@@ -177,6 +186,8 @@ class Pet:
             return "sleep_shift"
         if mode == "focus":
             return "focus_stretch"
+        if self.energy <= 28 and self.outfit != "plain":
+            return "doze"
         if self.energy <= 28 or self.fullness <= 30:
             return "idle_glance"
         lean = 1 + max(0, self.traits["affection"] - 50) * 0.35
@@ -297,6 +308,8 @@ class Pet:
             self.focus_phase, self.focus_until = "", 0
             if self.mode == "sleep":
                 self.mode = "awake"
+                if self.outfit != "plain":
+                    self.react("wake", now)
                 return True, "wake", "醒啦！刚才梦到我会飞。"
             self.mode = "sleep"
             return True, "sleep", "我把眼睛闭一会儿，你忙你的。"
