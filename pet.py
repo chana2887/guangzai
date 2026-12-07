@@ -2,6 +2,8 @@
 
 from dataclasses import asdict, dataclass, field
 
+from pastimes import GREETINGS, JOKES, RIDDLES
+
 
 NEEDS = {"fullness": "饱腹", "energy": "精神", "company": "陪伴"}
 TRAITS = {
@@ -16,6 +18,11 @@ MOODS = {
     "focus": "陪你自习",
 }
 STAGES = [(0, "幼体"), (60, "幼崽"), (180, "成长期"), (400, "成熟期")]
+BOND_LIMIT = 1000
+BOND_LEVELS = (
+    (0, "初次见面"), (25, "混个脸熟"), (75, "桌边朋友"),
+    (160, "默契搭档"), (320, "知心伙伴"), (600, "金牌同桌"), (1000, "星光挚友"),
+)
 OUTFIT_REWARDS = {
     60: (("scarf", "红披风"), ("forest", "绿衣")),
     180: (("navy", "深蓝斗篷"), ("mint", "薄荷绿背带裤")),
@@ -53,14 +60,19 @@ IDLE_MOTION_SECONDS = {
 }
 MAX_OFFLINE_SECONDS = 8 * 3600
 MENU_TIMEOUT = 30
+QUIZ_TIMEOUT = 75
+PASTIMES = (("joke", "听笑话"), ("quiz", "猜一题"))
 MENUS = {
     "activities": ("想一起做点什么？", (
         ("pat", "摸摸头"), ("feed", "投喂"), ("invite", "玩耍"),
-        ("room", "换场景"), ("outfit", "换装"), ("back", "返回"),
+        ("room", "换场景"), ("outfit", "换装"), *PASTIMES, ("back", "返回"),
     )),
     "invite": ("要不要一起玩？", (("play", "一起玩"), ("later", "晚点吧"))),
     "pat_invite": ("你忙完啦？可以摸摸我的头吗？", (("pat", "摸摸头"), ("later", "晚点吧"))),
     "study_invite": ("要不要一起自习？", (("focus", "一起自习"), ("later", "晚点吧"))),
+    "greeting": ("你好呀。", (("later", "晚点吧"),)),
+    "quiz_result": ("", (("quiz", "再来一题"), ("back", "先到这里"))),
+    "joke_result": ("", (("joke", "再讲一个"), ("quiz", "猜一题"), ("back", "先到这里"))),
 }
 
 
@@ -93,11 +105,18 @@ class Pet:
     last_nudge_at: float = 0.0
     nudge_day: str = ""
     nudge_count: int = 0
+    greeting_cursor: int = 0
+    joke_cursor: int = 0
+    quiz_cursor: int = 0
+    active_riddle: int = -1
+    answered_riddles: list = field(default_factory=list)
+    solved_riddles: list = field(default_factory=list)
     menu_kind: str = ""
     menu_proactive: bool = False
     menu_index: int = 0
     menu_revision: int = 0
     menu_until: float = 0.0
+    menu_note: str = ""
     play_event_id: int = 0
     idle_motion: str = ""
     last_idle_at: float = 0.0
@@ -128,7 +147,7 @@ class Pet:
         if self.focus_phase == "work" and now >= self.focus_until:
             finished_at = self.focus_until
             completed.append(("focus_done", finished_at, self.focus_minutes))
-            self.grow(self.focus_minutes * 2, 3, "concentration", 5)
+            self.grow(self.focus_minutes * 2, 3 + self.focus_minutes // 5, "concentration", 5)
             self.focus_phase = "break"
             self.focus_until += 300
             if now < self.focus_until:
@@ -137,13 +156,14 @@ class Pet:
             self.focus_phase, self.focus_until = "", 0
         return completed
 
-    def grow(self, xp, bond, trait, change):
+    def grow(self, xp, bond, trait=None, change=0):
         if self.menu_kind in APPEARANCE and self.rewards_at(self.xp) != self.rewards_at(self.xp + xp):
             self.close_menu()
         self.xp += xp
-        self.bond = bounded(self.bond + bond)
-        score = self.traits[trait]
-        self.traits[trait] = bounded(score + change * (1 - score / 125))
+        self.bond = max(0, min(BOND_LIMIT, self.bond + bond))
+        if trait:
+            score = self.traits[trait]
+            self.traits[trait] = bounded(score + change * (1 - score / 125))
 
     def mood(self, now):
         if self.mode == "sleep":
@@ -214,10 +234,11 @@ class Pet:
     def play_is_due(self, now):
         return bool(self.play_event_id and now >= self.scene_until)
 
-    def open_menu(self, kind, now, *, proactive=False):
+    def open_menu(self, kind, now, *, proactive=False, note=""):
         self.menu_kind = kind
         self.menu_proactive = proactive
         self.menu_index = 0
+        self.menu_note = note
         self.message_until = 0
         self.refresh_menu(now)
         if kind == "study_invite":
@@ -225,7 +246,7 @@ class Pet:
 
     def refresh_menu(self, now):
         self.menu_revision += 1
-        self.menu_until = now + MENU_TIMEOUT
+        self.menu_until = now + (QUIZ_TIMEOUT if self.menu_kind == "riddle" else MENU_TIMEOUT)
 
     def close_menu(self):
         if self.menu_kind:
@@ -233,18 +254,28 @@ class Pet:
         if self.menu_kind == "study_invite" and self.scene == "focus_invite":
             self.scene_until = 0
         self.menu_kind = ""
+        self.menu_note = ""
+        self.active_riddle = -1
         self.menu_proactive = False
         self.menu_index = 0
         self.menu_until = 0
 
     def menu_content(self):
+        if self.menu_kind == "riddle":
+            question, options, _, _ = RIDDLES[self.active_riddle]
+            choices = tuple((f"answer-{i}", f"{letter}. {text}")
+                            for i, (letter, text) in enumerate(zip("ABC", options)))
+            return question, (*choices, ("back", "先到这里"))
         if self.menu_kind in APPEARANCE:
             choices = APPEARANCE[self.menu_kind]
             name = dict(choices)[getattr(self, self.menu_kind)]
             options = tuple((value, label) for value, label in choices
                             if value == "plain" or self.has_reward(value))
             return f"当前搭配 · {name}", (*options, ("back", "返回"))
-        return MENUS.get(self.menu_kind, ("", ()))
+        prompt, options = MENUS.get(self.menu_kind, ("", ()))
+        if self.menu_note and self.menu_kind in {"invite", "pat_invite", "study_invite", "greeting"}:
+            options = (*options[:-1], *PASTIMES, options[-1])
+        return self.menu_note or prompt, options
 
     def menu_view(self):
         prompt, options = self.menu_content()
@@ -252,7 +283,7 @@ class Pet:
                 "choices": [label for _, label in options]}
 
     def press(self, key, now):
-        """Advance one menu step and return a care action only on final confirmation."""
+        """Advance the menu, returning an action only on confirmation."""
         self.last_interaction = now
         self.menu_proactive = False
         if not self.menu_kind:
@@ -270,8 +301,10 @@ class Pet:
                 self.speak(f"换好啦，{label}。", now, 5)
             elif action == "later":
                 self.speak("好呀，你忙。我在这里。", now, 5)
+            if action.startswith("answer-"):
+                return action
             self.close_menu()
-            return action if action in COOLDOWNS else None
+            return action if action in COOLDOWNS or action in {"joke", "quiz"} else None
         else:
             offset = -1 if key == "left" else 1
             self.menu_index = (self.menu_index + offset) % len(self.menu_content()[1])
@@ -337,19 +370,19 @@ class Pet:
         if action == "pat":
             self.company = bounded(self.company + 15)
             self.joy = bounded(self.joy + 12)
-            self.grow(4, 2, "affection", 3)
+            self.grow(4, 3, "affection", 3)
             line = "嗯……这边也摸一下。" if self.bond >= 12 else "刚刚那下挺舒服，再轻一点点。"
         elif action == "feed":
             self.fullness = bounded(self.fullness + 26)
             self.joy = bounded(self.joy + 8)
-            self.grow(6, 2, "energy", 2)
+            self.grow(6, 4, "energy", 2)
             line = "嚼完再说。嗯，好吃！"
         else:
             self.energy = bounded(self.energy - 12)
             self.fullness = bounded(self.fullness - 6)
             self.company = bounded(self.company + 22)
             self.joy = bounded(self.joy + 18)
-            self.grow(8, 3, "curiosity", 4)
+            self.grow(8, 7, "curiosity", 4)
             line = "来比谁能先转回来！"
         self.react(action, now)
         return True, action, line
@@ -366,12 +399,24 @@ class Pet:
         index = max(i for i, (xp, _) in enumerate(STAGES) if self.xp >= xp)
         base, stage = STAGES[index]
         goal = STAGES[index + 1][0] if index + 1 < len(STAGES) else None
+        bond_index = max(i for i, (minimum, _) in enumerate(BOND_LEVELS) if self.bond >= minimum)
+        next_bond = BOND_LEVELS[bond_index + 1] if bond_index + 1 < len(BOND_LEVELS) else None
         return {
             "stage": stage, "xp": self.xp, "next": goal,
             "percent": round(100 * (self.xp - base) / (goal - base)) if goal else 100,
             "unlocked": list(self.rewards_at(self.xp)),
             "rewards": [{"xp": minimum, "labels": [label for _, label in rewards]}
                         for minimum, rewards in REWARDS.items()],
+            "bond": {
+                "value": int(self.bond), "max": BOND_LIMIT, "rank": BOND_LEVELS[bond_index][1],
+                "next": {"value": next_bond[0], "rank": next_bond[1]} if next_bond else None,
+            },
+            "collection": {
+                "greetings": [min(self.greeting_cursor, len(GREETINGS)), len(GREETINGS)],
+                "jokes": [min(self.joke_cursor, len(JOKES)), len(JOKES)],
+                "answered": [len(self.answered_riddles), len(RIDDLES)],
+                "solved": [len(self.solved_riddles), len(RIDDLES)],
+            },
         }
 
     def view(self, now):

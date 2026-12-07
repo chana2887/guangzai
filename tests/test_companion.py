@@ -9,6 +9,7 @@ from companion import Companion
 from conversation import learn
 from hardware import HardwareBridge
 from notebook import day_of
+from pastimes import GREETINGS, JOKES, RIDDLES
 from pet import Pet
 
 
@@ -294,13 +295,18 @@ class CompanionTests(unittest.TestCase):
         self.clock.step(46)
         self.assertEqual(self.pet.state()["scene"], "bored")
         self.assertEqual(self.pet.state()["message"], "")
+        seen = []
         for _ in range(3):
             self.clock.step(361)
-            self.assertIn("桌边", self.pet.state()["message"])
-            self.clock.step(9)
-            self.assertEqual(self.pet.state()["message"], "")
+            menu = self.pet.state()["menu"]
+            seen.append(menu["prompt"])
+            self.assertIn("听笑话", menu["choices"])
+            self.assertIn("猜一题", menu["choices"])
+            self.clock.step(31)
+            self.assertEqual(self.pet.state()["menu"]["prompt"], "")
         self.clock.step(361)
-        self.assertEqual(self.pet.state()["message"], "")
+        self.assertEqual(len(set(seen)), 3)
+        self.assertEqual(self.pet.state()["menu"]["prompt"], "")
 
     def test_demo_shows_motion_and_invitation_then_returns_to_idle(self):
         pet = Companion(self.path, self.hardware, LocalProvider(), self.clock, demo=True, rng=Random(8))
@@ -310,7 +316,7 @@ class CompanionTests(unittest.TestCase):
         self.clock.step(90)
         invitation = pet.state()
         self.assertTrue(invitation["message"] or invitation["menu"]["prompt"])
-        self.clock.step(9)
+        self.clock.step(31)
         after = pet.state()
         self.assertFalse(after["message"])
         self.assertFalse(after["menu"]["choices"])
@@ -341,7 +347,7 @@ class CompanionTests(unittest.TestCase):
             pet.notebook.save(db, profile)
         self.clock.step(110)
         menu = pet.state()["menu"]
-        self.assertEqual(menu["choices"], ["摸摸头", "晚点吧"])
+        self.assertEqual(menu["choices"], ["摸摸头", "听笑话", "猜一题", "晚点吧"])
         self.clock.step(31)
         self.assertFalse(pet.button("center", menu["revision"])["accepted"])
         self.assertFalse(pet.state()["menu"]["choices"])
@@ -349,7 +355,7 @@ class CompanionTests(unittest.TestCase):
 
     def test_gesture_overrides_ambient_motion_and_delays_invitation(self):
         pet = Companion(self.path, self.hardware, LocalProvider(), self.clock, demo=True)
-        self.clock.step(104)
+        self.clock.step(24)
         self.assertIn(pet.state()["scene"], {"idle_glance", "idle_lean", "idle_hop"})
         self.clock.step(1)
         self.assertTrue(self.hardware.simulate("left"))
@@ -384,7 +390,7 @@ class CompanionTests(unittest.TestCase):
             pet.notebook.save(db, profile)
         self.clock.step(108)
         invite = pet.state()["menu"]
-        self.assertEqual(invite["choices"], ["一起玩", "晚点吧"])
+        self.assertEqual(invite["choices"], ["一起玩", "听笑话", "猜一题", "晚点吧"])
         self.assertTrue(self.hardware.simulate("right"))
         state = pet.state()
         self.assertEqual((state["scene"], state["direction"]), ("look", "right"))
@@ -405,7 +411,62 @@ class CompanionTests(unittest.TestCase):
             demo = Companion(self.path, self.hardware, LocalProvider(), self.clock, demo=True)
             self.assertFalse(demo.state()["message"])
             self.clock.step(105)
-            self.assertTrue(demo.state()["message"])
+            self.assertTrue(demo.state()["menu"]["prompt"])
             self.clock.step(10)
         self.clock.step(361)
-        self.assertFalse(self.open().state()["message"])
+        self.assertFalse(self.open().state()["menu"]["prompt"])
+
+    def test_collection_libraries_and_answer_choices_are_distinct(self):
+        for items in (GREETINGS, JOKES, RIDDLES):
+            self.assertEqual(len(items), 30)
+            self.assertEqual(len(set(items)), 30)
+        self.assertEqual(len({q for q, _, _, _ in RIDDLES}), 30)
+        for _, choices, answer, explanation in RIDDLES:
+            self.assertEqual(len(set(choices)), 3)
+            self.assertIn(answer, range(3))
+            self.assertTrue(explanation)
+
+    def test_joke_quiz_reward_and_daily_variety_survive_restart(self):
+        self.assertIn(JOKES[0], self.pet.interact("joke")["state"]["menu"]["prompt"])
+        question = self.pet.interact("quiz")["state"]["menu"]
+        self.assertEqual(question["prompt"], RIDDLES[0][0])
+        self.assertEqual(len(question["choices"]), 4)
+        self.pet = self.open()
+        self.assertEqual(self.pet.state()["menu"], question)
+        self.assertFalse(self.pet.button("center", question["revision"], 7)["accepted"])
+        answer = self.pet.button("center", question["revision"], RIDDLES[0][2])
+        self.assertIn("猜对啦", answer["state"]["menu"]["prompt"])
+        self.assertFalse(self.pet.button("center", question["revision"], RIDDLES[0][2])["accepted"])
+        self.assertEqual(answer["state"]["growth"]["collection"]["solved"], [1, 30])
+        self.pet.chat("你好")
+        state = self.pet.state()
+        self.assertEqual(state["growth"]["xp"], 23)
+        self.assertTrue(state["variety"]["claimed"])
+        self.pet = self.open()
+        self.assertIn(JOKES[1], self.pet.interact("joke")["state"]["menu"]["prompt"])
+        bonus = [event for event in self.pet.history("events") if event["kind"] == "variety"]
+        self.assertEqual(len(bonus), 1)
+
+    def test_wrong_riddle_answers_reveal_explanation_and_correct_replay_cannot_farm(self):
+        for wrong in (True, False, False):
+            with self.pet.notebook.transaction(write=True) as db:
+                profile = self.pet.notebook.pet(db, self.clock())
+                profile.quiz_cursor = 0
+                self.pet.notebook.save(db, profile)
+            question = self.pet.interact("quiz")["state"]["menu"]
+            option = (RIDDLES[0][2] + 1) % 3 if wrong else RIDDLES[0][2]
+            result = self.pet.button("center", question["revision"], option)["state"]
+            self.assertIn(RIDDLES[0][3], result["menu"]["prompt"])
+            self.assertEqual(result["growth"]["xp"], 0 if wrong else 6)
+        self.assertEqual(result["growth"]["collection"]["answered"], [1, 30])
+
+    def test_legacy_bond_keeps_its_value_and_can_grow_to_the_new_cap(self):
+        with self.pet.notebook.transaction(write=True) as db:
+            profile = self.pet.notebook.pet(db, self.clock())
+            profile.bond = 100
+            self.pet.notebook.save(db, profile)
+        self.pet = self.open()
+        self.assertEqual(self.pet.interact("pat")["state"]["bond"], 103)
+        profile.bond = 999
+        profile.grow(0, 50)
+        self.assertEqual(profile.progress()["bond"]["value"], 1000)

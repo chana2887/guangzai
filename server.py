@@ -157,9 +157,12 @@ class Handler(SimpleHTTPRequestHandler):
             return self.json_response(400, {"error": "无效的请求"})
         if path == "/api/button":
             key, revision = payload.get("key"), payload.get("revision")
+            choice = payload.get("choice")
             if key not in ("left", "right", "center") or type(revision) is not int or revision < 0:
                 return self.json_response(400, {"error": "按键或选项版本无效"})
-            return self.json_response(200, self.companion.button(key, revision))
+            if choice is not None and (key != "center" or type(choice) is not int or choice < 0):
+                return self.json_response(400, {"error": "选项无效"})
+            return self.json_response(200, self.companion.button(key, revision, choice))
         if path == "/api/interact":
             action, minutes = payload.get("action"), payload.get("minutes", 25)
             if (not isinstance(action, str) or action not in ACTIONS or

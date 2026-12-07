@@ -137,7 +137,9 @@ h2 { font-size: 1rem; }
   background: #eff7ff;
   font-size: clamp(.82rem, 2.9cqmin, 1.22rem);
 }
-#stage-choices li { padding: .16em .58em; border-radius: 2em; color: #385140; }
+#stage-choices li { border-radius: 2em; color: #385140; }
+#stage-choices button { padding: .2em .62em; border: 0; border-radius: inherit; background: transparent; }
+#stage-choices button:hover { background: #98b9a438; }
 #stage-choices [aria-current=true] { background: #235c3c; color: #fff; font-weight: 700; }
 .key-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .device-keys { display: flex; gap: 6px; }
@@ -225,6 +227,10 @@ progress { display: block; width: 100%; height: 7px; margin: 12px 0 14px; accent
 .text-button:hover { text-decoration: underline; }
 .needs, #today, .traits { display: grid; gap: 7px; }
 .needs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 12px; }
+#collection-progress { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 10px 0; }
+@media (max-width: 480px) {
+  #collection-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .metric { min-width: 0; padding: .44rem .45rem .32rem; background: #eef5ed; border-radius: 8px; font-size: .76rem; }
 .metric span { display: flex; justify-content: space-between; gap: 3px; white-space: nowrap; }
 .metric progress { margin: .29rem 0 .08rem; height: 5px; }

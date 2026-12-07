@@ -6,12 +6,16 @@ from threading import Lock
 
 from conversation import GREETING, PLAY_RECALL, RECALL, SAD, ChatProvider, learn, offline_reply
 from notebook import Notebook, day_of
+from pastimes import GREETINGS, JOKES, RIDDLES
 from pet import SCENE_SECONDS
 
-ACTIONS = {"pat", "feed", "play", "sleep", "focus"}
+PASTIME_ACTIONS = {"joke", "quiz"}
+ACTIONS = {"pat", "feed", "play", "sleep", "focus"} | PASTIME_ACTIONS
 FOCUS_MINUTES = {5, 15, 25, 45}
-NUDGE_SECONDS = 6 * 60
-DEMO_NUDGE_SECONDS = 105
+NUDGE_SECONDS = 75
+NUDGE_COOLDOWN = 4 * 60
+DEMO_NUDGE_SECONDS = 25
+DEMO_NUDGE_COOLDOWN = 90
 IDLE_INTERVALS = {"awake": 60, "focus": 120, "sleep": 150}
 DEMO_IDLE_INTERVALS = {"awake": 18, "focus": 45, "sleep": 55}
 
@@ -31,6 +35,7 @@ class Companion:
         with self.notebook.transaction(write=True) as db:
             now = self.clock()
             self.demo_nudge_at = now if demo else None
+            self.demo_has_nudged = False
             pet = self.notebook.pet(db, now)
             pet.idle_motion = ""
             if demo:
@@ -48,21 +53,34 @@ class Companion:
         stage = current["stage"]
         if stage != previous["stage"]:
             self.notebook.add_event(db, "level", f"小白狐成长为{stage}。", now)
+        if current["bond"]["rank"] != previous["bond"]["rank"]:
+            self.notebook.add_event(db, "bond_level", f"你和小白狐成了「{current['bond']['rank']}」。", now)
         rewards = {reward: label for reward, label in pet.rewards_at(pet.xp).items()
                    if reward not in previous["unlocked"]}
         if rewards:
             names = "、".join(rewards.values())
             self.notebook.add_event(db, "unlock", f"小白狐解锁了{names}。", now, rewards=list(rewards))
 
+    def reward_variety(self, db, pet, now):
+        progress = self.notebook.variety(db, now)
+        if not progress["claimed"] and len(progress["activities"]) >= progress["target"]:
+            pet.grow(12, 10)
+            self.notebook.add_event(db, "variety", "今天一起做了三种不同的事。获得 12 经验和 10 亲密度。", now)
+
     def advance(self, db, pet, now):
         if pet.play_is_due(now):
-            self.notebook.add_event(db, "play_done", "和小白狐一起玩完了一轮。", pet.scene_until,
+            completed_at = pet.scene_until
+            previous = pet.progress()
+            self.notebook.add_event(db, "play_done", "和小白狐一起玩完了一轮。", completed_at,
                                     play_event_id=pet.play_event_id)
             pet.play_event_id = 0
+            self.reward_variety(db, pet, completed_at)
+            self.milestone(db, pet, previous, completed_at)
         previous = pet.progress()
         for kind, finished_at, minutes in pet.advance(now):
             self.notebook.add_event(db, kind, f"一起自习了 {minutes} 分钟。", finished_at,
                                     minutes=minutes)
+            self.reward_variety(db, pet, finished_at)
             self.milestone(db, pet, previous, finished_at)
 
     def tick(self):
@@ -92,8 +110,10 @@ class Companion:
         if pet.mode != "awake" or pet.focus_phase or not pet.is_quiet(now) or self.chat_lock.locked():
             return False
         if self.demo_nudge_at is not None:
-            return now - max(pet.last_interaction, self.demo_nudge_at) >= self.nudge_interval
-        return (now - max(pet.last_interaction, pet.last_nudge_at) >= self.nudge_interval
+            delay = DEMO_NUDGE_COOLDOWN if self.demo_has_nudged else self.nudge_interval
+            return now - max(pet.last_interaction, self.demo_nudge_at) >= delay
+        return (now - pet.last_interaction >= self.nudge_interval
+                and now - pet.last_nudge_at >= (NUDGE_COOLDOWN if pet.greeting_cursor else self.nudge_interval)
                 and (pet.nudge_day != day_of(now) or pet.nudge_count < 3))
 
     def can_move_idly(self, pet, now):
@@ -106,28 +126,23 @@ class Companion:
         if not self.can_nudge(pet, now):
             return False
         mood = pet.mood(now)
-        lines = {
-            "hungry": "等你忙完，可以给我留一小口点心。",
-            "tired": "我有点困了，眯会儿再一起玩吧。",
-            "lonely": "我一个人待了一会儿。要不要摸摸我的头？",
-            "bored": "我在桌边待着。你要不要也歇一会儿？",
-        }
-        if mood not in lines:
-            return False
-        if mood in {"lonely", "bored"}:
+        menu = "greeting"
+        if mood in {"lonely", "bored", "calm", "happy"}:
             affection, playfulness = pet.traits["affection"], pet.traits["curiosity"]
             if pet.has_reward("study_invite") and (self.demo_nudge_at is not None or self.rng.random() < 0.5):
-                pet.open_menu("study_invite", now, proactive=True)
+                menu = "study_invite"
             elif affection >= 55 and affection > playfulness:
-                pet.open_menu("pat_invite", now, proactive=True)
+                menu = "pat_invite"
             elif playfulness >= 55 or self.notebook.has_completed_play(db):
-                pet.open_menu("invite", now, proactive=True)
-            else:
-                pet.speak(lines[mood], now)
-        else:
-            pet.speak(lines[mood], now)
+                menu = "invite"
+        line = GREETINGS[pet.greeting_cursor % len(GREETINGS)]
+        if pet.bond >= 75 and pet.greeting_cursor % 3 == 0:
+            line = f"老朋友，{line}"
+        pet.greeting_cursor += 1
+        pet.open_menu(menu, now, proactive=True, note=line)
         if self.demo_nudge_at is not None:
             self.demo_nudge_at = now
+            self.demo_has_nudged = True
             return True
         pet.last_nudge_at = now
         day = day_of(now)
@@ -140,12 +155,14 @@ class Companion:
     def view(self, db, pet, report, now):
         view = pet.view(now)
         if pet.menu_kind == "invite" and self.notebook.has_completed_play(db):
-            view["menu"]["prompt"] = "上次一起玩得很开心。今天还玩吗？"
+            recall = "上次一起玩得很开心。今天还玩吗？"
+            view["menu"]["prompt"] = f"{pet.menu_note}\n{recall}" if pet.menu_note else recall
         return {
             **view,
             "serverTime": now,
             "hardware": report,
             "today": self.notebook.goal_progress(db, now),
+            "variety": self.notebook.variety(db, now),
             "aiAvailable": self.provider.enabled,
         }
 
@@ -188,19 +205,69 @@ class Companion:
                 )
             else:
                 self.notebook.add_event(db, kind, message, now)
+            self.reward_variety(db, pet, now)
             self.milestone(db, pet, previous, now)
         pet.speak(message, now, 5)
         return accepted
 
-    def button(self, key, revision):
+    def pastime(self, db, pet, action, now):
+        if pet.mode == "sleep" or pet.focus_phase == "work":
+            pet.speak("等我醒了或我们休息时，再一起玩吧。", now)
+            return False
+        pet.last_interaction = now
+        previous = pet.progress()
+        if action == "quiz":
+            pet.open_menu("riddle", now)
+            pet.active_riddle = pet.quiz_cursor % len(RIDDLES)
+            pet.quiz_cursor += 1
+            return True
+        if action == "joke":
+            index = pet.joke_cursor % len(JOKES)
+            line = JOKES[index]
+            if pet.joke_cursor < len(JOKES):
+                pet.grow(2, 2, "affection", 1)
+            pet.joke_cursor += 1
+            pet.open_menu("joke_result", now, note=line)
+            self.notebook.add_event(db, "joke", line, now, joke=index)
+            if not pet.play_event_id and now >= pet.scene_until:
+                pet.react("happy", now)
+        else:
+            index = pet.active_riddle
+            question, options, answer, explanation = RIDDLES[index]
+            choice = int(action.removeprefix("answer-"))
+            correct = choice == answer
+            if index not in pet.answered_riddles:
+                pet.answered_riddles.append(index)
+            first_correct = correct and index not in pet.solved_riddles
+            if first_correct:
+                pet.solved_riddles.append(index)
+                pet.grow(6, 5, "curiosity", 2)
+            lead = "猜对啦！" if correct else "这次没猜中。"
+            reward = "\n首次猜对 · +6 经验 / +5 亲密度" if first_correct else ""
+            pet.open_menu("quiz_result", now, note=f"{lead}答案是 {options[answer]}。{explanation}{reward}")
+            pet.active_riddle = -1
+            if correct and not pet.play_event_id and now >= pet.scene_until:
+                pet.react("happy", now)
+            self.notebook.add_event(db, "riddle", question, now, question=index, correct=correct)
+        self.reward_variety(db, pet, now)
+        self.milestone(db, pet, previous, now)
+        return True
+
+    def button(self, key, revision, choice=None):
         with self.notebook.transaction(write=True) as db:
             now = self.clock()
             pet = self.notebook.pet(db, now)
             self.advance(db, pet, now)
             accepted = revision == pet.menu_revision
+            if choice is not None:
+                accepted = accepted and key == "center" and 0 <= choice < len(pet.menu_content()[1])
+                if accepted:
+                    pet.menu_index = choice
             if accepted:
                 action = pet.press(key, now)
-                if action:
+                if action and (action in PASTIME_ACTIONS or action.startswith("answer-")):
+                    self.pastime(db, pet, action, now)
+                elif action:
                     self.apply_care(db, pet, action, now, dialogue_revision=revision)
             self.notebook.save(db, pet)
             result = self.view(db, pet, self.hardware.snapshot(), now)
@@ -212,7 +279,10 @@ class Companion:
             pet = self.notebook.pet(db, now)
             self.advance(db, pet, now)
             pet.close_menu()
-            accepted = self.apply_care(db, pet, action, now, minutes)
+            if action in PASTIME_ACTIONS:
+                accepted = self.pastime(db, pet, action, now)
+            else:
+                accepted = self.apply_care(db, pet, action, now, minutes)
             self.notebook.save(db, pet)
             result = self.view(db, pet, self.hardware.snapshot(), now)
         return {"accepted": accepted, "state": result}
@@ -249,7 +319,7 @@ class Companion:
                 pet = self.notebook.pet(db, now)
                 self.advance(db, pet, now)
                 previous = pet.progress()
-                pet.grow(3, 1.5, "affection", 1.5)
+                pet.grow(3, 3, "affection", 1.5)
                 pet.company = min(100, pet.company + 8)
                 pet.last_interaction = now
                 if pet.mode == "awake" and pet.focus_phase != "work" and (
@@ -261,6 +331,7 @@ class Companion:
                 for learned in assertions:
                     self.notebook.save_fact(db, learned, now)
                 self.notebook.add_event(db, "chat", text, now, reply=reply, source=source)
+                self.reward_variety(db, pet, now)
                 self.milestone(db, pet, previous, now)
                 self.notebook.save(db, pet)
                 view = self.view(db, pet, self.hardware.snapshot(), now)

@@ -16,9 +16,14 @@ LABELS = {
     "sleep": "睡觉", "wake": "醒来",
     "focus_start": "开始自习", "focus_done": "完成自习", "focus_stop": "结束计时",
     "chat": "对话", "gesture": "挥手", "level": "成长", "unlock": "解锁",
+    "joke": "听笑话", "riddle": "脑筋急转弯", "bond_level": "关系进展", "variety": "陪伴奖励",
 }
 FACT_LABELS = {"name": "称呼", "like": "偏好", "habit": "习惯", "plan": "计划", "note": "便签"}
 DAILY_GOALS = {"pat": ("摸头", 2), "feed": ("投喂", 1), "chat": ("聊天", 2), "focus_done": ("自习分钟", 25)}
+ACTIVITY_GROUPS = {
+    "pat": "照顾", "feed": "照顾", "play_done": "玩耍", "chat": "聊天",
+    "focus_done": "自习", "joke": "笑话", "riddle": "猜题",
+}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS pet (
@@ -96,7 +101,7 @@ class Notebook:
             return Pet.new(now)
         data = json.loads(row["data"])
         pet = Pet(**data)
-        if "room" not in data and pet.menu_kind == "activities":
+        if ("room" not in data or "menu_note" not in data) and pet.menu_kind == "activities":
             pet.close_menu()
         return pet
 
@@ -174,6 +179,12 @@ class Notebook:
                 for kind, (label, target) in DAILY_GOALS.items()]
 
     @staticmethod
+    def variety(db, now):
+        kinds = {row["kind"] for row in db.execute("SELECT DISTINCT kind FROM event WHERE day = ?", (day_of(now),))}
+        return {"activities": sorted({ACTIVITY_GROUPS[kind] for kind in kinds if kind in ACTIVITY_GROUPS}),
+                "target": 3, "claimed": "variety" in kinds}
+
+    @staticmethod
     def diary(db):
         rows = db.execute("""
             SELECT day, kind, count(*) AS count,
@@ -192,11 +203,14 @@ class Notebook:
             for kind, line in [
                 ("pat", "摸摸头 {} 次"), ("feed", "吃点心 {} 次"), ("play_done", "一起玩了 {} 次"),
                 ("chat", "聊了 {} 句"), ("gesture", "打了 {} 次招呼"), ("focus_done", "陪你自习 {} 分钟"),
+                ("joke", "听了 {} 个笑话"), ("riddle", "猜了 {} 道题"),
             ]:
                 if counts[kind]:
                     parts.append(line.format(counts[kind]))
             if counts["level"]:
                 parts.append("小白狐长大了一点")
+            if counts["bond_level"]:
+                parts.append("关系又近了一点")
             if not parts:
                 parts.append("小白狐在桌上度过了安静的一天")
             result.append({"day": day, "text": "，".join(parts) + "。"})

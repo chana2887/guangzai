@@ -85,14 +85,25 @@ function render(next) {
     choices.hidden = !menu.choices.length;
     choices.replaceChildren(...menu.choices.map((label, index) => {
       const choice = document.createElement('li');
-      choice.textContent = label;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => pressKey('center', index, menu.revision);
+      choice.append(button);
       if (index === menu.selected) choice.setAttribute('aria-current', 'true');
       return choice;
     }));
   }
 
   element('open-growth').textContent = `${next.growth.stage} · ${next.personality}`;
-  element('bond').textContent = next.bond;
+  const bond = next.growth.bond;
+  element('bond').textContent = `${bond.value} / ${bond.max}`;
+  element('bond-rank').textContent = bond.rank;
+  element('bond-progress').max = bond.max;
+  element('bond-progress').value = bond.value;
+  element('bond-summary').textContent = bond.next
+    ? `${bond.rank} · 距离「${bond.next.rank}」还差 ${bond.next.value - bond.value} 点亲密度`
+    : `${bond.rank} · 亲密度已满`;
   element('growth').value = next.growth.percent;
   const xp = next.growth.next ? `${next.growth.xp} / ${next.growth.next} 经验` : `${next.growth.xp} 经验 · 已成熟`;
   element('growth').title = xp;
@@ -100,6 +111,15 @@ function render(next) {
   element('growth-rewards').textContent = next.growth.rewards.map(({ xp, labels }) =>
     `${next.growth.xp >= xp ? '已解锁' : xp + ' 经验解锁'} · ${labels.join('、')}`
   ).join('\n');
+  const { activities, target: varietyTarget, claimed } = next.variety;
+  element('variety-summary').textContent = claimed
+    ? '今日的多样陪伴奖励已领取 · +12 经验 / +10 亲密度'
+    : `今日不同互动 ${activities.length}/${varietyTarget}${activities.length ? ' · ' + activities.join('、') : ''} · 集齐获得 12 经验和 10 亲密度`;
+  const { greetings, jokes, answered, solved } = next.growth.collection;
+  metrics(element('collection-progress'), [
+    ['听过的问候', greetings], ['听过的笑话', jokes],
+    ['答过的题', answered], ['答对的题', solved],
+  ].map(([label, [value, target]]) => ({ label, value, target })));
   metrics(element('needs'), next.needs);
   metrics(element('traits'), next.traits);
   metrics(element('today'), next.today);
@@ -133,13 +153,14 @@ function inform(text) {
   noticeTimer = setTimeout(() => { notice.hidden = true; }, 4000);
 }
 
-function pressKey(key) {
+function pressKey(key, choice, shownRevision = state?.menu.revision) {
   if (!state) return;
   // Rapid presses from this window follow its last confirmed selection.
   const previous = pendingKeys || Promise.resolve(state.menu.revision);
   const next = previous.then(async (revision) => {
     if (revision === null) return null;
-    const result = await request('/api/button', { body: { key, revision } });
+    const body = choice === undefined ? { key, revision } : { key, revision: shownRevision, choice };
+    const result = await request('/api/button', { body });
     render(result.state);
     return result.accepted ? result.state.menu.revision : null;
   }).catch(() => {
@@ -166,6 +187,7 @@ async function action(name) {
     const minutes = Number(element('focus-minutes').value);
     const result = await request('/api/interact', { body: { action: name, minutes } });
     render(result.state);
+    if (name === 'joke' || name === 'quiz') element('stage').scrollIntoView({ block: 'nearest' });
   } catch {
     inform('互动暂未完成。请检查本地服务。');
   }
@@ -315,6 +337,7 @@ document.addEventListener('keydown', (event) => {
       event.target.closest?.('input, select, textarea, dialog, [contenteditable]')) return;
   if (event.key === 'Enter' && !state?.menu.choices.length &&
       event.target.closest?.('button:not([data-key]), a')) return;
+  if (event.key === 'Enter' && event.target.closest?.('#stage-choices button')) return;
   const handlers = {
     g: toggleProjection, '1': () => action('pat'), '2': () => action('feed'),
     '3': () => action('play'), '4': () => action('sleep'), '5': () => action('focus'),

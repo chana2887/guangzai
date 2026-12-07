@@ -59,7 +59,7 @@
       <section class="card companion" aria-label="宠物互动">
         <div class="pet-heading">
           <div><h2>养成</h2><button id="open-growth" class="text-button" type="button">幼体 · 性格养成中</button></div>
-          <div class="bond"><span>亲密度</span><strong id="bond">0</strong></div>
+          <div class="bond"><span id="bond-rank">初次见面</span><strong id="bond">0 / 1000</strong></div>
         </div>
         <progress id="growth" max="100" value="0" aria-label="成长进度"></progress>
         <div id="needs" class="needs" aria-label="宠物状态"></div>
@@ -68,6 +68,8 @@
           <button type="button" data-action="feed"><span aria-hidden="true">✿</span>投喂</button>
           <button type="button" data-action="play"><span aria-hidden="true">✦</span>玩一会儿</button>
           <button type="button" data-action="sleep" id="sleep"><span aria-hidden="true">☾</span><span id="sleep-label">睡觉</span></button>
+          <button type="button" data-action="joke">听笑话</button>
+          <button type="button" data-action="quiz">猜一题</button>
         </div>
         <div class="focus-control">
           <button type="button" data-action="focus" id="focus"><span aria-hidden="true">◷</span> <span id="focus-label">一起自习</span></button>
@@ -113,8 +115,12 @@
     <ul id="memory-list"></ul>
   </dialog>
   <dialog id="growth-dialog" aria-labelledby="growth-title">
-    <div class="row"><h2 id="growth-title">成长与性格</h2><form method="dialog"><button>关闭</button></form></div>
+    <div class="row"><h2 id="growth-title">成长与陪伴</h2><form method="dialog"><button>关闭</button></form></div>
     <p id="growth-summary" class="note"></p>
+    <p id="bond-summary" class="note"></p>
+    <progress id="bond-progress" max="1000" value="0" aria-label="亲密度进度"></progress>
+    <p id="variety-summary" class="note"></p>
+    <div id="collection-progress" class="needs" aria-label="陪伴收藏"></div>
     <p id="growth-rewards" class="note"></p>
     <div id="traits" class="traits"></div>
     <p class="note">摸头增加亲人，投喂增加活泼，玩耍增加好奇，完成自习增加专注。</p>
