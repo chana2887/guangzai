@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from collections import Counter
@@ -11,6 +12,7 @@ from hardware import HardwareBridge
 from notebook import day_of
 from pastimes import GREETINGS, JOKES, RIDDLES
 from pet import Pet
+from quotes import QUOTES
 
 
 class Clock:
@@ -347,7 +349,7 @@ class CompanionTests(unittest.TestCase):
             pet.notebook.save(db, profile)
         self.clock.step(110)
         menu = pet.state()["menu"]
-        self.assertEqual(menu["choices"], ["摸摸头", "听笑话", "猜一题", "晚点吧"])
+        self.assertEqual(menu["choices"], ["摸摸头", "听笑话", "猜一题", "读金句", "晚点吧"])
         self.clock.step(31)
         self.assertFalse(pet.button("center", menu["revision"])["accepted"])
         self.assertFalse(pet.state()["menu"]["choices"])
@@ -390,7 +392,7 @@ class CompanionTests(unittest.TestCase):
             pet.notebook.save(db, profile)
         self.clock.step(108)
         invite = pet.state()["menu"]
-        self.assertEqual(invite["choices"], ["一起玩", "听笑话", "猜一题", "晚点吧"])
+        self.assertEqual(invite["choices"], ["一起玩", "听笑话", "猜一题", "读金句", "晚点吧"])
         self.assertTrue(self.hardware.simulate("right"))
         state = pet.state()
         self.assertEqual((state["scene"], state["direction"]), ("look", "right"))
@@ -459,6 +461,51 @@ class CompanionTests(unittest.TestCase):
             self.assertIn(RIDDLES[0][3], result["menu"]["prompt"])
             self.assertEqual(result["growth"]["xp"], 0 if wrong else 6)
         self.assertEqual(result["growth"]["collection"]["answered"], [1, 30])
+
+    def test_quote_cards_show_sources_and_resume_the_deck_after_restart(self):
+        self.assertEqual(Counter(quote.language for quote in QUOTES),
+                         {"中文": 15, "英语": 15, "法语": 10, "德语": 10})
+        self.assertEqual(len({quote.text for quote in QUOTES}), 50)
+        for quote in QUOTES:
+            self.assertTrue(all(quote))
+            self.assertTrue(quote.source.startswith("https://"))
+
+        card = self.choose("读金句")["menu"]
+        self.assertIn(QUOTES[0].text, card["prompt"])
+        self.assertNotIn("source", card)
+        detail = self.key("center")["menu"]
+        for text in (QUOTES[0].translation, QUOTES[0].work, QUOTES[0].explanation):
+            self.assertIn(text, detail["prompt"])
+        self.assertEqual(detail["source"], QUOTES[0].source)
+        self.pet = self.open()
+        self.assertEqual(self.pet.state()["menu"], detail)
+        next_card = self.key("center")
+        self.assertIn(QUOTES[1].text, next_card["menu"]["prompt"])
+        self.assertEqual(next_card["growth"]["collection"]["quotes"], [2, 50])
+        self.assertEqual(next_card["growth"]["xp"], 0)
+
+    def test_legacy_quiz_positions_are_reset_without_losing_growth_or_scene(self):
+        with self.pet.notebook.transaction(write=True) as db:
+            legacy = self.pet.notebook.pet(db, self.clock()).export()
+            del legacy["pastime_edition"]
+            del legacy["quote_cursor"]
+            legacy.update(xp=442, bond=120, room="meadow", greeting_cursor=9,
+                          menu_kind="riddle", menu_index=1, menu_revision=30,
+                          menu_until=self.clock() + 50, active_riddle=0, joke_cursor=8,
+                          quiz_cursor=6, answered_riddles=[0, 1], solved_riddles=[0])
+            db.execute("UPDATE pet SET data = ? WHERE id = 1", (json.dumps(legacy),))
+            self.pet.notebook.add_event(db, "joke", "旧版笑话", self.clock(), joke=0)
+
+        self.pet = self.open()
+        state = self.pet.state()
+        self.assertEqual(state["growth"]["xp"], 442)
+        self.assertEqual(state["bond"], 120)
+        self.assertEqual(state["appearance"]["room"], "meadow")
+        self.assertEqual(state["growth"]["collection"]["greetings"], [9, 30])
+        self.assertEqual(state["growth"]["collection"]["jokes"], [0, 30])
+        self.assertFalse(self.pet.button("center", 30, 1)["accepted"])
+        self.assertIn("旧版笑话", [event["text"] for event in self.pet.history("events")])
+        self.assertEqual(self.pet.interact("quiz")["state"]["menu"]["prompt"], RIDDLES[0][0])
 
     def test_legacy_bond_keeps_its_value_and_can_grow_to_the_new_cap(self):
         with self.pet.notebook.transaction(write=True) as db:

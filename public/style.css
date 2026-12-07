@@ -124,6 +124,7 @@ h2 { font-size: 1rem; }
   .stage-message { max-width: min(78cqw, 24rem); max-height: 30cqh; }
 }
 #stage-message, #growth-rewards { white-space: pre-line; }
+#stage-source { color: #235c3c; font-size: .85em; }
 #stage-choices {
   display: flex;
   flex-wrap: wrap;

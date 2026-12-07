@@ -3,6 +3,7 @@
 from dataclasses import asdict, dataclass, field
 
 from pastimes import GREETINGS, JOKES, RIDDLES
+from quotes import QUOTES
 
 
 NEEDS = {"fullness": "饱腹", "energy": "精神", "company": "陪伴"}
@@ -61,7 +62,8 @@ IDLE_MOTION_SECONDS = {
 MAX_OFFLINE_SECONDS = 8 * 3600
 MENU_TIMEOUT = 30
 QUIZ_TIMEOUT = 75
-PASTIMES = (("joke", "听笑话"), ("quiz", "猜一题"))
+PASTIMES = (("joke", "听笑话"), ("quiz", "猜一题"), ("quote", "读金句"))
+PASTIME_ACTIONS = {action for action, _ in PASTIMES}
 MENUS = {
     "activities": ("想一起做点什么？", (
         ("pat", "摸摸头"), ("feed", "投喂"), ("invite", "玩耍"),
@@ -71,6 +73,8 @@ MENUS = {
     "pat_invite": ("你忙完啦？可以摸摸我的头吗？", (("pat", "摸摸头"), ("later", "晚点吧"))),
     "study_invite": ("要不要一起自习？", (("focus", "一起自习"), ("later", "晚点吧"))),
     "greeting": ("你好呀。", (("later", "晚点吧"),)),
+    "quote_card": ("", (("quote_info", "看译意"), ("quote", "下一句"), ("back", "先到这里"))),
+    "quote_detail": ("", (("quote", "下一句"), ("back", "先到这里"))),
     "quiz_result": ("", (("quiz", "再来一题"), ("back", "先到这里"))),
     "joke_result": ("", (("joke", "再讲一个"), ("quiz", "猜一题"), ("back", "先到这里"))),
 }
@@ -106,6 +110,8 @@ class Pet:
     nudge_day: str = ""
     nudge_count: int = 0
     greeting_cursor: int = 0
+    pastime_edition: int = 2
+    quote_cursor: int = 0
     joke_cursor: int = 0
     quiz_cursor: int = 0
     active_riddle: int = -1
@@ -279,8 +285,11 @@ class Pet:
 
     def menu_view(self):
         prompt, options = self.menu_content()
-        return {"revision": self.menu_revision, "prompt": prompt, "selected": self.menu_index,
+        menu = {"revision": self.menu_revision, "prompt": prompt, "selected": self.menu_index,
                 "choices": [label for _, label in options]}
+        if self.menu_kind == "quote_detail":
+            menu["source"] = QUOTES[(self.quote_cursor - 1) % len(QUOTES)].source
+        return menu
 
     def press(self, key, now):
         """Advance the menu, returning an action only on confirmation."""
@@ -301,10 +310,10 @@ class Pet:
                 self.speak(f"换好啦，{label}。", now, 5)
             elif action == "later":
                 self.speak("好呀，你忙。我在这里。", now, 5)
-            if action.startswith("answer-"):
+            if action == "quote_info" or action.startswith("answer-"):
                 return action
             self.close_menu()
-            return action if action in COOLDOWNS or action in {"joke", "quiz"} else None
+            return action if action in COOLDOWNS or action in PASTIME_ACTIONS else None
         else:
             offset = -1 if key == "left" else 1
             self.menu_index = (self.menu_index + offset) % len(self.menu_content()[1])
@@ -416,6 +425,7 @@ class Pet:
                 "jokes": [min(self.joke_cursor, len(JOKES)), len(JOKES)],
                 "answered": [len(self.answered_riddles), len(RIDDLES)],
                 "solved": [len(self.solved_riddles), len(RIDDLES)],
+                "quotes": [min(self.quote_cursor, len(QUOTES)), len(QUOTES)],
             },
         }
 

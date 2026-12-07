@@ -81,6 +81,10 @@ function render(next) {
   if (message.textContent !== line) message.textContent = line;
   if (renderedMenuRevision !== menu.revision) {
     renderedMenuRevision = menu.revision;
+    const source = element('stage-source');
+    source.hidden = !menu.source;
+    if (menu.source) source.href = menu.source;
+    else source.removeAttribute('href');
     const choices = element('stage-choices');
     choices.hidden = !menu.choices.length;
     choices.replaceChildren(...menu.choices.map((label, index) => {
@@ -115,10 +119,10 @@ function render(next) {
   element('variety-summary').textContent = claimed
     ? '今日的多样陪伴奖励已领取 · +12 经验 / +10 亲密度'
     : `今日不同互动 ${activities.length}/${varietyTarget}${activities.length ? ' · ' + activities.join('、') : ''} · 集齐获得 12 经验和 10 亲密度`;
-  const { greetings, jokes, answered, solved } = next.growth.collection;
+  const { greetings, jokes, answered, solved, quotes } = next.growth.collection;
   metrics(element('collection-progress'), [
     ['听过的问候', greetings], ['听过的笑话', jokes],
-    ['答过的题', answered], ['答对的题', solved],
+    ['答过的题', answered], ['答对的题', solved], ['读过的金句', quotes],
   ].map(([label, [value, target]]) => ({ label, value, target })));
   metrics(element('needs'), next.needs);
   metrics(element('traits'), next.traits);
@@ -187,7 +191,7 @@ async function action(name) {
     const minutes = Number(element('focus-minutes').value);
     const result = await request('/api/interact', { body: { action: name, minutes } });
     render(result.state);
-    if (name === 'joke' || name === 'quiz') element('stage').scrollIntoView({ block: 'nearest' });
+    if (['joke', 'quiz', 'quote'].includes(name)) element('stage').scrollIntoView({ block: 'nearest' });
   } catch {
     inform('互动暂未完成。请检查本地服务。');
   }

@@ -16,7 +16,7 @@ LABELS = {
     "sleep": "睡觉", "wake": "醒来",
     "focus_start": "开始自习", "focus_done": "完成自习", "focus_stop": "结束计时",
     "chat": "对话", "gesture": "挥手", "level": "成长", "unlock": "解锁",
-    "joke": "听笑话", "riddle": "脑筋急转弯", "bond_level": "关系进展", "variety": "陪伴奖励",
+    "joke": "听笑话", "riddle": "脑筋急转弯", "quote": "读金句", "bond_level": "关系进展", "variety": "陪伴奖励",
 }
 FACT_LABELS = {"name": "称呼", "like": "偏好", "habit": "习惯", "plan": "计划", "note": "便签"}
 DAILY_GOALS = {"pat": ("摸头", 2), "feed": ("投喂", 1), "chat": ("聊天", 2), "focus_done": ("自习分钟", 25)}
@@ -101,8 +101,15 @@ class Notebook:
             return Pet.new(now)
         data = json.loads(row["data"])
         pet = Pet(**data)
-        if ("room" not in data or "menu_note" not in data) and pet.menu_kind == "activities":
-            pet.close_menu()
+        if data.get("pastime_edition", 1) < 2:
+            # Old card positions refer to different content. Keep earned growth and the journal.
+            if pet.menu_kind in {"activities", "greeting", "invite", "pat_invite", "study_invite",
+                                 "riddle", "joke_result", "quiz_result"}:
+                pet.close_menu()
+            pet.joke_cursor = pet.quiz_cursor = 0
+            pet.answered_riddles.clear()
+            pet.solved_riddles.clear()
+            pet.pastime_edition = 2
         return pet
 
     @staticmethod

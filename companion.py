@@ -7,9 +7,9 @@ from threading import Lock
 from conversation import GREETING, PLAY_RECALL, RECALL, SAD, ChatProvider, learn, offline_reply
 from notebook import Notebook, day_of
 from pastimes import GREETINGS, JOKES, RIDDLES
-from pet import SCENE_SECONDS
+from pet import PASTIME_ACTIONS, SCENE_SECONDS
+from quotes import QUOTES
 
-PASTIME_ACTIONS = {"joke", "quiz"}
 ACTIONS = {"pat", "feed", "play", "sleep", "focus"} | PASTIME_ACTIONS
 FOCUS_MINUTES = {5, 15, 25, 45}
 NUDGE_SECONDS = 75
@@ -215,6 +215,18 @@ class Companion:
             pet.speak("等我醒了或我们休息时，再一起玩吧。", now)
             return False
         pet.last_interaction = now
+        if action == "quote":
+            index = pet.quote_cursor % len(QUOTES)
+            quote = QUOTES[index]
+            pet.quote_cursor += 1
+            pet.open_menu("quote_card", now, note=f"{quote.language} · {index + 1}/{len(QUOTES)}\n{quote.text}")
+            self.notebook.add_event(db, "quote", quote.text, now, work=quote.work)
+            return True
+        if action == "quote_info":
+            quote = QUOTES[(pet.quote_cursor - 1) % len(QUOTES)]
+            label = "白话" if quote.language == "中文" else "译意"
+            pet.open_menu("quote_detail", now, note=f"{label} · {quote.translation}\n出处 · {quote.work}\n{quote.explanation}")
+            return True
         previous = pet.progress()
         if action == "quiz":
             pet.open_menu("riddle", now)
@@ -265,7 +277,7 @@ class Companion:
                     pet.menu_index = choice
             if accepted:
                 action = pet.press(key, now)
-                if action and (action in PASTIME_ACTIONS or action.startswith("answer-")):
+                if action and (action in PASTIME_ACTIONS or action == "quote_info" or action.startswith("answer-")):
                     self.pastime(db, pet, action, now)
                 elif action:
                     self.apply_care(db, pet, action, now, dialogue_revision=revision)
