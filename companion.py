@@ -240,7 +240,7 @@ class Companion:
                 pet.grow(2, 2, "affection", 1)
             pet.joke_cursor += 1
             pet.open_menu("joke_result", now, note=line)
-            self.notebook.add_event(db, "joke", line, now, joke=index)
+            self.notebook.add_event(db, "joke", line, now, joke=index, edition=pet.joke_edition)
             if not pet.play_event_id and now >= pet.scene_until:
                 pet.react("happy", now)
         else:
@@ -339,7 +339,7 @@ class Companion:
                 ):
                     scene = "sad" if SAD.search(text) else "happy"
                     pet.react(scene, now, SCENE_SECONDS[scene])
-                pet.speak(reply, now, seconds=max(8, min(20, len(reply) / 6)))
+                pet.speak(reply, now, seconds=max(8, min(75, 5 + len(reply) / 4)))
                 for learned in assertions:
                     self.notebook.save_fact(db, learned, now)
                 self.notebook.add_event(db, "chat", text, now, reply=reply, source=source)

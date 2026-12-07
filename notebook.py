@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
+from pastimes import JOKE_EDITION
 from pet import Pet
 
 LABELS = {
@@ -106,10 +107,15 @@ class Notebook:
             if pet.menu_kind in {"activities", "greeting", "invite", "pat_invite", "study_invite",
                                  "riddle", "joke_result", "quiz_result"}:
                 pet.close_menu()
-            pet.joke_cursor = pet.quiz_cursor = 0
+            pet.quiz_cursor = 0
             pet.answered_riddles.clear()
             pet.solved_riddles.clear()
             pet.pastime_edition = 2
+        if data.get("joke_edition", 2) < JOKE_EDITION:
+            if pet.menu_kind == "joke_result":
+                pet.close_menu()
+            pet.joke_cursor = 0
+            pet.joke_edition = JOKE_EDITION
         return pet
 
     @staticmethod

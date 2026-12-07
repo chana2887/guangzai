@@ -489,6 +489,7 @@ class CompanionTests(unittest.TestCase):
             legacy = self.pet.notebook.pet(db, self.clock()).export()
             del legacy["pastime_edition"]
             del legacy["quote_cursor"]
+            del legacy["joke_edition"]
             legacy.update(xp=442, bond=120, room="meadow", greeting_cursor=9,
                           menu_kind="riddle", menu_index=1, menu_revision=30,
                           menu_until=self.clock() + 50, active_riddle=0, joke_cursor=8,
@@ -506,6 +507,20 @@ class CompanionTests(unittest.TestCase):
         self.assertFalse(self.pet.button("center", 30, 1)["accepted"])
         self.assertIn("旧版笑话", [event["text"] for event in self.pet.history("events")])
         self.assertEqual(self.pet.interact("quiz")["state"]["menu"]["prompt"], RIDDLES[0][0])
+
+    def test_joke_refresh_keeps_quiz_and_quote_progress(self):
+        with self.pet.notebook.transaction(write=True) as db:
+            legacy = self.pet.notebook.pet(db, self.clock()).export()
+            del legacy["joke_edition"]
+            legacy.update(joke_cursor=10, answered_riddles=[0], solved_riddles=[0], quote_cursor=5)
+            db.execute("UPDATE pet SET data = ? WHERE id = 1", (json.dumps(legacy),))
+
+        self.pet = self.open()
+        collection = self.pet.state()["growth"]["collection"]
+        self.assertEqual(collection["jokes"], [0, 30])
+        self.assertEqual(collection["solved"], [1, 30])
+        self.assertEqual(collection["quotes"], [5, 50])
+        self.assertIn(JOKES[0], self.pet.interact("joke")["state"]["menu"]["prompt"])
 
     def test_legacy_bond_keeps_its_value_and_can_grow_to_the_new_cap(self):
         with self.pet.notebook.transaction(write=True) as db:

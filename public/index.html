@@ -33,8 +33,16 @@
         <video class="pet-clip" muted playsinline preload="none" aria-hidden="true" hidden></video>
         <video class="pet-clip" muted playsinline preload="none" aria-hidden="true" hidden></video>
         <div class="stage-message" id="stage-bubble" hidden>
-          <p id="stage-message" role="status"></p>
-          <a id="stage-source" class="console" target="_blank" rel="noopener noreferrer" hidden>读原文 ↗</a>
+          <p id="stage-message" class="speech-copy" role="status"></p>
+          <p class="speech-copy speech-probe" aria-hidden="true"></p>
+          <div class="speech-footer">
+            <a id="stage-source" class="console" target="_blank" rel="noopener noreferrer" hidden>读原文 ↗</a>
+            <div class="speech-pages" aria-label="对话翻页" hidden>
+              <button type="button" data-page="previous" aria-label="上一页" title="上一页（Page Up）">‹</button>
+              <span></span>
+              <button type="button" data-page="next" aria-label="下一页" title="下一页（Page Down）">›</button>
+            </div>
+          </div>
         </div>
         <div class="stage-controls">
           <p id="stage-notice" role="status" hidden></p>

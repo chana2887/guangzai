@@ -2,7 +2,7 @@
 
 from dataclasses import asdict, dataclass, field
 
-from pastimes import GREETINGS, JOKES, RIDDLES
+from pastimes import GREETINGS, JOKE_EDITION, JOKES, RIDDLES
 from quotes import QUOTES
 
 
@@ -112,6 +112,7 @@ class Pet:
     greeting_cursor: int = 0
     pastime_edition: int = 2
     quote_cursor: int = 0
+    joke_edition: int = JOKE_EDITION
     joke_cursor: int = 0
     quiz_cursor: int = 0
     active_riddle: int = -1

@@ -1,4 +1,5 @@
 import { Display } from './display.js';
+import { SpeechBubble } from './speech.js';
 
 const element = (id) => document.getElementById(id);
 const display = new Display({
@@ -6,6 +7,7 @@ const display = new Display({
   videos: [...document.querySelectorAll('video.pet-clip')], form: element('optics-form'),
   sceneArt: element('scene-art'),
 });
+const speech = new SpeechBubble(element('stage'), element('stage-bubble'));
 const chat = element('chat');
 const chatStatus = element('chat-status');
 const chatInput = element('say');
@@ -75,16 +77,9 @@ function render(next) {
   }
   element('mood').textContent = next.mood;
   const menu = next.menu;
-  const line = menu.prompt || next.message;
-  element('stage-bubble').hidden = !line;
-  const message = element('stage-message');
-  if (message.textContent !== line) message.textContent = line;
+  speech.show(menu.prompt || next.message, menu.source);
   if (renderedMenuRevision !== menu.revision) {
     renderedMenuRevision = menu.revision;
-    const source = element('stage-source');
-    source.hidden = !menu.source;
-    if (menu.source) source.href = menu.source;
-    else source.removeAttribute('href');
     const choices = element('stage-choices');
     choices.hidden = !menu.choices.length;
     choices.replaceChildren(...menu.choices.map((label, index) => {
@@ -339,6 +334,11 @@ for (const button of document.querySelectorAll('[data-key]')) {
 document.addEventListener('keydown', (event) => {
   if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest?.('input, select, textarea, dialog, [contenteditable]')) return;
+  if (event.key === 'PageUp' || event.key === 'PageDown') {
+    if (speech.turn(event.key === 'PageUp' ? -1 : 1)) event.preventDefault();
+    return;
+  }
+  if (event.key === 'Enter' && event.target.closest?.('#stage-bubble button, #stage-bubble a')) return;
   if (event.key === 'Enter' && !state?.menu.choices.length &&
       event.target.closest?.('button:not([data-key]), a')) return;
   if (event.key === 'Enter' && event.target.closest?.('#stage-choices button')) return;

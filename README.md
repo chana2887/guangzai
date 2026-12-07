@@ -40,13 +40,13 @@ python server.py --demo --port 8784 --data-dir data/demo --open
 | **自习计时** | 控制台可选 5、15、25 或 45 分钟。接受小白狐的主动邀请会开始 25 分钟自习。完成后进入 5 分钟休息。 |
 | **记忆簿** | 查看称呼与偏好、互动对话、成长日记，可搜索和导出 JSON。默认使用本机 SQLite 存档 `data/guangzai.sqlite3`。 |
 
-笑话参考了 [AskReddit 短笑话征集](https://www.reddit.com/r/AskReddit/comments/1acii3m/whats_a_short_clean_joke_that_gets_a_laugh_every/) 的短对话形式。猜题参考了 [经典反直觉题选集](https://note.com/nouteki_lab/n/neba44e72b04d?hl=en)，并加上数字推理和文字题。每条金句的原文链接随卡片提供。
+中文笑话取材于校园、家庭和小店里的误会，也参考了 [《孔子学院》中文课堂](https://confuciusmag.com/wp-content/uploads/2016/01/28_ZB34_chinese_class.pdf#page=2) 的公交笑话。猜题参考了 [经典反直觉题选集](https://note.com/nouteki_lab/n/neba44e72b04d?hl=en)，并加上数字推理和文字题。每条金句的原文链接随卡片提供。
 
 ## 动画与黑底投影
 
 默认服装使用 14 段成片。六套换装素材各有五种动作，覆盖眨眼摆尾、打瞌睡、睡着与醒来、开心歪头及左右张望。左右感应使用张望片对应方向的片段。投喂和玩耍时，穿着新衣的小白狐用开心歪头回应。
 
-动画对齐了角色高度、前爪落点和面部亮度。选择「换场景」可在 180 经验后切换月窗书房、萤火草地、幽光森林、秋枫小径、雪山神社、极光冰洞与云端遗迹。原有黑底仍可通过「默认场景」使用。角色台词在右上方，互动选项和计时在画面下方。[原片与动作核对表](docs/动画核对.md)
+动画对齐了角色高度、前爪落点和面部亮度。选择「换场景」可在 180 经验后切换月窗书房、萤火草地、幽光森林、秋枫小径、雪山神社、极光冰洞与云端遗迹。原有黑底仍可通过「默认场景」使用。角色台词在右上方，气泡尖角朝向小白狐。长文可以用气泡里的箭头或键盘 Page Up / Page Down 翻页。互动选项和计时在画面下方。[原片与动作核对表](docs/动画核对.md)
 
 替换片段时，把成片放到 `public/animations/`。基础动作填 `clips`，服装动作填 `outfits.<服装ID>.clips`，同套备用静帧填 `poster`。场景背景填 `scenes`。黑底 MP4 配有同名带透明通道的 WebM 时，把 MP4 文件名加入 `transparent`，同套透明静帧用 `-alpha.png` 后缀。[当前动画清单](public/animations/manifest.json)
 
