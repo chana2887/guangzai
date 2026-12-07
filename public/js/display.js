@@ -14,6 +14,7 @@ const ONE_SHOTS = new Set([
 const CLIP_NAME = /^[a-zA-Z0-9_-]+\.(mp4|webm)$/;
 const IMAGE_NAME = /^[a-zA-Z0-9_-]+\.(png|webp)$/;
 const DEFAULT_POSTER = '/animations/fox-idle.png';
+const ALPHA_POSTER = '/animations/fox-idle-alpha.png';
 
 function readClips(clips) {
   return Object.fromEntries(Object.entries(clips || {}).filter(([name, clip]) =>
@@ -22,7 +23,7 @@ function readClips(clips) {
 }
 
 export class Display {
-  constructor({ optics, character, videos, form, decor, sceneArt, lampArt, booksArt }) {
+  constructor({ optics, character, videos, form, sceneArt }) {
     this.optics = optics;
     this.character = character;
     this.videos = videos;
@@ -30,13 +31,15 @@ export class Display {
     this.loading = null;
     this.outgoingVideo = null;
     this.crossfade = null;
+    this.crossfadeOut = null;
     this.lastRetryAt = -Infinity;
     this.form = form;
-    this.decor = decor;
-    this.roomImages = { scene: sceneArt, lamp: lampArt, books: booksArt };
+    this.sceneArt = sceneArt;
     this.clips = {};
     this.outfits = new Map();
-    this.studyArt = {};
+    this.scenes = {};
+    this.transparent = new Set();
+    this.withBackground = false;
     this.failed = new Set();
     this.scene = { state: 'idle', direction: '' };
     this.appearance = { room: 'plain', outfit: 'plain' };
@@ -48,7 +51,8 @@ export class Display {
       if (event.key === OPTICS_KEY && event.newValue) this.loadOptics();
     });
     character.addEventListener('error', () => {
-      if (character.getAttribute('src') !== DEFAULT_POSTER) character.src = DEFAULT_POSTER;
+      const fallback = this.withBackground ? ALPHA_POSTER : DEFAULT_POSTER;
+      if (character.getAttribute('src') !== fallback) character.src = fallback;
     });
     const resume = () => {
       if (document.hidden) return;
@@ -79,10 +83,8 @@ export class Display {
         }
       });
     }
-    for (const image of Object.values(this.roomImages)) {
-      image.addEventListener('load', () => { image.hidden = !image.hasAttribute('src'); });
-      image.addEventListener('error', () => { image.hidden = true; });
-    }
+    sceneArt.addEventListener('load', () => { sceneArt.hidden = !sceneArt.hasAttribute('src'); });
+    sceneArt.addEventListener('error', () => { sceneArt.hidden = true; });
   }
 
   async loadClips() {
@@ -94,8 +96,8 @@ export class Display {
       this.outfits = new Map(Object.entries(manifest.outfits || {}).map(([key, outfit]) => [
         key, { clips: readClips(outfit?.clips || outfit), poster: outfit?.poster },
       ]));
-      const study = manifest.scenes?.study;
-      this.studyArt = typeof study === 'string' ? { scene: study } : (study || {});
+      this.scenes = manifest.scenes || {};
+      this.transparent = new Set(manifest.transparent || []);
       this.show(this.scene.state, this.scene.direction);
     } catch (error) {
       console.warn('动画配置读取失败', error.message);
@@ -108,8 +110,9 @@ export class Display {
     this.updateRoom(appearance.room);
     const directional = direction && `${state}-${direction}`;
     const outfit = this.outfits.get(appearance.outfit);
-    const poster = typeof outfit?.poster === 'string' && IMAGE_NAME.test(outfit.poster)
+    const basePoster = typeof outfit?.poster === 'string' && IMAGE_NAME.test(outfit.poster)
       ? `/animations/${outfit.poster}` : DEFAULT_POSTER;
+    const poster = this.withBackground ? basePoster.replace(/\.(png|webp)$/, '-alpha.png') : basePoster;
     if (this.character.getAttribute('src') !== poster) this.character.src = poster;
     const dressed = this.availableClip(outfit?.clips[directional], outfit?.clips[state]);
     const dressedIdle = this.availableClip(outfit?.clips.idle);
@@ -120,20 +123,29 @@ export class Display {
   }
 
   updateRoom(room) {
-    this.decor.dataset.room = room;
-    for (const [kind, image] of Object.entries(this.roomImages)) {
-      const filename = this.studyArt[kind];
-      const url = room === 'study' && typeof filename === 'string' && IMAGE_NAME.test(filename)
-        ? `/animations/${filename}` : '';
-      if ((image.getAttribute('src') || '') === url) continue;
-      image.hidden = true;
-      if (url) image.src = url;
-      else image.removeAttribute('src');
+    const filename = this.scenes[room];
+    const url = typeof filename === 'string' && IMAGE_NAME.test(filename) ? `/animations/${filename}` : '';
+    if (this.withBackground !== Boolean(url)) {
+      this.withBackground = Boolean(url);
+      this.clearLoading();
+      this.clearActive();
     }
+    this.optics.dataset.room = room;
+    const image = this.sceneArt;
+    if ((image.getAttribute('src') || '') === url) return;
+    image.hidden = true;
+    if (url) image.src = url;
+    else image.removeAttribute('src');
   }
 
   availableClip(...clips) {
-    return clips.find((clip) => clip && !this.failed.has(clip));
+    for (const clip of clips) {
+      if (!clip) continue;
+      const path = this.withBackground
+        ? (this.transparent.has(clip) ? clip.replace(/\.mp4$/, '.webm') : null)
+        : clip;
+      if (path && !this.failed.has(path)) return path;
+    }
   }
 
   baseClip(state) {
@@ -158,10 +170,15 @@ export class Display {
       return;
     }
     this.crossfade = video.animate({ opacity: [0, 1] }, { duration: 140, easing: 'ease-out' });
+    if (this.withBackground) {
+      this.crossfadeOut = this.outgoingVideo.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-out' });
+    }
     this.crossfade.onfinish = () => this.finishTransition();
   }
 
   finishTransition() {
+    this.crossfadeOut?.cancel();
+    this.crossfadeOut = null;
     if (this.crossfade) {
       this.crossfade.onfinish = null;
       this.crossfade.cancel();

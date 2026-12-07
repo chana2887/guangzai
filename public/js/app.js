@@ -4,8 +4,7 @@ const element = (id) => document.getElementById(id);
 const display = new Display({
   optics: element('optics'), character: element('character'),
   videos: [...document.querySelectorAll('video.pet-clip')], form: element('optics-form'),
-  decor: element('scene-decor'),
-  sceneArt: element('scene-art'), lampArt: element('lamp-art'), booksArt: element('books-art'),
+  sceneArt: element('scene-art'),
 });
 const chat = element('chat');
 const chatStatus = element('chat-status');

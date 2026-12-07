@@ -33,6 +33,7 @@ function fixture() {
   globalThis.IntersectionObserver = class { observe() {} };
   const optics = new EventTarget();
   optics.style = { setProperty() {} };
+  optics.dataset = {};
   const form = new EventTarget();
   form.elements = Object.assign([], {
     flipX: {}, flipY: {}, rotation: { value: 0 },
@@ -41,12 +42,13 @@ function fixture() {
   const character = new EventTarget();
   character.hidden = false;
   character.getAttribute = () => character.src;
+  const sceneArt = new EventTarget();
+  sceneArt.getAttribute = () => sceneArt.src;
+  sceneArt.removeAttribute = () => { sceneArt.src = ''; };
   const videos = [new Video(), new Video()];
   const display = new Display({
-    optics, character, videos, form, decor: { dataset: {} },
-    sceneArt: new EventTarget(), lampArt: new EventTarget(), booksArt: new EventTarget(),
+    optics, character, videos, form, sceneArt,
   });
-  display.updateRoom = () => {};
   display.clips = { idle: 'idle.mp4', play: 'play.mp4', sleep: 'sleep.mp4' };
   return { display, character, videos };
 }
@@ -130,4 +132,21 @@ test('equipped outfits keep their look direction and fall back to their own idle
   assert.equal(second.src, '/animations/forest-idle.mp4');
   assert.equal(second.loop, true);
   assert.equal(character.src, '/animations/forest-poster.png');
+});
+
+test('scenes use transparent video and keep the backdrop if an animation is missing', async () => {
+  const { display, character, videos: [video] } = fixture();
+  display.scenes = { study: 'scene-study.webp' };
+  display.transparent.add('idle.mp4');
+  display.show('idle');
+  await firstFrame(video);
+  display.show('idle', '', { room: 'study', outfit: 'plain' });
+  assert.equal(character.hidden, false);
+  assert.equal(character.src, '/animations/fox-idle-alpha.png');
+  assert.equal(video.src, '/animations/idle.webm');
+  await firstFrame(video);
+  display.fallback('idle.webm');
+  assert.equal(character.hidden, false);
+  assert.equal(video.hidden, true);
+  assert.equal(display.sceneArt.src, '/animations/scene-study.webp');
 });

@@ -21,14 +21,22 @@ OUTFIT_REWARDS = {
     180: (("navy", "深蓝斗篷"), ("mint", "薄荷绿背带裤")),
     400: (("moon", "银白月纹斗篷"), ("cloud", "白纱云纹礼服")),
 }
+SCENE_REWARDS = (
+    ("study", "书房"),
+    ("meadow", "萤火草地"),
+    ("woods", "幽光森林"),
+    ("maple", "秋枫小径"),
+    ("snow", "雪山神社"),
+    ("crystal", "极光冰洞"),
+    ("cloudscape", "云端遗迹"),
+)
 REWARDS = {
     60: (("wave", "挥手"), *OUTFIT_REWARDS[60]),
-    180: (("study_invite", "主动邀约自习"), ("study", "书房"),
-          *OUTFIT_REWARDS[180]),
+    180: (("study_invite", "主动邀约自习"), *SCENE_REWARDS, *OUTFIT_REWARDS[180]),
     400: OUTFIT_REWARDS[400],
 }
 APPEARANCE = {
-    "room": (("plain", "默认场景"), ("study", "书房")),
+    "room": (("plain", "默认场景"), *SCENE_REWARDS),
     "outfit": (("plain", "默认服装"),) + tuple(
         outfit for rewards in OUTFIT_REWARDS.values() for outfit in rewards
     ),

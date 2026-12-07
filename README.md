@@ -41,9 +41,9 @@ python server.py --demo --port 8784 --data-dir data/demo --open
 
 默认服装使用 14 段成片。六套换装素材各有五种动作，覆盖眨眼摆尾、打瞌睡、睡着与醒来、开心歪头及左右张望。左右感应使用张望片对应方向的片段。投喂和玩耍时，穿着新衣的小白狐用开心歪头回应。
 
-动画用同一黑底画布对齐角色高度、前爪落点和面部亮度。切换时短暂叠化。角色台词在右上方，互动选项和计时在画面下方。
+动画对齐了角色高度、前爪落点和面部亮度。选择「换场景」可在 180 经验后切换月窗书房、萤火草地、幽光森林、秋枫小径、雪山神社、极光冰洞与云端遗迹。原有黑底仍可通过「默认场景」使用。角色台词在右上方，互动选项和计时在画面下方。[原片与动作核对表](docs/动画核对.md)
 
-替换片段时，把 MP4/WebM 放到 `public/animations/`。基础动作填 `clips`，服装动作填 `outfits.<服装ID>.clips`，同套备用静帧填 `poster`。台灯和书本填 `scenes.study`。为耳尖、尾巴、右上方台词和下方菜单留边。[当前动画清单](public/animations/manifest.json)
+替换片段时，把成片放到 `public/animations/`。基础动作填 `clips`，服装动作填 `outfits.<服装ID>.clips`，同套备用静帧填 `poster`。场景背景填 `scenes`。黑底 MP4 配有同名带透明通道的 WebM 时，把 MP4 文件名加入 `transparent`，同套透明静帧用 `-alpha.png` 后缀。[当前动画清单](public/animations/manifest.json)
 
 ## 接入 API 对话
 
