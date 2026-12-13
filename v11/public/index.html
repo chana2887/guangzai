@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>光崽 · 七站来信 V11</title>
+  <link rel="icon" href="/fox.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/journey.css">
+  <script>if (new URLSearchParams(location.search).get('projection') === '1') document.documentElement.classList.add('projection');</script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead console">
+      <div class="brand">
+        <img src="/fox.svg" width="45" height="45" alt="">
+        <h1>光崽</h1><span class="edition">七站来信 <b>V11</b></span>
+      </div>
+      <div class="display-buttons">
+        <button id="open-memory" data-icon="book">记忆簿</button>
+        <button id="open-optics" data-icon="settings" title="画面校准与转台联调">设备</button>
+        <button id="fullscreen" data-icon="full" aria-label="全屏" title="全屏"></button>
+        <button id="projection" data-icon="projection" class="primary">投影模式</button>
+      </div>
+    </header>
+    <div class="display-column">
+      <section class="stage" id="stage" aria-label="宠物画面">
+        <div class="stage-label console"><span class="indicator"></span><span id="mood">待机</span></div>
+        <div class="wardrobe console">
+          <button data-action="room" data-icon="mountain" id="where"><span id="place">萤火草地</span></button>
+          <button data-action="outfit" data-icon="outfit">换装</button>
+        </div>
+      <div class="optics" id="optics">
+        <div id="calibration" aria-hidden="true"><b>↑ 上</b><span>左 L</span><span>R 右</span><b>下 ↓</b></div>
+        <img id="scene-art" alt="" aria-hidden="true" hidden>
+        <div class="contact-shadow" aria-hidden="true"></div>
+        <img id="character" class="pet-clip" src="/animations/fox-idle.png" alt="" aria-hidden="true">
+        <video class="pet-clip" muted playsinline preload="none" aria-hidden="true" hidden></video>
+        <video class="pet-clip" muted playsinline preload="none" aria-hidden="true" hidden></video>
+        <button id="touch" type="button" class="console" aria-label="轻触小白狐，摸摸头" title="轻触摸头，长按陪它玩"></button>
+        <div id="effects" aria-hidden="true"></div>
+        <div id="guide" aria-hidden="true" hidden></div>
+        <div id="signal" hidden aria-hidden="true"></div>
+        <div class="stage-message" id="stage-bubble" hidden>
+          <p id="stage-message" class="speech-copy" role="status"></p>
+          <p class="speech-copy speech-probe" aria-hidden="true"></p>
+          <div class="speech-footer">
+            <a id="stage-source" class="console" target="_blank" rel="noopener noreferrer" hidden>读原文 ↗</a>
+            <div class="speech-pages" aria-label="对话翻页" hidden>
+              <button type="button" data-page="previous" aria-label="上一页" title="上一页（Page Up）">‹</button>
+              <span></span>
+              <button type="button" data-page="next" aria-label="下一页" title="下一页（Page Down）">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage-controls">
+          <div id="echo-dots" hidden></div>
+          <p id="stage-notice" role="status" hidden></p>
+          <div id="focus-clock" class="focus-clock" hidden></div>
+          <ul id="stage-choices" aria-label="可选操作" hidden></ul>
+        </div>
+      </div>
+      <div id="gain" role="status" hidden></div>
+      </section>
+      <form id="chat" class="console" autocomplete="off">
+        <span data-icon="chat" aria-hidden="true"></span>
+        <input id="say" name="message" aria-label="跟小白狐说话" maxlength="240" placeholder="告诉我你的名字，或者聊聊你喜欢的事…" required>
+        <span id="chat-status" role="status">本地对话</span>
+        <button id="send" type="submit" class="primary" data-icon="send" aria-label="发送"></button>
+      </form>
+      <p id="chat-reply" class="sr-only" role="status"></p>
+      <section class="postbox console" aria-label="旅行手帐">
+        <div class="row"><h2 data-icon="pin">七站来信</h2><button id="album" class="text-button">纪念册</button></div>
+        <div id="route" aria-label="旅行路线"></div>
+        <button class="primary" data-action="trip" id="depart">从萤火草地出发</button>
+      </section>
+      <section class="card daily console">
+        <div class="row"><h2 data-icon="sun">今天一起做的事</h2><span id="daily-label"></span></div>
+        <div id="today"></div>
+      </section>
+    </div>
+    <aside class="controls console">
+      <section class="card companion">
+        <div class="pet-heading">
+          <div><h2>小白狐</h2><button id="open-growth" class="text-button">成长详情</button></div>
+          <div class="bond"><span id="bond-rank"></span><strong id="bond"></strong></div>
+        </div>
+        <div class="row xp"><span id="next-level"></span><b id="exp"></b></div>
+        <progress id="growth" max="100" value="0" aria-label="成长进度"></progress>
+        <div id="needs" class="needs" aria-label="宠物状态"></div>
+        <div class="actions">
+          <button data-action="pat" data-icon="heart">摸头</button>
+          <button data-action="feed" data-icon="apple">投喂</button>
+          <button data-action="play" data-icon="ball">玩耍</button>
+          <button data-action="sleep" id="sleep" data-icon="moon"><span id="sleep-label">睡觉</span></button>
+        </div>
+      </section>
+      <section class="card playbook">
+        <button class="feature trail" data-action="trip">
+          <span class="feature-art" data-icon="pin"></span>
+          <span><strong>七站来信</strong><small id="trail-caption">和小白狐一起送一封信</small></span>
+          <span class="jump" data-icon="next"></span>
+        </button>
+        <button class="feature" data-action="echo">
+          <span class="feature-art" data-icon="spark"></span>
+          <span><strong>萤火回声</strong><small id="record">跟着萤火，记住左右</small></span>
+          <span class="jump" data-icon="next"></span>
+        </button>
+        <div class="leisure">
+          <button data-action="quiz" data-icon="idea">猜一题</button>
+          <button data-action="joke" data-icon="smile">听笑话</button>
+          <button data-action="quote" data-icon="book">读金句</button>
+        </div>
+        <div class="focus-control">
+          <button data-action="focus" id="focus" data-icon="clock"><span id="focus-label">一起自习</span></button>
+          <select id="focus-minutes" aria-label="自习时长">
+            <option value="5">5 分钟</option><option value="15">15 分钟</option>
+            <option value="25" selected>25 分钟</option><option value="45">45 分钟</option>
+          </select>
+        </div>
+      </section>
+      <section class="card key-panel">
+        <div class="row"><h2>装置按键</h2><span id="key-tip">左右切换 · 回车确认</span></div>
+        <div class="device-keys">
+          <button data-key="left" aria-label="模拟左键">←</button>
+          <button data-key="center" class="primary">确认</button>
+          <button data-key="right" aria-label="模拟右键">→</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="passport" aria-labelledby="passport-title">
+    <div class="row"><h2 id="passport-title">旅行纪念册</h2><form method="dialog"><button>关闭</button></form></div>
+    <p class="note" id="collection"></p>
+    <ol id="pages"></ol>
+    <p class="note">每站有两份纪念品。走完全程后可重游，新的选择会带来不同的回信。</p>
+  </dialog>
+  <dialog id="memory-dialog" aria-labelledby="memory-title">
+    <div class="row"><h2 id="memory-title">小白狐的记忆簿</h2><form method="dialog"><button>关闭</button></form></div>
+    <div class="memory-tools">
+      <input id="memory-search" aria-label="搜索记忆" placeholder="搜一搜它记住的事">
+      <button id="export-memory" type="button">导出</button>
+    </div>
+    <div class="memory-tabs" aria-label="记忆类型">
+      <button type="button" data-memory="facts" aria-pressed="true">记住的事</button>
+      <button type="button" data-memory="events" aria-pressed="false">互动与对话</button>
+      <button type="button" data-memory="diary" aria-pressed="false">成长日记</button>
+    </div>
+    <label id="old-facts" class="note"><input type="checkbox" id="include-past">显示已更新或收起的记忆</label>
+    <ul id="memory-list"></ul>
+  </dialog>
+  <dialog id="growth-dialog" aria-labelledby="growth-title">
+    <div class="row"><h2 id="growth-title">成长与陪伴</h2><form method="dialog"><button>关闭</button></form></div>
+    <p id="growth-summary" class="note"></p>
+    <p id="bond-summary" class="note"></p>
+    <progress id="bond-progress" max="1000" value="0" aria-label="亲密度进度"></progress>
+    <p id="variety-summary" class="note"></p>
+    <div id="collection-progress" class="needs" aria-label="陪伴收藏"></div>
+    <p id="talent" class="note"></p>
+    <p id="growth-rewards" class="note"></p>
+    <div id="traits" class="traits"></div>
+    <p class="note">摸头增加亲人，投喂增加活泼，玩耍增加好奇，完成自习增加专注。</p>
+  </dialog>
+  <dialog id="optics-dialog" aria-labelledby="optics-title">
+    <div class="row"><h2 id="optics-title">画面校准</h2><form method="dialog"><button>关闭</button></form></div>
+<section class="card hardware" aria-label="转台联调">
+        <div class="row"><h2>转台联调</h2><span id="connection" class="chip">正在读取</span></div>
+        <div class="sensors">
+          <div><span class="sensor-light" id="left-light"></span>左红外</div>
+          <div><span class="sensor-light" id="right-light"></span>右红外</div>
+          <div id="target">目标：居中</div>
+        </div>
+        <div class="simulate" id="simulate" hidden>
+          <button type="button" data-zone="left">模拟左手</button>
+          <button type="button" data-zone="both">模拟双侧</button>
+          <button type="button" data-zone="right">模拟右手</button>
+        </div>
+      </section>
+    <form id="optics-form">
+      <label><input name="flipX" type="checkbox">水平镜像</label>
+      <label><input name="flipY" type="checkbox" checked>上下翻转（底屏反射）</label>
+      <label>旋转<select name="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+      <label>大小<input name="scale" type="range" min="50" max="140" value="100"></label>
+      <label>水平位置<input name="x" type="range" min="-30" max="30" value="0"></label>
+      <label>垂直位置<input name="y" type="range" min="-30" max="30" value="0"></label>
+      <label><input name="grid" type="checkbox">显示投影校准框</label>
+      <button type="reset">恢复默认</button>
+    </form>
+    <p class="note">只调整投影，控制页始终正向。请在反射板上看校准框，调好后取消勾选。按 G 切换画面。</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光崽 · 单片反射试投</title>
+<style>
+*{box-sizing:border-box}
+html,body{background:#000;color:#fffbf2;width:100%;height:100%;margin:0;overflow:hidden;font:16px/1.65 "Microsoft YaHei",sans-serif}
+video{display:block;width:100%;height:100%;object-fit:contain}
+section{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8vh 1em 4vh;text-align:center;background:linear-gradient(transparent,#000 37%)}
+button{font:inherit;font-weight:700;color:#052c2a;background:#a4edd9;padding:.68em 2em;border:0;border-radius:100px;cursor:pointer}
+p{margin:.6em 0 0;font-size:clamp(12px,2.4vh,18px);color:#abb9c5}
+:fullscreen section{display:none}
+:fullscreen{cursor:none}
+</style>
+<video loop autoplay muted playsinline disablepictureinpicture src="Guangzai-HDMI.mp4"></video>
+<section><button type="button">点击全屏试投</button><p>将窗口移到小屏，默认上下翻转。按 V 切换上下，按 H 切换左右，按 Esc 退出。</p></section>
+<script>
+const clip=document.querySelector('video'), button=document.querySelector('button');
+const note=document.querySelector('p');
+let x=1,y=1;
+function unavailable(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  note.textContent='请先完整解压，并把 Guangzai-HDMI.mp4 与本页面放在同一文件夹内。';
+}
+clip.addEventListener('error',unavailable);
+button.onclick=async()=>{
+  const playing=clip.play();
+  try{await document.documentElement.requestFullscreen()}
+  catch{note.textContent='可按 F11 手动全屏，按空格隐藏或显示提示。'}
+  playing.catch(unavailable);
+};
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.code==='KeyH')x=-x;
+ if(e.code==='KeyV')y=-y;
+ if(e.code==='Space'){
+   e.preventDefault();
+   const box=document.querySelector('section');
+   box.style.visibility=box.style.visibility==='hidden'?'':'hidden';
+   document.body.style.cursor=box.style.visibility==='hidden'?'none':'';
+ }
+ clip.style.transform='scale('+x+','+y+')';
+});
+</script>
+</html>
