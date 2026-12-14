@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>光崽 · 萤火之约 V13</title>
+<style>/*STYLE*/</style>
+<body>
+<main id="world">
+  <div id="view">
+    <div id="land"></div><div id="dust"></div>
+    <div id="spot"></div>
+    <div id="fox"><img alt="光崽" id="still"><video muted playsinline></video><video muted playsinline></video></div>
+    <div id="trail"></div><div id="pool"></div>
+    <button class="fly left" data-side="L" aria-label="左边的萤火虫"><i></i></button>
+    <button class="fly right" data-side="R" aria-label="右边的萤火虫"><i></i></button>
+    <div id="prize" hidden>
+      <svg id="lamp" viewBox="0 0 100 135" fill="none" stroke="#ffe6a4" stroke-width="3">
+      <defs><radialGradient id="lit"><stop stop-color="#fffed9"/><stop offset=".55" stop-color="#ffda74"/><stop offset="1" stop-color="#ea783a"/></radialGradient></defs>
+      <path d="M30 35Q50 -20 70 35"/><path fill="url(#lit)" d="M29 36C-6 52 14 92 31 99H69C86 92 106 52 71 36Z"/>
+      <path d="M33 36Q10 66 34 99M67 36Q90 66 66 99M50 38V99" opacity=".6"/>
+      <path fill="#754427" d="M24 31H76V38H24ZM27 97H73V104H27Z"/><path d="M50 105V137M45 116L42 131M55 116L58 131"/></svg>
+      <div id="sparkles">✦<i>✧</i><b>✦</b><em>✧</em></div>
+    </div>
+    <header aria-live="polite"><div id="chapter"></div><h1 id="line"></h1><p id="sub"></p><div id="beats"></div></header>
+    <nav id="choices" aria-label="互动选项"></nav>
+    <div id="hint"></div>
+  </div>
+  <div id="bar">
+    <div id="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M4 6 15 12Q20 10 25 12L36 6 33 23 36 26 20 35 4 26 7 23Z"/><path d="M11 22l5 2m8 0 5-2m-11 6h4"/></svg>光崽<small>V13</small></div>
+    <div id="modes"><button id="long">完整旅行</button><button id="quick">45 秒快闪</button></div>
+    <div class="tools"><button id="audio" title="轻音效 · M">音效关</button><button id="full" title="全屏 · F">全屏</button><button id="black" title="黑底反射 · G">投影</button><button id="free">自由互动 ↗</button></div>
+  </div>
+  <footer><div><span id="input">键盘 / 点击</span><button id="serial">连接串口</button></div><button id="reset">↻ 重新开始</button></footer>
+  <div id="return" hidden><button id="upright">上下翻转 V</button><button id="leave">退出投影 G</button></div>
+  <button id="photo" hidden>保存纪念卡 ↓</button>
+  <div id="notice" role="status" hidden></div>
+</main>
+<section id="daily" hidden><div><button id="back">← 回到萤火之约</button><span>自由互动 · 独立存档</span></div><iframe title="光崽自由互动"></iframe></section>
+<script>/*SCRIPT*/</script></body></html>

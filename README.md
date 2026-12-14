@@ -1,8 +1,18 @@
-# 光崽 · 小白狐版
+# 光崽 · V13 萤火之约
 
-## 最新试玩 · V12 萤火之约
+**[下载离线网页（约 33 MiB）](https://raw.githubusercontent.com/chana2887/guangzai/main/Guangzai-V13.html)** · **[组员交接与联调](v13/HANDOFF.md)** · [操作与成长规则](v13/README.md) · [全部源码 ZIP](https://github.com/chana2887/guangzai/archive/refs/heads/main.zip)
 
-下载并解压整个仓库，保留目录结构。Windows 安装 Python 3.10+ 后，双击根目录的 **Play-V12.bat**。首次运行会在本地生成并打开 Guangzai-V12.html，以后可单独复制这份网页离线使用。其他系统可在 v12 目录运行 `python3 build_offline.py`，再打开上一级的 HTML。
+用 Edge 或 Chrome 打开 Guangzai-V13.html。若链接显示源码，右键另存为 HTML。下载仓库的同学请完整解压，Windows 也可以双击 Play-V13.bat。试玩无需安装 Python、Node.js 或连接开发板。
+
+先按 **D → A → A → Enter**，每步间隔约一秒。白狐依次到右侧、回中、到左侧、进入试衣。左右选衣，回车确认。演示结束按 R 换下一位。右上角「自由互动」进入七站旅行和日常养成。
+
+![800×480 展台实测，白狐在右侧等待](v13/docs/right.png)
+
+硬件组请先看 [V13 交接](v13/HANDOFF.md)。本版使用屏内移动，固件在 [v13/firmware](v13/firmware)，适用经典 ESP32 三键双红外。根目录的 ESP32 压缩包及下方旧版固件保留旧方案。S3 四键还需单独适配。
+
+## 历史版本 · V12 萤火之约
+
+下载并解压整个仓库，保留目录结构。Windows 安装 Python 3.10+ 和 Node.js 后，双击根目录的 **Play-V12.bat**。首次运行会在本地生成并打开 Guangzai-V12.html，以后可单独复制这份网页离线使用。其他系统可在 v12 目录运行 `python3 build_offline.py`，再打开上一级的 HTML。
 
 按左右方向键打招呼、选衣服，回车确认。试试最后换到另一侧，看它是否记得首次相遇的方向。F 全屏，G 切换投影，V 上下翻转，R 重来。普通模式可保存纪念卡，右上角可切回自由互动。
 
@@ -12,9 +22,9 @@
 | [V11](v11/README.md) | 七站旅行、三键衣橱、笑话与脑筋急转弯。在 v11 目录执行 `python build_offline.py` 生成离线版 |
 | [V10](v10/README.md) | 萤火回声、养成和硬件联调 |
 
-[单板反射试投](先读我.txt) · [ESP32 交接](v12/docs/esp32-handoff.md) · [展台方案](v11/docs/三分钟展台方案.md)
+[单板反射试投](先读我.txt) · [旧版 ESP32 交接](v12/docs/esp32-handoff.md) · [展台方案](v11/docs/三分钟展台方案.md)
 
-以下为原根目录日常版说明，展台请从上方 V12 入口启动。
+以下为原根目录日常版说明，展台请从页首 V13 入口启动。
 
 ---
 
