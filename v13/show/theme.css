@@ -86,11 +86,14 @@ footer>div{pointer-events:auto;display:flex;gap:1em;align-items:center}
 @media(max-height:540px){#bar button{padding:4px 6px}#bar{gap:3px;padding:0 1vw}#brand{font-size:13px}#brand svg{width:18px}}
 
 
-/* Keep the contact shadow and the ripple under the paws. */
-#fox,#spot,#pool{transition:left .68s cubic-bezier(.27,.06,.32,1)}
-:is(#fox,#spot,#pool)[data-side=L]{left:calc(50% - min(19cqw,29cqh))}
-:is(#fox,#spot,#pool)[data-side=R]{left:calc(50% + min(19cqw,29cqh))}
-@media(max-width:620px){
- :is(#fox,#spot,#pool)[data-side=L]{left:37%}
- :is(#fox,#spot,#pool)[data-side=R]{left:63%}
-}
+/* The six transparent clips already contain all lateral motion. */
+.at-edge #pool,.at-edge #spot{opacity:0}
+/* Follow the source video's actual crop. Its outer edge first touches
+   the fox at 1.2 s outbound, and clears the tail at 1.6 s on return. */
+#fox video.visible[data-edge=left] {--travel: calc(22.21% - 50cqw - 2px)}
+#fox video.visible[data-edge=right] {--travel: calc(50cqw - 21.125% + 2px)}
+#fox video.visible[data-leg=side] {transform:translateX(var(--travel))}
+#fox video.visible[data-leg=run] {animation:fox-out 1.18s ease-in-out forwards}
+#fox video.visible[data-leg=return] {animation:fox-back .88s 1.62s ease-in-out both}
+@keyframes fox-out {from{transform:translateX(0)}to{transform:translateX(var(--travel))}}
+@keyframes fox-back {from{transform:translateX(var(--travel))}to{transform:translateX(0)}}

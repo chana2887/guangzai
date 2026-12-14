@@ -322,3 +322,14 @@ html:not(.projection) .optics {position:relative; transform:none}
 #calibration b {grid-column:1/-1; text-align:center}
 #calibration span + span {text-align:right}
 .projection .optics[data-grid=true] :is(.stage-message,.stage-controls,#signal,#guide,#effects) {visibility:hidden}
+
+/* Follow the source video's actual crop. Its outer edge first touches
+   the fox at 1.2 s outbound, and clears the tail at 1.6 s on return. */
+html .optics video.pet-clip.is-front[data-edge=left] {--travel: calc(var(--art-width)*.173 - 50% - 2px)}
+html .optics video.pet-clip.is-front[data-edge=right] {--travel: calc(50% - var(--art-width)*.10625 + 2px)}
+html .optics video.pet-clip.is-front[data-leg=side] {transform:translateX(var(--travel))}
+html .optics video.pet-clip.is-front[data-leg=run] {animation:fox-out 1.18s ease-in-out forwards}
+html .optics video.pet-clip.is-front[data-leg=return] {animation:fox-back .88s 1.62s ease-in-out both}
+@keyframes fox-out {from{transform:translateX(0)}to{transform:translateX(var(--travel))}}
+@keyframes fox-back {from{transform:translateX(var(--travel))}to{transform:translateX(0)}}
+.optics:has(video.is-front[data-edge]:not([data-edge=""])) .contact-shadow{display:none}

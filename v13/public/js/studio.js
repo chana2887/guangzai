@@ -31,11 +31,11 @@ function icon(name) {
 for (const el of document.querySelectorAll('[data-icon]')) el.prepend(icon(el.dataset.icon));
 
 const el = id => document.getElementById(id);
-const places = {plain:'萤火草地',meadow:'萤火草地',study:'月窗书房',woods:'幽光森林',maple:'秋枫小径',snow:'雪山神社',crystal:'极光冰洞',cloudscape:'云端遗迹'};
+const places = {plain:'原野',field:'原野',lotus:'仙池',forest:'幽林',library:'书房',meadow:'萤火草地',study:'月窗书房',woods:'幽光森林',maple:'秋枫小径',snow:'雪山神社',crystal:'极光冰洞',cloudscape:'云端遗迹'};
 export function artwork(state) {
   const projection = document.documentElement.classList.contains('projection');
   const room = state.appearance.room;
-  const place = room === 'plain' && !projection ? 'meadow' : room;
+  const place = room === 'plain' && !projection ? 'field' : room;
   el('place').textContent = places[place];
   return projection ? 'plain' : place;
 }

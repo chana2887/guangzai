@@ -56,10 +56,10 @@ function describe(s){
  const look=x=>x==='L'?'look-left':'look-right';
  // line, support, motion, buttons (left/center/right), chapter, automatic transition
  const all={
- welcome:['你从哪边来？','点亮一侧的萤火虫，我就跑过去。','whitefox-intro',['从左边来','','从右边来'],0],
- met:[s.position?'我跑到'+sideName(s.position)+'边啦！':'回到中间啦！',
+ welcome:['你从哪边来？','点亮一侧的萤火虫，我就跑过去。','whitefox-field-intro',['从左边来','','从右边来'],0],
+ met:[s.position?'我去'+sideName(s.position)+'边躲一下！':'我回来啦！',
    s.position?'向'+sideName(other(s.position))+'挥手让我回来，按确认去试衣。':'再选一边，或者按确认去试衣。',
-   'whitefox-idle-calm',[s.position==='R'?'回中间':'去左边','试衣服',s.position==='L'?'回中间':'去右边'],0],
+   'whitefox-idle-tail',[s.position==='R'?'回中间':'去左边','试衣服',s.position==='L'?'回中间':'去右边'],0],
  dress:['陪我挑一件吧。','左右试穿，选好按确认。','idle',['红披风','穿这件','蓝斗篷'],1],
  wear:['穿好啦！',shortLine(s),'happy',['','走吧',''],1,3350],
  teach:['帮我接住三只萤火虫。','先看它们在哪边亮起来，再按相同的顺序点。','glance',['','准备好了',''],2],
@@ -87,18 +87,35 @@ function shortLine(s){return s.short?'我想再跟你玩一次捉迷藏。':'你
 
 // Only completed input frames are consumed. The first IR heartbeat is a baseline.
 function decoder(accept){
- let lastIR=null,lastKey=null,partial='';
+ let lastIR=null,lastKey=null,lastAction=null,partial='';
+ function action(seq,name,heartbeat){
+   if(seq>4294967295)return;
+   // First heartbeat on reconnect can contain a stale button event.
+   if(lastAction===null&&heartbeat){lastAction=seq;return}
+   if(seq>0&&(lastAction===null||advance(lastAction,seq))){
+     lastAction=seq;
+     accept(name.toLowerCase(),'action');
+   }
+ }
  function advance(before,now){const gap=(now-before)>>>0;return gap>0&&gap<2147483648}
  return chunk=>{
    const lines=(partial+chunk).split('\n');partial=lines.pop();if(partial.length>128)partial='!';
    for(const line of lines){
      const msg=line.trim();
-     if(msg==='GZK1,0,BOOT'){lastKey=lastIR=null;continue}
+     if(msg==='GZK1,0,BOOT'||msg==='GZBOOT,2'||msg==='GZBOOT,1'){
+       lastKey=lastIR=null;lastAction=null;continue
+     }
+     const button=/^GZB1,(0|[1-9]\d{0,9}),(PAT|FEED|PLAY|FOCUS)$/.exec(msg);
+     if(button){action(Number(button[1]),button[2],false);continue}
      const k=/^GZK1,(0|[1-9]\d{0,9}),([LCR])$/.exec(msg);
      if(k){let seq=Number(k[1]);if(seq>4294967295)continue;
        if(lastKey===null||advance(lastKey,seq)){lastKey=seq;accept(k[2],'key')}continue}
-     const v=/^GZ1,(0|[1-9]\d{0,9}),([NBLR]),([LRC])$/.exec(msg);if(!v)continue;
-     const seq=Number(v[1]);if(seq>4294967295||seq&&v[3]==='C')continue;
+     const v=/^GZ1,(0|[1-9]\d{0,9}),([NBLR]),([LRC])(?:,(0|[1-9]\d{0,9}),(-|PAT|FEED|PLAY|FOCUS))?$/.exec(msg);if(!v)continue;
+     const seq=Number(v[1]);if(seq>4294967295)continue;
+     if(v[4]!==undefined){
+       if(Number(v[4])>4294967295||((v[5]==='-')!==(v[4]==='0')))continue;
+       action(Number(v[4]),v[5],true);
+     }else if(seq&&v[3]==='C')continue;
      if(lastIR===null){lastIR=seq;continue}
      if(advance(lastIR,seq)){lastIR=seq;if(v[2]===v[3]&&'LR'.includes(v[2]))accept(v[2],'ir')}
    }

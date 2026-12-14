@@ -5,10 +5,11 @@ try{const saved=JSON.parse(localStorage.getItem(key));if(saved){Object.assign(s,
 const save=()=>{try{let {variety,needs,growth,appearance,optics,bond,trip,today}=s;if(preview)appearance={...appearance,[preview.a]:preview.old};localStorage.setItem(key,JSON.stringify({day,s:{variety,needs,growth,appearance,optics,bond,trip:{...trip,visiting:false}},log,name,cursor:[joke,quiz,quote]}))}catch{}};
 function menu(kind='',prompt='',choices=[],fn=null){s.menu={kind,prompt,choices,selected:0,revision:s.menu.revision+1};handle=fn}
 // Keep the original interaction state for controls. Only the display chooses a clip.
-const plainMotion={pat:'pat',play:'play',sleep:'sleep',focus:'idle-calm',
-  sad:'grumpy',wake:'sit',idle_hop:'hop',focus_stretch:'idle'};
-const durations={pat:5100,play:12000,sad:5300,wake:1500,idle_hop:2900,focus_stretch:5300};
-function show(scene,msg){s.scene=scene;s.message=msg;s.motion++;start=Date.now();until=start+(s.appearance.outfit==="plain"&&durations[scene]||4800);s.direction='';s.mode=scene==='sleep'?'sleep':'awake'}
+let side='',travel='',arriveAt=0;
+const plainMotion={pat:'pat-paw',play:'play-spin',sleep:'sleep-loop',focus:'idle-tail',
+  sad:'grumpy-tired',wake:'sit',idle_hop:'hop',focus_stretch:'idle'};
+const durations={pat:5300,play:5300,sad:5300,wake:1500,idle_hop:2900,focus_stretch:5300};
+function show(scene,msg){side=travel='';s.scene=scene;s.message=msg;s.motion++;start=Date.now();until=start+(s.appearance.outfit==="plain"&&durations[scene]||4800);s.direction='';s.mode=scene==='sleep'?'sleep':'awake'}
 function close(){if(preview){s.appearance[preview.a]=preview.old;preview=null}menu();s.trip.visiting=false;delete s.echo.phase;s.echo.side='';s.guide=''}
 function progress(){
  const g=s.growth;
@@ -66,9 +67,9 @@ function act(a,min=25){
  });return}
  if(a==='echo'){show('idle','');return playEcho()}
  if(a==='room'||a==='outfit'){
- const rooms=a==='room',ids=rooms?['plain',...route.map(r=>r.room)]:['plain','scarf','forest','navy','mint','moon','cloud'];
+ const rooms=a==='room',ids=rooms?['plain','lotus','forest','library',...route.map(r=>r.room)]:['plain','scarf','forest','navy','mint','moon','cloud'];
 
- const labels=rooms?['默认',...route.map(r=>r.name)]:['白狐','红披风','绿衣','蓝斗篷','薄荷绿','月纹','云纱'];
+ const labels=rooms?['原野','仙池','幽林','书房',...route.map(r=>r.name)]:['白狐','红披风','绿衣','蓝斗篷','薄荷绿','月纹','云纱'];
  preview={a,ids,labels,old:s.appearance[a]};show('idle','');
  menu(a,rooms?'左右预览 · 确认换景':'左右试穿 · 确认穿上',[...labels,'取消'],i=>{const keep=ids[i];close();if(keep){s.appearance[a]=keep;show('happy',(rooms?'来到':'换好啦，')+labels[i])}else show('idle','已取消')});
  s.menu.selected=Math.max(0,ids.indexOf(preview.old));return}
@@ -93,9 +94,12 @@ function tick(){
  if(s.echo.phase==='watch'){let t=now-s.echo.start-450,i=Math.floor(t/950);s.echo.index=i;s.echo.side=i>=0&&i<seq.length&&t%950<660?(seq[i]?'right':'left'):'';
  if(i>=seq.length){s.echo.phase='answer';s.menu.prompt='轮到你啦，按顺序选左右。';s.menu.selected=1;s.menu.revision++}}
  const view=JSON.parse(JSON.stringify(s));
- if(end)view.appearance.room='study';
+ if(end)view.appearance.room='library';
  if(view.appearance.outfit==='plain'){
-   const motion=plainMotion[view.scene]||(view.scene==='idle'?'idle-calm':'');
+   let motion=plainMotion[view.scene]||(view.scene==='idle'?'idle-tail':'');
+   if(view.scene==='sleep'&&view.playElapsed<3.875)motion='sleep-intro';
+   if(travel&&now<arriveAt)motion=travel;
+   else if(side)motion='side-'+side;
    if(motion)view.foxMotion='whitefox-'+motion;
  }
  return view
@@ -112,7 +116,19 @@ return async function(path,{body:b={}}={}){
  else if(b.key==='center'||m.kind==='echo')handle?.(b.choice??({left:0,right:2}[b.key]??m.selected));
  else {m.selected=(m.selected+(b.key==='left'?-1:1)+m.choices.length)%m.choices.length;m.revision++;if(preview){s.appearance[preview.a]=preview.ids[m.selected]||preview.old;s.motion++}}
  }
- if(path==='/api/gesture'){close();show(b.zone==='both'?'wave':'look','');s.direction=b.zone==='both'?'':b.zone;s.hardware.event++;s.hardware.target=s.direction||'center'}
+ if(path==='/api/gesture'&&s.mode!=='sleep'&&!s.menu.kind){
+   const dir=b.zone;
+   if(dir==='both'||s.appearance.outfit!=='plain'){
+     show(dir==='both'?'wave':'look','');s.direction=dir==='both'?'':dir;
+   }else if(['left','right'].includes(dir)&&side!==dir){
+     const from=side;
+     show('idle','');
+     side=from?'':dir;
+     travel=from?'return-'+from:'run-'+dir;
+     arriveAt=Date.now()+(from?(from==='left'?2500:2750):4209);
+   }
+   s.hardware.event++;s.hardware.target=side||s.direction||'center';
+ }
  if(path==='/api/chat'){close();record('chat');s.today.find(x=>x.label==='聊天').value++;let m=b.text.match(/(?:叫我|我叫)([^，。！ ]+)/);if(m)name=m[1];show('happy',m?'记住啦，'+name+'！':(name?name+'，':'')+'我在呢。一起去旅行吗？');log.unshift({label:'聊天',text:b.text,data:{reply:s.message},time:Date.now()/1000});log=log.slice(0,80)}
  save();return {accepted:true,state:tick(),reply:s.message,source:'local'}
 }

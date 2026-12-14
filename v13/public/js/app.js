@@ -405,8 +405,12 @@ element('projection').addEventListener('click', async () => {
 element('stage').addEventListener('dblclick', event => {
   if (!event.target.closest('button, a')) toggleProjection();
 });
+document.addEventListener('fox-ir',e=>{
+  if(['left','right'].includes(e.detail)&&!state?.menu.kind)gesture(e.detail);
+});
+document.documentElement.dataset.inputsReady='1';
 bindPet(action, () => state);
-for (const button of document.querySelectorAll('[data-action]')) {
+for (const button of document.querySelectorAll('button[data-action]')) {
   button.addEventListener('click', () => action(button.dataset.action));
 }
 for (const button of document.querySelectorAll('[data-zone]')) {

@@ -45,3 +45,16 @@ for(const side of ['L','R']){
  assert.equal(s.first,side);send('C');assert.equal(s.position,'');
  assert.equal(s.phase,'dress');
 }
+
+const s3=[];
+const readS3=decoder((key,type)=>s3.push([key,type]));
+readS3('GZBOOT,2\r\nGZ1,0,N,C,0,-\nGZB1,1,PA');
+readS3('T\nGZ1,0,N,C,1,PAT\nGZ1,1,R,R,1,PAT\nGZ1,1,N,C,1,PAT\n');
+readS3('GZ1,2,L,L,2,FEED\nGZB1,2,FEED\nGZB1,3,PLAY\nGZB1,4,FOCUS\n');
+readS3('GZ1,2,B,C,4,FOCUS\nGZB1,4,FOCUS\nGZB1,5,UNKNOWN\nGZB1,9999999999,PAT\n');
+assert.deepEqual(s3,[['pat','action'],['R','ir'],['feed','action'],['L','ir'],['play','action'],['focus','action']]);
+readS3('GZBOOT,2\nGZ1,17,L,L,14,PLAY\nGZ1,17,N,C,14,PLAY\n');
+assert.equal(s3.length,6);
+readS3('GZB1,15,FOCUS\n');
+assert.equal(s3.length,7);
+console.log('OK S3 boot, split frames, heartbeat deduplication, reconnect, all four keys');

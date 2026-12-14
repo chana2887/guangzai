@@ -35,7 +35,7 @@ assert.ok(inner.includes("w: () => action('outfit')"));
 console.log('OK - three keys, 6 outfits, confirm/reload/cancel, 30 joke reveals and 30 answer explanations');
 store=undefined;page=open();
 const room=(await page.request('/api/state')).appearance.room;
-assert.equal((await act('focus')).appearance.room,'study');
+assert.equal((await act('focus')).appearance.room,'library');
 assert.equal((await act('focus')).appearance.room,room);
 for(const [xp,stage,next] of [[60,'幼崽',180],[180,'成长期',400],[400,'成熟期',null]]){
  let s=await page.request('/api/state');
@@ -65,7 +65,7 @@ console.log('OK daily variety bonus, reload and date change');
 
 store=undefined;page=open();
 const added=Object.keys(page.manifest.guestClips);
-assert.equal(added.length,10);
+assert.equal(added.length,23);
 for(const name of added){
  const file='whitefox-'+name+'.mp4';
  assert.equal(page.manifest.clips['whitefox-'+name],file);
@@ -76,9 +76,20 @@ for(const name of added){
   assert.ok(html.includes('"whitefox-'+name+'.'+ext+'": "data:video/'));
  }
 }
-for(const [action,id] of [['pat','pat'],['play','play'],['sleep','sleep'],['sleep','sit'],['focus','idle-calm']]){
+for(const [action,id] of [['pat','pat-paw'],['play','play-spin'],['sleep','sleep-intro'],['sleep','sit'],['focus','idle-tail']]){
  assert.equal((await act(action)).foxMotion,'whitefox-'+id);
 }
 await act('focus');await act('outfit');await key('center',1);
 assert.equal((await act('pat')).foxMotion,undefined);
-console.log('OK 10 white fox pairs, action selection and costume isolation');
+console.log('OK 23 white fox pairs, action selection and costume isolation');
+
+store=undefined;page=open();
+const wave=async zone=>(await page.request('/api/gesture',{body:{zone}})).state.foxMotion;
+for(const [dir,expected] of [['right','run-right'],['right','run-right'],['left','return-right'],['left','run-left'],['right','return-left']]){
+ assert.equal(await wave(dir),'whitefox-'+expected);
+}
+await act('room');assert.equal((await key('center',1)).appearance.room,'lotus');
+assert.equal((await act('focus')).appearance.room,'library');
+assert.equal((await act('focus')).appearance.room,'lotus');
+await act('sleep');assert.equal(await wave('left'),'whitefox-sleep-intro');
+console.log('OK white fox side gestures, scene picker, focus restore and sleep guard');
