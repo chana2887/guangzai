@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const html=fs.readFileSync(new URL('../../Guangzai-V13.html',import.meta.url),'utf8');
-const inner=JSON.parse(html.split("const freeHTML=")[1].split(";\n// Session facts")[0]);
+const inner=JSON.parse(html.split("const freeHTML=")[1].split(/;\r?\n\/\/ Session facts/)[0]);
 const src=inner.slice(inner.indexOf('const initial='),inner.indexOf('const {Display}='));
 let store;
 function open(){
