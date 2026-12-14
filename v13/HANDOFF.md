@@ -56,7 +56,18 @@ Arduino 工程见 [guangzai_ir.ino](firmware/guangzai_ir/guangzai_ir.ino)，已�
 | [public/animations](public/animations)、[素材清单](public/animations/manifest.json) | 场景及现有角色动作 |
 | [build_offline.py](build_offline.py) | 生成根目录网页。不要直接修改生成后的 HTML |
 
-当前用原白狐待机视频和屏内位移实现跳动。六段原片尚未接入。动画组请提供无服装的 `whitefox-run-left.webm`、`whitefox-side-left.webm`、`whitefox-return-left.webm` 和对应的三个 right 文件。若视频本身已有横向位移，接入时应去掉重复的 CSS 位移。分别核对跑出、侧边循环、回中衔接和脚下阴影。补齐新版坐姿、仙池和进食素材前，继续使用现有场景与动作。
+### 白狐动画核对
+
+[Issue #11 的 ZIP](https://github.com/user-attachments/files/35567477/-.zip) 内含 Git 补丁。本次只提取其中 10 段白狐视频，统一至 960×600、24 fps，生成黑底 MP4 和透明 WebM。原有 62 段保留。按 P 进入逐段预览，左右选择，回车返回。通过 G 核对黑底播放。
+
+| 触发位置 | 文件名中 whitefox- 后的动作名 |
+| --- | --- |
+| 展台开场、等待 | intro、idle、idle-calm |
+| 跳向一侧、收势、侧边停留 | hop、calm、idle-calm |
+| 自由互动白狐摸头、玩耍、入睡、唤醒 | pat、play、sleep、sit |
+| 萤火挑战失误与成功 | grumpy、hop |
+
+[Issue #12](https://github.com/chana2887/guangzai/issues/12) 的 8 秒待机没有可下载的链接。当前安静待机来自 #11，时长约 10.1 秒。[Issue #13](https://github.com/chana2887/guangzai/issues/13) 的六段原片也尚未接入。当前使用 #11 的动作配合屏内位移。动画组请提供无服装的 `whitefox-run-left.webm`、`whitefox-side-left.webm`、`whitefox-return-left.webm` 和对应的三个 right 文件。上传时请把 ZIP 拖进对应 issue 评论框，等上传完成并出现可点击的链接后再提交，最后重新打开链接确认文件可下载。若视频本身已有横向位移，接入时应去掉重复的 CSS 位移。分别核对跑出、侧边循环、回中衔接和脚下阴影。补齐新版坐姿、仙池和进食素材前，继续使用现有场景与动作。
 
 开发机安装 Python 3.10+ 和 Node.js 18+。从仓库根目录运行以下命令。Windows 没有 python 命令时可改用 py -3。
 
@@ -75,7 +86,7 @@ python -X utf8 -B -m unittest discover -s tests -q
 
 | 现象 | 优先检查 |
 | --- | --- |
-| 打开后显示源码或空白 | 下载完整约 33 MiB 的 HTML，用浏览器打开本地文件。不要打开 show/index.html 模板 |
+| 打开后显示源码或空白 | 下载完整约 42 MiB 的 HTML，用浏览器打开本地文件。不要打开 show/index.html 模板 |
 | 试衣时挥手没反应 | 用左右键切换，按确认。红外在试衣环节停用 |
 | 按同方向没动 | 先移开手，再触发相反方向回中。同侧连续触发会停留 |
 | 串口连接失败 | 关闭串口监视器和其他占用程序，确认设备与端口，重新连接。赶时间先切键盘 |

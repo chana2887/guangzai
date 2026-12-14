@@ -1,8 +1,10 @@
 # 光崽 · V13 萤火之约
 
-**[下载离线网页（约 33 MiB）](https://raw.githubusercontent.com/chana2887/guangzai/main/Guangzai-V13.html)** · **[组员交接与联调](v13/HANDOFF.md)** · [操作与成长规则](v13/README.md) · [全部源码 ZIP](https://github.com/chana2887/guangzai/archive/refs/heads/main.zip)
+**[下载离线网页（约 42 MiB）](https://raw.githubusercontent.com/chana2887/guangzai/main/Guangzai-V13.html)** · **[组员交接与联调](v13/HANDOFF.md)** · [操作与成长规则](v13/README.md) · [全部源码 ZIP](https://github.com/chana2887/guangzai/archive/refs/heads/main.zip)
 
 用 Edge 或 Chrome 打开 Guangzai-V13.html。若链接显示源码，右键另存为 HTML。下载仓库的同学请完整解压，Windows 也可以双击 Play-V13.bat。试玩无需安装 Python、Node.js 或连接开发板。
+
+**新增白狐动作预览**　按 P 或点「动作预览」，左右切换 10 段动作，回车回到本轮。原版 62 段素材保留。详见 [动画来源与缺件](v13/HANDOFF.md#白狐动画核对)。
 
 先按 **D → A → A → Enter**，每步间隔约一秒。白狐依次到右侧、回中、到左侧、进入试衣。左右选衣，回车确认。演示结束按 R 换下一位。右上角「自由互动」进入七站旅行和日常养成。
 

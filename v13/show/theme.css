@@ -28,6 +28,13 @@ header.enter{animation:arrive .38s both}
 #fox{position:absolute;left:50%;top:56.5cqh;width:min(123cqh,163cqw);aspect-ratio:1.6;transform:translate(-39.5%,-67.5%);pointer-events:none}
 #fox>*{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;opacity:0;transition:opacity .17s linear}
 #fox .visible{opacity:1}
+.previewing #fox>*{transition:none}
+#gallery[aria-pressed=true]{color:var(--foam);background:#102f35}
+@media(max-width:520px){
+ #world #bar .tools button{padding:4px;font-size:10px}
+ #world #bar{gap:3px;padding-inline:2vw}
+ #world #brand svg{display:none}
+}
 #spot{position:absolute;width:min(53cqh,68cqw);height:6cqh;left:50%;top:72.5cqh;transform:translate(-58%,-50%);border-radius:50%;background:radial-gradient(ellipse,#030e16af,transparent 70%)}
 #pool{position:absolute;left:50%;top:75cqh;width:min(56cqh,67cqw);height:4cqh;transform:translate(-52%,-50%);border-bottom:1px solid #ffe79a70;border-radius:50%;filter:drop-shadow(0 0 8px #fff0bc)}
 .fly{position:absolute;top:53cqh;width:clamp(64px,13cqmin,150px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;opacity:.25;color:#ffdb79;transition:opacity .3s}

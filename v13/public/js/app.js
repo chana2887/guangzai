@@ -97,7 +97,7 @@ function render(next) {
   if (!pendingOptics) display.loadOptics(next.optics);
   const room = artwork(state);
   const { outfit } = next.appearance;
-  let clip = next.scene;
+  let clip = next.foxMotion || next.scene;
   let direction = next.direction;
   if (clip === 'play' && outfit !== 'plain') {
     const t = next.playElapsed;

@@ -62,3 +62,23 @@ assert.equal(fresh.variety.activities.length,0);
 assert.equal(fresh.variety.claimed,false);
 assert.equal(fresh.growth.xp,earned.growth.xp);
 console.log('OK daily variety bonus, reload and date change');
+
+store=undefined;page=open();
+const added=Object.keys(page.manifest.guestClips);
+assert.equal(added.length,10);
+for(const name of added){
+ const file='whitefox-'+name+'.mp4';
+ assert.equal(page.manifest.clips['whitefox-'+name],file);
+ assert.ok(page.manifest.transparent.includes(file));
+ for(const ext of ['mp4','webm']){
+  const path=new URL('../public/animations/whitefox-'+name+'.'+ext,import.meta.url);
+  assert.ok(fs.statSync(path).size>1000);
+  assert.ok(html.includes('"whitefox-'+name+'.'+ext+'": "data:video/'));
+ }
+}
+for(const [action,id] of [['pat','pat'],['play','play'],['sleep','sleep'],['sleep','sit'],['focus','idle-calm']]){
+ assert.equal((await act(action)).foxMotion,'whitefox-'+id);
+}
+await act('focus');await act('outfit');await key('center',1);
+assert.equal((await act('pat')).foxMotion,undefined);
+console.log('OK 10 white fox pairs, action selection and costume isolation');

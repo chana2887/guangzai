@@ -56,10 +56,10 @@ function describe(s){
  const look=x=>x==='L'?'look-left':'look-right';
  // line, support, motion, buttons (left/center/right), chapter, automatic transition
  const all={
- welcome:['你从哪边来？','点亮一侧的萤火虫，我就跑过去。','idle',['从左边来','','从右边来'],0],
+ welcome:['你从哪边来？','点亮一侧的萤火虫，我就跑过去。','whitefox-intro',['从左边来','','从右边来'],0],
  met:[s.position?'我跑到'+sideName(s.position)+'边啦！':'回到中间啦！',
    s.position?'向'+sideName(other(s.position))+'挥手让我回来，按确认去试衣。':'再选一边，或者按确认去试衣。',
-   'idle',[s.position==='R'?'回中间':'去左边','试衣服',s.position==='L'?'回中间':'去右边'],0],
+   'whitefox-idle-calm',[s.position==='R'?'回中间':'去左边','试衣服',s.position==='L'?'回中间':'去右边'],0],
  dress:['陪我挑一件吧。','左右试穿，选好按确认。','idle',['红披风','穿这件','蓝斗篷'],1],
  wear:['穿好啦！',shortLine(s),'happy',['','走吧',''],1,3350],
  teach:['帮我接住三只萤火虫。','先看它们在哪边亮起来，再按相同的顺序点。','glance',['','准备好了',''],2],

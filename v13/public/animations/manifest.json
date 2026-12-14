@@ -21,7 +21,17 @@
     "wave-left": "fox-wave.mp4",
     "wave-right": "fox-wave-right.mp4",
     "focus_invite": "fox-hop.mp4",
-    "wake": "fox-stretch.mp4"
+    "wake": "fox-stretch.mp4",
+    "whitefox-intro": "whitefox-intro.mp4",
+    "whitefox-idle-calm": "whitefox-idle-calm.mp4",
+    "whitefox-pat": "whitefox-pat.mp4",
+    "whitefox-play": "whitefox-play.mp4",
+    "whitefox-grumpy": "whitefox-grumpy.mp4",
+    "whitefox-sleep": "whitefox-sleep.mp4",
+    "whitefox-idle": "whitefox-idle.mp4",
+    "whitefox-hop": "whitefox-hop.mp4",
+    "whitefox-calm": "whitefox-calm.mp4",
+    "whitefox-sit": "whitefox-sit.mp4"
   },
   "scenes": {
     "study": "scene-study.webp",
@@ -264,6 +274,28 @@
     "outfit-scarf-look-left.mp4",
     "outfit-scarf-look-right.mp4",
     "outfit-scarf-sleep.mp4",
-    "outfit-scarf-wake.mp4"
-  ]
+    "outfit-scarf-wake.mp4",
+    "whitefox-intro.mp4",
+    "whitefox-idle-calm.mp4",
+    "whitefox-pat.mp4",
+    "whitefox-play.mp4",
+    "whitefox-grumpy.mp4",
+    "whitefox-sleep.mp4",
+    "whitefox-idle.mp4",
+    "whitefox-hop.mp4",
+    "whitefox-calm.mp4",
+    "whitefox-sit.mp4"
+  ],
+  "guestClips": {
+    "intro": "初见伸懒腰",
+    "idle-calm": "安静待机",
+    "pat": "摸摸头",
+    "play": "追着尾巴玩",
+    "grumpy": "闹小脾气",
+    "sleep": "打瞌睡",
+    "idle": "活动一下",
+    "hop": "向前扑跳",
+    "calm": "安静下来",
+    "sit": "坐姿起身"
+  }
 }

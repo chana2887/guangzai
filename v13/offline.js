@@ -4,7 +4,11 @@ let day='',preview=null;const key='gz-offline-v13';
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved){Object.assign(s,saved.s);day=saved.day||'';[joke,quiz,quote]=saved.cursor||[0,0,0];log=saved.log;name=saved.name}}catch{}
 const save=()=>{try{let {variety,needs,growth,appearance,optics,bond,trip,today}=s;if(preview)appearance={...appearance,[preview.a]:preview.old};localStorage.setItem(key,JSON.stringify({day,s:{variety,needs,growth,appearance,optics,bond,trip:{...trip,visiting:false}},log,name,cursor:[joke,quiz,quote]}))}catch{}};
 function menu(kind='',prompt='',choices=[],fn=null){s.menu={kind,prompt,choices,selected:0,revision:s.menu.revision+1};handle=fn}
-function show(scene,msg){s.scene=scene;s.message=msg;s.motion++;start=Date.now();until=start+4800;s.direction='';s.mode=scene==='sleep'?'sleep':'awake'}
+// Keep the original interaction state for controls. Only the display chooses a clip.
+const plainMotion={pat:'pat',play:'play',sleep:'sleep',focus:'idle-calm',
+  sad:'grumpy',wake:'sit',idle_hop:'hop',focus_stretch:'idle'};
+const durations={pat:5100,play:12000,sad:5300,wake:1500,idle_hop:2900,focus_stretch:5300};
+function show(scene,msg){s.scene=scene;s.message=msg;s.motion++;start=Date.now();until=start+(s.appearance.outfit==="plain"&&durations[scene]||4800);s.direction='';s.mode=scene==='sleep'?'sleep':'awake'}
 function close(){if(preview){s.appearance[preview.a]=preview.old;preview=null}menu();s.trip.visiting=false;delete s.echo.phase;s.echo.side='';s.guide=''}
 function progress(){
  const g=s.growth;
@@ -44,7 +48,7 @@ function playEcho(reset=true){
  if(i===1)return playEcho(false);
  if(i!==seq[pos]){close();show('sad','差一点点！再试一次吧。');return}
  s.echo.step=++pos;
- if(pos===seq.length){close();record('echo_win');s.echo.wins++;s.echo.best=Math.max(s.echo.best,pos);reward();show('happy','接住了 '+pos+' 只萤火虫！')}
+ if(pos===seq.length){close();record('echo_win');s.echo.wins++;s.echo.best=Math.max(s.echo.best,pos);reward();show('idle_hop','接住了 '+pos+' 只萤火虫！')}
  });s.menu.selected=-1
 }
 function act(a,min=25){
@@ -83,13 +87,17 @@ function act(a,min=25){
 function tick(){
  refreshDay();
  const now=Date.now();s.serverTime=now/1000;s.playElapsed=(now-start)/1000;
- if(end&&end<=now){end=0;record('focus_done');s.today.find(x=>x.label==='自习分钟').value+=Number(s.focus.minutes);save();show('happy','辛苦啦，休息一下吧！')}
+ if(end&&end<=now){end=0;record('focus_done');s.today.find(x=>x.label==='自习分钟').value+=Number(s.focus.minutes);save();show(s.appearance.outfit==='plain'?'focus_stretch':'happy','辛苦啦，休息一下吧！')}
  s.focus.phase=end?'work':'';s.focus.remaining=Math.max(0,Math.ceil((end-now)/1000));
  if(now>until&&s.mode!=='sleep'){s.scene=end?'focus':'idle';s.message='';s.direction=''}
  if(s.echo.phase==='watch'){let t=now-s.echo.start-450,i=Math.floor(t/950);s.echo.index=i;s.echo.side=i>=0&&i<seq.length&&t%950<660?(seq[i]?'right':'left'):'';
  if(i>=seq.length){s.echo.phase='answer';s.menu.prompt='轮到你啦，按顺序选左右。';s.menu.selected=1;s.menu.revision++}}
  const view=JSON.parse(JSON.stringify(s));
  if(end)view.appearance.room='study';
+ if(view.appearance.outfit==='plain'){
+   const motion=plainMotion[view.scene]||(view.scene==='idle'?'idle-calm':'');
+   if(motion)view.foxMotion='whitefox-'+motion;
+ }
  return view
 }
 return async function(path,{body:b={}}={}){

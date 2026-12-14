@@ -1,6 +1,6 @@
 const ANIMATIONS = '/animations/manifest.json';
 const FRAME_TIMEOUT_MS = 3000;
-const LOOPING = new Set(['idle', 'focus', 'bored', 'think']);
+const LOOPING = new Set(['idle', 'focus', 'bored', 'think', 'whitefox-idle-calm', 'whitefox-sleep']);
 const IDLE_MOTIONS = {
   idle_glance: 'idle', idle_lean: 'idle', idle_hop: 'idle',
   sleep_shift: 'sleep', focus_stretch: 'focus', doze: 'idle',
@@ -8,6 +8,8 @@ const IDLE_MOTIONS = {
 const ONE_SHOTS = new Set([
   'pat', 'feed', 'play', 'happy', 'sad', 'sleep', 'wake', 'look', 'look-left', 'look-right',
   'wave', 'wave-left', 'wave-right', 'focus_invite',
+  'whitefox-intro', 'whitefox-grumpy', 'whitefox-play', 'whitefox-pat',
+  'whitefox-calm', 'whitefox-hop', 'whitefox-sit', 'whitefox-idle',
   ...Object.keys(IDLE_MOTIONS),
 ]);
 const CLIP_NAME = /^[a-zA-Z0-9_-]+\.(mp4|webm)$/;

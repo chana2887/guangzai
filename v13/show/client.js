@@ -1,3 +1,18 @@
+const galleryClips=Object.entries(manifest.guestClips);
+let gallery=-1;
+function toggleGallery(){
+ gallery=gallery<0?0:-1;
+ world.classList.toggle('previewing',gallery>=0);
+ $('gallery').setAttribute('aria-pressed',gallery>=0);
+ $('gallery').textContent=gallery>=0?'返回展台':'动作预览';
+ last='';activePhase=null;render();
+}
+function currentScene(){
+ if(gallery<0)return describe(game.s);
+ const [id,title]=galleryClips[gallery];
+ return [title,'白狐动作  ·  '+String(gallery+1).padStart(2,'0')+' / '+galleryClips.length,
+   'whitefox-'+id,['上一个','返回展台','下一个'],0];
+}
 const $=id=>document.getElementById(id);
 let device=null,reader=null;
 const serialBtn=$('serial');
@@ -13,7 +28,7 @@ async function serialToggle(){
       if(source==='key')document.querySelector('iframe').contentDocument?.querySelector('[data-key="'+({L:'left',C:'center',R:'right'}[k])+'"]')?.click();
       return;
     }
-    if(source==='ir'&&!['welcome','met','switch','again','answer'].includes(game.s.phase))return;
+    if(source==='ir'&&gallery<0&&!['welcome','met','switch','again','answer'].includes(game.s.phase))return;
     press(k,true)
    });
    const text=new TextDecoder();
@@ -48,6 +63,7 @@ function flight(side){
 let winkTimer,activePhase;
 function alive(){
  clearTimeout(winkTimer);
+ if(gallery>=0){$('fox').classList.remove('arriving');return}
  const p=game.s.phase;
  if(activePhase!==p){
    activePhase=p;
@@ -60,7 +76,7 @@ function alive(){
   winkTimer=setTimeout(()=>{
    if(free||game.s.phase!==p||document.hidden)return;
    if(p==='welcome')$('hint').textContent='试试点亮左边或右边的光点';
-   play(p==='met'?'idle':p==='welcome'?'idle_lean':'idle_glance',true);
+   play(p==='met'?'whitefox-idle-calm':p==='welcome'?'whitefox-idle':'idle_glance',true);
    winkTimer=setTimeout(alive,4800);
   },p==='welcome'?6200:8500)
  }
@@ -93,7 +109,7 @@ const black=()=>world.classList.contains('black');
 let front=null,gen=0,last='',fallbackTimer;
 function poster(outfit){let p=manifest.outfits[outfit]?.poster||'fox-idle.png';return mediaURL(p.replace('.png','-alpha.png'))}
 function play(motion,force=false){
- const s=game.s,coat=s.phase==='dress'?(s.pick?'navy':'scarf'):s.coat;
+ const s=game.s,coat=gallery>=0?'':s.phase==='dress'?(s.pick?'navy':'scarf'):s.coat;
  const clips=manifest.outfits[coat]?.clips||manifest.clips;
  const file=clips[motion]||clips.idle;
  const dark=black(),key=dark+file;
@@ -103,8 +119,13 @@ function play(motion,force=false){
  clearTimeout(fallbackTimer);
  const still=$('still');still.src=poster(coat);
  if(!front)still.classList.add('visible');
- const loop=motion==='idle';
- function done(){if(gen===id&&!loop&&!free)play('idle')}
+ const loop=gallery>=0||motion==='idle'||motion==='whitefox-idle-calm';
+ function done(){
+   if(gen!==id||loop||free)return;
+   const phase=game.s.phase;
+   if(phase==='met'&&motion==='whitefox-hop')play('whitefox-calm');
+   else play(phase==='met'||phase==='welcome'?'whitefox-idle-calm':'idle');
+ }
  function fallback(){
    if(id!==gen)return;
    still.classList.add('visible');for(const v of videos){v.classList.remove('visible');v.pause()}front=null;
@@ -147,13 +168,13 @@ let lastLine='',lastBG='';
 function render(){
  clearTimeout(timer);
  if(free)return;
- const s=game.s,p=s.phase,[line,sub,motion,buttons,part,delay]=describe(s);
+ const s=game.s,p=gallery>=0?'gallery':s.phase,[line,sub,motion,buttons,part,delay]=currentScene();
  const place=['route','found','setup','joke'].includes(p)?'woods':'meadow';
  if(lastBG!==place){lastBG=place;$('land').style.setProperty('--land','url("'+mediaURL('scene-'+place+'.webp')+'")')}
  $('long').classList.toggle('active',!s.short);$('quick').classList.toggle('active',s.short);
  $('quick').setAttribute('aria-pressed',s.short);$('long').setAttribute('aria-pressed',!s.short);
  const order=s.short?[0,1,4,5]:[0,1,2,3,4,5];
- $('chapter').textContent=p==='welcome'?'萤火之约':phases[part]+'  ·  0'+(order.indexOf(part)+1)+' / 0'+order.length;
+ $('chapter').textContent=gallery>=0?'动作预览':p==='welcome'?'萤火之约':phases[part]+'  ·  0'+(order.indexOf(part)+1)+' / 0'+order.length;
  $('line').textContent=line;$('sub').textContent=sub;
  if(lastLine!==line){lastLine=line;const h=$('line').parentElement;h.classList.remove('enter');void h.offsetWidth;h.classList.add('enter')}
  $('beats').textContent=['watch','answer'].includes(p)?s.seq.map((_,i)=>i<(p==='watch'?s.beat+1:s.step)?'●':'○').join(' '):'';
@@ -169,14 +190,20 @@ function render(){
   button.onclick=()=>press(k);$('choices').append(button)
  });
  $('hint').textContent=p==='watch'?'琥珀在左，薄荷在右':p==='welcome'?'按 A / D 模拟左右感应，或直接点击':p==='end'?'按确认开始新一轮，上一轮记忆将清空':'←  →  选择　 ·　 Enter 确认　 ·　 长按确认重新开始';
- lights();alive();
+ if(gallery<0)lights();
+ alive();
+ if(gallery>=0){
+   for(const f of flies){f.disabled=true;f.style.visibility='hidden'}
+   $('hint').textContent='←  →  切换动作　 ·　 Enter 返回展台';
+ }
  $('photo').hidden=p!=='end';
  $('prize').hidden=!['found','give','end'].includes(p)||!s.gift;
  $('prize').classList.toggle('giving',p==='give');
  $('lamp').style.display=s.gift==='lantern'?'block':'none';
  $('sparkles').hidden=s.gift!=='stars';
  if(['win','give','end'].includes(p)){chime(659);setTimeout(()=>chime(988),180)}
- const moveTo=s.position||'';
+ const moveTo=gallery>=0?'':s.position||'';
+ let nextMotion=motion;
  const fox=$('fox');
  if(fox.dataset.side!==moveTo){
    const moving=!!(fox.dataset.side||moveTo);
@@ -185,21 +212,29 @@ function render(){
      fox.getAnimations().filter(a=>a.id==='bounds').forEach(a=>a.cancel());
      fox.animate([0,-3.2,0,-2.1,0].map(y=>({translate:'0 '+y+'vh'})),
        {id:'bounds',duration:680,easing:'ease-in-out'});
-     play('idle',true);
+     nextMotion=moveTo?'whitefox-hop':'whitefox-calm';
    }
  }
- play(motion);
+ play(nextMotion,p==='met');
  if(delay)timer=setTimeout(()=>press('next'),delay);
 }
 function press(k,physical=false){
  if(free)return;
+ if(gallery>=0){
+   if(k==='C')toggleGallery();
+   else if(k==='L'||k==='R'){
+     gallery=(gallery+(k==='L'?-1:1)+galleryClips.length)%galleryClips.length;
+     render();
+   }
+   return;
+ }
  const s=game.s,was=s.revision;
  if(!physical&&k!=='next'&&Date.now()<lock)return;
  game.send(k);if(s.revision===was)return;
  if(k!=='next'){lock=Date.now()+105;chime(k==='L'?523:k==='R'?784:659)}
  render()
 }
-function reset(short=game.s.short){clearTimeout(timer);game=makeShow(short);last='';render()}
+function reset(short=game.s.short){if(gallery>=0)toggleGallery();clearTimeout(timer);game=makeShow(short);last='';render()}
 function wakeUI(){
  world.classList.remove('clean');$('return').hidden=!black();
  clearTimeout(cleanTimer);cleanTimer=setTimeout(()=>{if(black()){world.classList.add('clean');$('return').hidden=true}},2600)
@@ -207,7 +242,7 @@ function wakeUI(){
 function projection(){
  world.classList.toggle('black');
  world.classList.toggle('flip',black()&&flip);
- wakeUI();play(describe(game.s)[2],true);
+ wakeUI();play(currentScene()[2],true);
 }
 let flip=true;
 function invert(){if(black()){flip=!flip;world.classList.toggle('flip',flip);wakeUI()}}
@@ -223,6 +258,7 @@ function daily(on){
    frame.focus()
  }else{last='';render()}
 }
+$('gallery').onclick=toggleGallery;
 $('free').onclick=()=>daily(true);$('back').onclick=()=>daily(false);
 $('long').onclick=()=>{if(game.s.short)reset(false)};$('quick').onclick=()=>{if(!game.s.short)reset(true)};
 $('reset').onclick=()=>reset();$('audio').onclick=toggleSound;$('full').onclick=fullscreen;
@@ -237,7 +273,7 @@ window.addEventListener('blur',stopHold);
 document.addEventListener('keydown',e=>{
  if(free||e.ctrlKey||e.metaKey||e.altKey)return;
  const k=e.key.toLowerCase();
- const action={a:()=>press('L'),d:()=>press('R'),arrowleft:()=>press('L'),arrowright:()=>press('R'),f:fullscreen,g:projection,v:invert,m:toggleSound,r:()=>reset(),escape:()=>{if(black())projection()},enter:startHold,' ':()=>press('C')}[k];
+ const action={p:toggleGallery,a:()=>press('L'),d:()=>press('R'),arrowleft:()=>press('L'),arrowright:()=>press('R'),f:fullscreen,g:projection,v:invert,m:toggleSound,r:()=>reset(),escape:()=>{if(black())projection();else if(gallery>=0)toggleGallery()},enter:startHold,' ':()=>press('C')}[k];
  if(action){e.preventDefault();if(!e.repeat)action()}
 });
 document.addEventListener('keyup',e=>{if(!free&&e.key==='Enter'&&down){e.preventDefault();stopHold();if(!held)press('C')}});
