@@ -1,0 +1,921 @@
+{
+  "clips": {
+    "idle": "whitefox-idle-tail.webm",
+    "look": "fox-look.webm",
+    "look-left": "fox-look-right.webm",
+    "look-right": "fox-look.webm",
+    "pat": "whitefox-pat-paw.webm",
+    "feed": "fox-curious.webm",
+    "play": "whitefox-play-spin.webm",
+    "happy": "fox-happy.webm",
+    "sad": "whitefox-grumpy-tired.webm",
+    "sleep": "whitefox-sleep-loop.webm",
+    "focus": "whitefox-idle-tail.webm",
+    "bored": "whitefox-idle-tail.webm",
+    "think": "fox-curious.webm",
+    "idle_glance": "fox-turn.webm",
+    "idle_lean": "fox-curious.webm",
+    "idle_hop": "whitefox-hop.webm",
+    "sleep_shift": "whitefox-sleep-loop.webm",
+    "focus_stretch": "whitefox-idle.webm",
+    "wave-left": "fox-wave.webm",
+    "wave-right": "fox-wave-right.webm",
+    "focus_invite": "whitefox-hop.webm",
+    "wake": "whitefox-sit.webm",
+    "whitefox-intro": "whitefox-intro.webm",
+    "whitefox-idle-calm": "whitefox-idle-calm.webm",
+    "whitefox-pat": "whitefox-pat.webm",
+    "whitefox-play": "whitefox-play.webm",
+    "whitefox-grumpy": "whitefox-grumpy.webm",
+    "whitefox-sleep": "whitefox-sleep.webm",
+    "whitefox-idle": "whitefox-idle.webm",
+    "whitefox-hop": "whitefox-hop.webm",
+    "whitefox-calm": "whitefox-calm.webm",
+    "whitefox-sit": "whitefox-sit.webm",
+    "whitefox-idle-tail": "whitefox-idle-tail.webm",
+    "whitefox-run-left": "whitefox-run-left.webm",
+    "whitefox-side-left": "whitefox-side-left.webm",
+    "whitefox-return-left": "whitefox-return-left.webm",
+    "whitefox-run-right": "whitefox-run-right.webm",
+    "whitefox-side-right": "whitefox-side-right.webm",
+    "whitefox-return-right": "whitefox-return-right.webm",
+    "whitefox-field-intro": "whitefox-field-intro.webm",
+    "whitefox-pat-paw": "whitefox-pat-paw.webm",
+    "whitefox-play-spin": "whitefox-play-spin.webm",
+    "whitefox-grumpy-tired": "whitefox-grumpy-tired.webm",
+    "whitefox-sleep-intro": "whitefox-sleep-intro.webm",
+    "whitefox-sleep-loop": "whitefox-sleep-loop.webm"
+  },
+  "scenes": {
+    "study": "scene-study.webp",
+    "meadow": "scene-meadow.webp",
+    "woods": "scene-woods.webp",
+    "maple": "scene-maple.webp",
+    "snow": "scene-snow.webp",
+    "crystal": "scene-crystal.webp",
+    "cloudscape": "scene-cloudscape.webp",
+    "field": "scene-field.webp",
+    "lotus": "scene-lotus.webp",
+    "forest": "scene-forest.webp",
+    "library": "scene-library.webp"
+  },
+  "outfits": {
+    "scarf": {
+      "poster": "outfit-scarf-poster.png",
+      "clips": {
+        "idle": "outfit-scarf-idle.webm",
+        "focus": "outfit-scarf-idle.webm",
+        "bored": "outfit-scarf-idle.webm",
+        "think": "outfit-scarf-glance.webm",
+        "sleep": "outfit-scarf-sleep.webm",
+        "sleep_shift": "outfit-scarf-sleep.webm",
+        "wake": "outfit-scarf-wake.webm",
+        "doze": "outfit-scarf-doze.webm",
+        "idle_glance": "outfit-scarf-glance.webm",
+        "idle_lean": "outfit-scarf-glance.webm",
+        "look": "outfit-scarf-glance.webm",
+        "look-left": "outfit-scarf-look-left.webm",
+        "look-right": "outfit-scarf-look-right.webm",
+        "pat": "outfit-scarf-happy.webm",
+        "feed": "outfit-scarf-glance.webm",
+        "play": "outfit-scarf-look-right.webm",
+        "happy": "outfit-scarf-happy.webm",
+        "wave-left": "outfit-scarf-happy.webm",
+        "wave-right": "outfit-scarf-happy.webm",
+        "focus_invite": "outfit-scarf-happy.webm",
+        "sad": "outfit-scarf-doze.webm",
+        "idle_hop": "outfit-scarf-happy.webm",
+        "focus_stretch": "outfit-scarf-wake.webm"
+      }
+    },
+    "forest": {
+      "poster": "outfit-forest-poster.png",
+      "clips": {
+        "idle": "outfit-forest-idle.webm",
+        "focus": "outfit-forest-idle.webm",
+        "bored": "outfit-forest-idle.webm",
+        "think": "outfit-forest-glance.webm",
+        "sleep": "outfit-forest-sleep.webm",
+        "sleep_shift": "outfit-forest-sleep.webm",
+        "wake": "outfit-forest-wake.webm",
+        "doze": "outfit-forest-doze.webm",
+        "idle_glance": "outfit-forest-glance.webm",
+        "idle_lean": "outfit-forest-glance.webm",
+        "look": "outfit-forest-glance.webm",
+        "look-left": "outfit-forest-look-left.webm",
+        "look-right": "outfit-forest-look-right.webm",
+        "pat": "outfit-forest-happy.webm",
+        "feed": "outfit-forest-glance.webm",
+        "play": "outfit-forest-look-right.webm",
+        "happy": "outfit-forest-happy.webm",
+        "wave-left": "outfit-forest-happy.webm",
+        "wave-right": "outfit-forest-happy.webm",
+        "focus_invite": "outfit-forest-happy.webm",
+        "sad": "outfit-forest-doze.webm",
+        "idle_hop": "outfit-forest-happy.webm",
+        "focus_stretch": "outfit-forest-wake.webm"
+      }
+    },
+    "navy": {
+      "poster": "outfit-navy-poster.png",
+      "clips": {
+        "idle": "outfit-navy-idle.webm",
+        "focus": "outfit-navy-idle.webm",
+        "bored": "outfit-navy-idle.webm",
+        "think": "outfit-navy-glance.webm",
+        "sleep": "outfit-navy-sleep.webm",
+        "sleep_shift": "outfit-navy-sleep.webm",
+        "wake": "outfit-navy-wake.webm",
+        "doze": "outfit-navy-doze.webm",
+        "idle_glance": "outfit-navy-glance.webm",
+        "idle_lean": "outfit-navy-glance.webm",
+        "look": "outfit-navy-glance.webm",
+        "look-left": "outfit-navy-look-left.webm",
+        "look-right": "outfit-navy-look-right.webm",
+        "pat": "outfit-navy-happy.webm",
+        "feed": "outfit-navy-glance.webm",
+        "play": "outfit-navy-look-right.webm",
+        "happy": "outfit-navy-happy.webm",
+        "wave-left": "outfit-navy-happy.webm",
+        "wave-right": "outfit-navy-happy.webm",
+        "focus_invite": "outfit-navy-happy.webm",
+        "sad": "outfit-navy-doze.webm",
+        "idle_hop": "outfit-navy-happy.webm",
+        "focus_stretch": "outfit-navy-wake.webm"
+      }
+    },
+    "mint": {
+      "poster": "outfit-mint-poster.png",
+      "clips": {
+        "idle": "outfit-mint-idle.webm",
+        "focus": "outfit-mint-idle.webm",
+        "bored": "outfit-mint-idle.webm",
+        "think": "outfit-mint-glance.webm",
+        "sleep": "outfit-mint-sleep.webm",
+        "sleep_shift": "outfit-mint-sleep.webm",
+        "wake": "outfit-mint-wake.webm",
+        "doze": "outfit-mint-doze.webm",
+        "idle_glance": "outfit-mint-glance.webm",
+        "idle_lean": "outfit-mint-glance.webm",
+        "look": "outfit-mint-glance.webm",
+        "look-left": "outfit-mint-look-left.webm",
+        "look-right": "outfit-mint-look-right.webm",
+        "pat": "outfit-mint-happy.webm",
+        "feed": "outfit-mint-glance.webm",
+        "play": "outfit-mint-look-right.webm",
+        "happy": "outfit-mint-happy.webm",
+        "wave-left": "outfit-mint-happy.webm",
+        "wave-right": "outfit-mint-happy.webm",
+        "focus_invite": "outfit-mint-happy.webm",
+        "sad": "outfit-mint-doze.webm",
+        "idle_hop": "outfit-mint-happy.webm",
+        "focus_stretch": "outfit-mint-wake.webm"
+      }
+    },
+    "moon": {
+      "poster": "outfit-moon-poster.png",
+      "clips": {
+        "idle": "outfit-moon-idle.webm",
+        "focus": "outfit-moon-idle.webm",
+        "bored": "outfit-moon-idle.webm",
+        "think": "outfit-moon-glance.webm",
+        "sleep": "outfit-moon-sleep.webm",
+        "sleep_shift": "outfit-moon-sleep.webm",
+        "wake": "outfit-moon-wake.webm",
+        "doze": "outfit-moon-doze.webm",
+        "idle_glance": "outfit-moon-glance.webm",
+        "idle_lean": "outfit-moon-glance.webm",
+        "look": "outfit-moon-glance.webm",
+        "look-left": "outfit-moon-look-left.webm",
+        "look-right": "outfit-moon-look-right.webm",
+        "pat": "outfit-moon-happy.webm",
+        "feed": "outfit-moon-glance.webm",
+        "play": "outfit-moon-look-right.webm",
+        "happy": "outfit-moon-happy.webm",
+        "wave-left": "outfit-moon-happy.webm",
+        "wave-right": "outfit-moon-happy.webm",
+        "focus_invite": "outfit-moon-happy.webm",
+        "sad": "outfit-moon-doze.webm",
+        "idle_hop": "outfit-moon-happy.webm",
+        "focus_stretch": "outfit-moon-wake.webm"
+      }
+    },
+    "cloud": {
+      "poster": "outfit-cloud-poster.png",
+      "clips": {
+        "idle": "outfit-cloud-idle.webm",
+        "focus": "outfit-cloud-idle.webm",
+        "bored": "outfit-cloud-idle.webm",
+        "think": "outfit-cloud-glance.webm",
+        "sleep": "outfit-cloud-sleep.webm",
+        "sleep_shift": "outfit-cloud-sleep.webm",
+        "wake": "outfit-cloud-wake.webm",
+        "doze": "outfit-cloud-doze.webm",
+        "idle_glance": "outfit-cloud-glance.webm",
+        "idle_lean": "outfit-cloud-glance.webm",
+        "look": "outfit-cloud-glance.webm",
+        "look-left": "outfit-cloud-look-left.webm",
+        "look-right": "outfit-cloud-look-right.webm",
+        "pat": "outfit-cloud-happy.webm",
+        "feed": "outfit-cloud-glance.webm",
+        "play": "outfit-cloud-look-right.webm",
+        "happy": "outfit-cloud-happy.webm",
+        "wave-left": "outfit-cloud-happy.webm",
+        "wave-right": "outfit-cloud-happy.webm",
+        "focus_invite": "outfit-cloud-happy.webm",
+        "sad": "outfit-cloud-doze.webm",
+        "idle_hop": "outfit-cloud-happy.webm",
+        "focus_stretch": "outfit-cloud-wake.webm"
+      }
+    }
+  },
+  "transparent": [
+    "fox-curious.webm",
+    "fox-happy.webm",
+    "fox-look-right.webm",
+    "fox-look.webm",
+    "fox-turn.webm",
+    "fox-wave-right.webm",
+    "fox-wave.webm",
+    "outfit-cloud-doze.webm",
+    "outfit-cloud-glance.webm",
+    "outfit-cloud-happy.webm",
+    "outfit-cloud-idle.webm",
+    "outfit-cloud-look-left.webm",
+    "outfit-cloud-look-right.webm",
+    "outfit-cloud-sleep.webm",
+    "outfit-cloud-wake.webm",
+    "outfit-forest-doze.webm",
+    "outfit-forest-glance.webm",
+    "outfit-forest-happy.webm",
+    "outfit-forest-idle.webm",
+    "outfit-forest-look-left.webm",
+    "outfit-forest-look-right.webm",
+    "outfit-forest-sleep.webm",
+    "outfit-forest-wake.webm",
+    "outfit-mint-doze.webm",
+    "outfit-mint-glance.webm",
+    "outfit-mint-happy.webm",
+    "outfit-mint-idle.webm",
+    "outfit-mint-look-left.webm",
+    "outfit-mint-look-right.webm",
+    "outfit-mint-sleep.webm",
+    "outfit-mint-wake.webm",
+    "outfit-moon-doze.webm",
+    "outfit-moon-glance.webm",
+    "outfit-moon-happy.webm",
+    "outfit-moon-idle.webm",
+    "outfit-moon-look-left.webm",
+    "outfit-moon-look-right.webm",
+    "outfit-moon-sleep.webm",
+    "outfit-moon-wake.webm",
+    "outfit-navy-doze.webm",
+    "outfit-navy-glance.webm",
+    "outfit-navy-happy.webm",
+    "outfit-navy-idle.webm",
+    "outfit-navy-look-left.webm",
+    "outfit-navy-look-right.webm",
+    "outfit-navy-sleep.webm",
+    "outfit-navy-wake.webm",
+    "outfit-scarf-doze.webm",
+    "outfit-scarf-glance.webm",
+    "outfit-scarf-happy.webm",
+    "outfit-scarf-idle.webm",
+    "outfit-scarf-look-left.webm",
+    "outfit-scarf-look-right.webm",
+    "outfit-scarf-sleep.webm",
+    "outfit-scarf-wake.webm",
+    "whitefox-calm.webm",
+    "whitefox-field-intro.webm",
+    "whitefox-grumpy-tired.webm",
+    "whitefox-grumpy.webm",
+    "whitefox-hop.webm",
+    "whitefox-idle-calm.webm",
+    "whitefox-idle-tail.webm",
+    "whitefox-idle.webm",
+    "whitefox-intro.webm",
+    "whitefox-pat-paw.webm",
+    "whitefox-pat.webm",
+    "whitefox-play-spin.webm",
+    "whitefox-play.webm",
+    "whitefox-return-left.webm",
+    "whitefox-return-right.webm",
+    "whitefox-run-left.webm",
+    "whitefox-run-right.webm",
+    "whitefox-side-left.webm",
+    "whitefox-side-right.webm",
+    "whitefox-sit.webm",
+    "whitefox-sleep-intro.webm",
+    "whitefox-sleep-loop.webm",
+    "whitefox-sleep.webm"
+  ],
+  "guestClips": {
+    "idle-tail": "坐姿 · 呼吸与摆尾",
+    "run-left": "向左跑出",
+    "side-left": "左侧探头",
+    "return-left": "从左侧跑回",
+    "run-right": "向右跑出",
+    "side-right": "右侧探头",
+    "return-right": "从右侧跑回",
+    "field-intro": "原野初见",
+    "pat-paw": "摸头 · 抬爪",
+    "play-spin": "玩耍 · 转身",
+    "grumpy-tired": "闹脾气 · 趴下",
+    "sleep-intro": "打哈欠入睡",
+    "sleep-loop": "蜷身熟睡",
+    "intro": "初见伸懒腰",
+    "idle-calm": "安静待机",
+    "pat": "摸摸头",
+    "play": "追着尾巴玩",
+    "grumpy": "闹小脾气",
+    "sleep": "打瞌睡",
+    "idle": "活动一下",
+    "hop": "向前扑跳",
+    "calm": "安静下来",
+    "sit": "坐姿起身"
+  },
+  "movement": {
+    "left": {
+      "out": "whitefox-run-left",
+      "hold": "whitefox-side-left",
+      "return": "whitefox-return-left"
+    },
+    "right": {
+      "out": "whitefox-run-right",
+      "hold": "whitefox-side-right",
+      "return": "whitefox-return-right"
+    }
+  },
+  "anchors": {
+    "fox-curious.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "fox-happy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "fox-look-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "fox-look.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "fox-turn.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "fox-wave-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "fox-wave.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-doze.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-glance.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-happy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-idle.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-look-left.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-look-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-sleep.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-cloud-wake.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-doze.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-glance.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-happy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-idle.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-look-left.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-look-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-sleep.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-forest-wake.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-doze.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-glance.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-happy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-idle.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-look-left.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-look-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-sleep.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-mint-wake.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-doze.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-glance.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-happy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-idle.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-look-left.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-look-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-sleep.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-moon-wake.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-doze.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-glance.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-happy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-idle.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-look-left.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-look-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-sleep.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-navy-wake.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-doze.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-glance.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-happy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-idle.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-look-left.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-look-right.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-sleep.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "outfit-scarf-wake.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-calm.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-field-intro.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-grumpy-tired.webm": {
+      "height": 145,
+      "midX": 185,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-grumpy.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-hop.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-idle-calm.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-idle-tail.webm": {
+      "height": 145,
+      "midX": 185,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-idle.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-intro.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-pat-paw.webm": {
+      "height": 145,
+      "midX": 185,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-pat.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-play-spin.webm": {
+      "height": 145,
+      "midX": 185,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-play.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-return-left.webm": {
+      "height": 173,
+      "midX": 186,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-return-right.webm": {
+      "height": 173,
+      "midX": 186,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-run-left.webm": {
+      "height": 173,
+      "midX": 186,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-run-right.webm": {
+      "height": 173,
+      "midX": 186,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-side-left.webm": {
+      "height": 173,
+      "midX": 186,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-side-right.webm": {
+      "height": 173,
+      "midX": 186,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-sit.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-sleep-intro.webm": {
+      "height": 145,
+      "midX": 185,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-sleep-loop.webm": {
+      "height": 145,
+      "midX": 185,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    },
+    "whitefox-sleep.webm": {
+      "height": 126,
+      "midX": 167,
+      "footY": 269,
+      "width": 480,
+      "frameHeight": 300
+    }
+  },
+  "formats": [
+    "webm",
+    "webp",
+    "png"
+  ],
+  "posterAnchor": {
+    "height": 126,
+    "midX": 167,
+    "footY": 269,
+    "width": 480,
+    "frameHeight": 300
+  },
+  "looping": [
+    "idle",
+    "focus",
+    "bored",
+    "think",
+    "whitefox-idle-calm",
+    "whitefox-sleep",
+    "whitefox-idle-tail",
+    "whitefox-sleep-loop",
+    "whitefox-side-left",
+    "whitefox-side-right"
+  ]
+}

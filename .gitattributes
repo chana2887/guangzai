@@ -1,0 +1,11 @@
+# Keep the standard archive focused on the current application.
+老版本 export-ignore
+老版本/** -text
+*.bat -text
+*.html -text
+*.webm binary
+*.webp binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.zip binary
