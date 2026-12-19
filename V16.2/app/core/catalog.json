@@ -1,0 +1,1385 @@
+{
+  "initial": {
+    "needs": [
+      {
+        "key": "fullness",
+        "label": "饱腹",
+        "value": 72
+      },
+      {
+        "key": "energy",
+        "label": "精神",
+        "value": 82
+      },
+      {
+        "key": "company",
+        "label": "陪伴",
+        "value": 60
+      }
+    ],
+    "traits": [
+      {
+        "label": "亲人",
+        "value": 50
+      },
+      {
+        "label": "好奇",
+        "value": 50
+      },
+      {
+        "label": "活泼",
+        "value": 50
+      },
+      {
+        "label": "专注",
+        "value": 50
+      }
+    ],
+    "personality": "性格养成中",
+    "bond": 0,
+    "growth": {
+      "stage": "幼体",
+      "xp": 0,
+      "next": 60,
+      "percent": 0,
+      "unlocked": [],
+      "rewards": [
+        {
+          "xp": 60,
+          "labels": [
+            "挥手",
+            "红披风",
+            "绿衣"
+          ]
+        },
+        {
+          "xp": 180,
+          "labels": [
+            "主动邀约自习",
+            "书房",
+            "萤火草地",
+            "幽光森林",
+            "秋枫小径",
+            "雪山神社",
+            "极光冰洞",
+            "云端遗迹",
+            "深蓝斗篷",
+            "薄荷绿背带裤"
+          ]
+        },
+        {
+          "xp": 400,
+          "labels": [
+            "银白月纹斗篷",
+            "白纱云纹礼服"
+          ]
+        }
+      ],
+      "bond": {
+        "value": 0,
+        "max": 1000,
+        "rank": "初次见面",
+        "next": {
+          "value": 25,
+          "rank": "混个脸熟"
+        }
+      },
+      "collection": {
+        "greetings": [
+          0,
+          30
+        ],
+        "jokes": [
+          0,
+          30
+        ],
+        "answered": [
+          0,
+          30
+        ],
+        "solved": [
+          0,
+          30
+        ],
+        "quotes": [
+          0,
+          50
+        ]
+      }
+    },
+    "mood": "平静",
+    "mode": "awake",
+    "scene": "idle",
+    "optics": {
+      "flipX": false,
+      "flipY": true,
+      "grid": false,
+      "rotation": 0,
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "motion": 0,
+    "playElapsed": 0,
+    "cooldowns": {},
+    "menu": {
+      "kind": "",
+      "revision": 0,
+      "prompt": "",
+      "selected": 0,
+      "choices": []
+    },
+    "appearance": {
+      "room": "plain",
+      "outfit": "plain"
+    },
+    "direction": "",
+    "message": "",
+    "focus": {
+      "phase": "",
+      "remaining": 0,
+      "minutes": 25
+    },
+    "echo": {
+      "best": 0,
+      "wins": 0,
+      "limit": 6
+    },
+    "trip": {
+      "index": 0,
+      "visiting": false,
+      "completed": 0,
+      "trips": 0,
+      "endings": [],
+      "count": 0,
+      "stops": [
+        {
+          "room": "meadow",
+          "name": "萤火草地",
+          "found": [],
+          "gift": "",
+          "note": ""
+        },
+        {
+          "room": "woods",
+          "name": "幽光森林",
+          "found": [],
+          "gift": "",
+          "note": ""
+        },
+        {
+          "room": "maple",
+          "name": "秋枫小径",
+          "found": [],
+          "gift": "",
+          "note": ""
+        },
+        {
+          "room": "snow",
+          "name": "雪山神社",
+          "found": [],
+          "gift": "",
+          "note": ""
+        },
+        {
+          "room": "crystal",
+          "name": "极光冰洞",
+          "found": [],
+          "gift": "",
+          "note": ""
+        },
+        {
+          "room": "cloudscape",
+          "name": "云端遗迹",
+          "found": [],
+          "gift": "",
+          "note": ""
+        },
+        {
+          "room": "study",
+          "name": "月窗书房",
+          "found": [],
+          "gift": "",
+          "note": ""
+        }
+      ]
+    },
+    "serverTime": 0,
+    "hardware": {
+      "mode": "sim",
+      "connected": false,
+      "bridgeId": "",
+      "lastKey": "",
+      "keySequence": null,
+      "zone": "none",
+      "target": "center",
+      "event": 0,
+      "eventAgeMs": null,
+      "error": ""
+    },
+    "today": [
+      {
+        "label": "摸头",
+        "value": 0,
+        "target": 2
+      },
+      {
+        "label": "投喂",
+        "value": 0,
+        "target": 1
+      },
+      {
+        "label": "聊天",
+        "value": 0,
+        "target": 2
+      },
+      {
+        "label": "自习分钟",
+        "value": 0,
+        "target": 25
+      }
+    ],
+    "variety": {
+      "activities": [],
+      "target": 3,
+      "claimed": false
+    },
+    "aiAvailable": false
+  },
+  "groups": {
+    "trip": "探索",
+    "echo_win": "萤火",
+    "quote": "金句",
+    "pat": "照顾",
+    "feed": "照顾",
+    "play_done": "玩耍",
+    "chat": "聊天",
+    "focus_done": "自习",
+    "joke": "笑话",
+    "riddle": "猜题"
+  },
+  "stages": [
+    [
+      0,
+      "幼体"
+    ],
+    [
+      60,
+      "幼崽"
+    ],
+    [
+      180,
+      "成长期"
+    ],
+    [
+      400,
+      "成熟期"
+    ]
+  ],
+  "ranks": [
+    [
+      0,
+      "初次见面"
+    ],
+    [
+      25,
+      "混个脸熟"
+    ],
+    [
+      75,
+      "桌边朋友"
+    ],
+    [
+      160,
+      "默契搭档"
+    ],
+    [
+      320,
+      "知心伙伴"
+    ],
+    [
+      600,
+      "金牌同桌"
+    ],
+    [
+      1000,
+      "星光挚友"
+    ]
+  ],
+  "rewards": [
+    [
+      60,
+      [
+        [
+          "wave",
+          "挥手"
+        ],
+        [
+          "scarf",
+          "红披风"
+        ],
+        [
+          "forest",
+          "绿衣"
+        ]
+      ]
+    ],
+    [
+      180,
+      [
+        [
+          "study_invite",
+          "主动邀约自习"
+        ],
+        [
+          "study",
+          "书房"
+        ],
+        [
+          "meadow",
+          "萤火草地"
+        ],
+        [
+          "woods",
+          "幽光森林"
+        ],
+        [
+          "maple",
+          "秋枫小径"
+        ],
+        [
+          "snow",
+          "雪山神社"
+        ],
+        [
+          "crystal",
+          "极光冰洞"
+        ],
+        [
+          "cloudscape",
+          "云端遗迹"
+        ],
+        [
+          "navy",
+          "深蓝斗篷"
+        ],
+        [
+          "mint",
+          "薄荷绿背带裤"
+        ]
+      ]
+    ],
+    [
+      400,
+      [
+        [
+          "moon",
+          "银白月纹斗篷"
+        ],
+        [
+          "cloud",
+          "白纱云纹礼服"
+        ]
+      ]
+    ]
+  ],
+  "outfitRewards": {
+    "60": [
+      [
+        "scarf",
+        "红披风"
+      ],
+      [
+        "forest",
+        "绿衣"
+      ]
+    ],
+    "180": [
+      [
+        "navy",
+        "深蓝斗篷"
+      ],
+      [
+        "mint",
+        "薄荷绿背带裤"
+      ]
+    ],
+    "400": [
+      [
+        "moon",
+        "银白月纹斗篷"
+      ],
+      [
+        "cloud",
+        "白纱云纹礼服"
+      ]
+    ]
+  },
+  "sceneRewards": [
+    [
+      "study",
+      "书房"
+    ],
+    [
+      "meadow",
+      "萤火草地"
+    ],
+    [
+      "woods",
+      "幽光森林"
+    ],
+    [
+      "maple",
+      "秋枫小径"
+    ],
+    [
+      "snow",
+      "雪山神社"
+    ],
+    [
+      "crystal",
+      "极光冰洞"
+    ],
+    [
+      "cloudscape",
+      "云端遗迹"
+    ]
+  ],
+  "route": [
+    {
+      "room": "meadow",
+      "name": "萤火草地",
+      "prompt": "风吹散了一小群萤火。我们怎么帮它们？",
+      "options": [
+        "追光带路",
+        "搭一盏草灯"
+      ],
+      "gifts": [
+        "萤火星砂",
+        "苇草灯"
+      ],
+      "outcomes": [
+        "你在前面跑，我用尾巴把落单的光扫回来。",
+        "你把灯放得很低。最小的那只也飞进来了。"
+      ],
+      "scenes": [
+        "idle_hop",
+        "idle_lean"
+      ]
+    },
+    {
+      "room": "woods",
+      "name": "幽光森林",
+      "prompt": "树梢挂着一封没有地址的信。",
+      "options": [
+        "爬上树梢",
+        "请松鼠帮忙"
+      ],
+      "gifts": [
+        "松针信封",
+        "橡果印章"
+      ],
+      "outcomes": [
+        "我跳了三次，终于叼住了那封信！",
+        "你留了半颗果仁，松鼠替我们盖了章。"
+      ],
+      "scenes": [
+        "idle_hop",
+        "wave"
+      ]
+    },
+    {
+      "room": "maple",
+      "name": "秋枫小径",
+      "prompt": "信上只写着「寄给冬天」。要夹点什么？",
+      "options": [
+        "拓下爪印",
+        "夹一片红叶"
+      ],
+      "gifts": [
+        "爪印拓片",
+        "红枫书签"
+      ],
+      "outcomes": [
+        "我的爪印沾了红泥，你说像一朵小花。",
+        "你挑了最红的叶子。我把秋天夹在信里了。"
+      ],
+      "scenes": [
+        "pat",
+        "idle_lean"
+      ]
+    },
+    {
+      "room": "snow",
+      "name": "雪山神社",
+      "prompt": "雪把路埋住了，听，屋檐下有铃声。",
+      "options": [
+        "踏雪找铃",
+        "给小鸟暖窝"
+      ],
+      "gifts": [
+        "初雪铃",
+        "绒羽护符"
+      ],
+      "outcomes": [
+        "我们踩出两行脚印，铃声越来越近。",
+        "你把绒羽垫进窝里，鸟儿给我们指了路。"
+      ],
+      "scenes": [
+        "play",
+        "pat"
+      ]
+    },
+    {
+      "room": "crystal",
+      "name": "极光冰洞",
+      "prompt": "冰壁里藏着一段回声。想留下什么声音？",
+      "options": [
+        "喊出暗号",
+        "听听心跳"
+      ],
+      "gifts": [
+        "回声晶石",
+        "心音石"
+      ],
+      "outcomes": [
+        "你喊一声，我应一声。整座洞都学会了。",
+        "你安静下来，我第一次听清了两颗心跳。"
+      ],
+      "scenes": [
+        "wave",
+        "idle_lean"
+      ]
+    },
+    {
+      "room": "cloudscape",
+      "name": "云端遗迹",
+      "prompt": "信纸变成了小船。把它送去哪儿？",
+      "options": [
+        "追上晚霞",
+        "点亮归途"
+      ],
+      "gifts": [
+        "晚霞帆",
+        "归航星"
+      ],
+      "outcomes": [
+        "我用尾巴鼓满了帆。晚霞把信染成金色。",
+        "你把星星放在船头。我认出了回家的窗。"
+      ],
+      "scenes": [
+        "idle_hop",
+        "happy"
+      ]
+    },
+    {
+      "room": "study",
+      "name": "月窗书房",
+      "prompt": "原来收信人是冬天的我们。最后添一句吧。",
+      "options": [
+        "明天再出发",
+        "今晚陪着你"
+      ],
+      "gifts": [
+        "远行邮票",
+        "月光信笺"
+      ],
+      "outcomes": [
+        "你画了一道弯弯的路线，我在终点添了两只脚印。",
+        "你把信折好，放在我们常坐的那扇窗边。"
+      ],
+      "scenes": [
+        "wave",
+        "pat"
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "language": "中文",
+      "text": "温故而知新，可以为师矣。",
+      "work": "《论语·为政》",
+      "translation": "温习旧知识，又能从中发现新东西，就可以做老师了。",
+      "explanation": "重读一页时，试试找出上次没想到的联系。",
+      "source": "https://zh.wikisource.org/wiki/論語/爲政第二"
+    },
+    {
+      "language": "英语",
+      "text": "Brevity is the soul of wit.",
+      "work": "莎士比亚《哈姆雷特》第二幕第二场",
+      "translation": "简洁是机智的灵魂。",
+      "explanation": "波洛涅斯一边劝人简洁，一边滔滔不绝，这句便有了喜剧味。",
+      "source": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/2/2/"
+    },
+    {
+      "language": "法语",
+      "text": "Je pense, donc je suis.",
+      "work": "笛卡尔《谈谈方法》第四部分",
+      "translation": "我思，故我在。",
+      "explanation": "笛卡尔把能怀疑的都先搁置，但此刻正在思考这件事本身仍然确定。",
+      "source": "https://fr.wikisource.org/wiki/Discours_de_la_méthode_(éd._Cousin)/Quatrième_partie"
+    },
+    {
+      "language": "德语",
+      "text": "Hier bin ich Mensch, hier darf ich’s seyn.",
+      "work": "歌德《浮士德》第一部〈城门前〉",
+      "translation": "在这里，我是人，也可以自在地做人。",
+      "explanation": "浮士德走出书房，看到普通人出城过节，短暂地感到了归属。",
+      "source": "https://de.wikisource.org/wiki/Faust_-_Der_Tragödie_erster_Teil"
+    },
+    {
+      "language": "中文",
+      "text": "人不知而不愠，不亦君子乎？",
+      "work": "《论语·学而》",
+      "translation": "别人不了解自己，也不因此恼怒。",
+      "explanation": "没被看见的时候，也可以把自己在意的事好好做完。",
+      "source": "https://zh.wikisource.org/wiki/論語/學而第一"
+    },
+    {
+      "language": "英语",
+      "text": "Curiouser and curiouser!",
+      "work": "刘易斯·卡罗尔《爱丽丝漫游奇境》第二章",
+      "translation": "越来越奇怪了！",
+      "explanation": "爱丽丝惊到用错了比较级，连英语语法也跟着进了奇境。",
+      "source": "https://www.gutenberg.org/files/11/11-h/11-h.htm"
+    },
+    {
+      "language": "法语",
+      "text": "Rien ne sert de courir ; il faut partir à point.",
+      "work": "拉封丹《龟兔赛跑》",
+      "translation": "光跑得快没有用，得在合适的时候出发。",
+      "explanation": "乌龟早早动身，兔子却把时间用去休息。",
+      "source": "https://fr.wikisource.org/wiki/Le_Lièvre_et_la_Tortue"
+    },
+    {
+      "language": "德语",
+      "text": "Früh übt sich, was ein Meister werden will.",
+      "work": "席勒《威廉·退尔》第三幕第一场",
+      "translation": "想成为行家，就得早些练习。",
+      "explanation": "退尔看见儿子练射箭，引出了这句关于练习的家常话。",
+      "source": "https://de.wikisource.org/wiki/Wilhelm_Tell/Dritter_Aufzug"
+    },
+    {
+      "language": "中文",
+      "text": "知人者智，自知者明。",
+      "work": "《道德经》第三十三章",
+      "translation": "能了解别人是聪明，能了解自己是明达。",
+      "explanation": "认识自己的脾气和局限，也需要观察。",
+      "source": "https://zh.wikisource.org/wiki/道德經_(王弼本)#三十三章"
+    },
+    {
+      "language": "英语",
+      "text": "All the world’s a stage",
+      "work": "莎士比亚《皆大欢喜》第二幕第七场",
+      "translation": "整个世界都是一座舞台。",
+      "explanation": "杰奎斯把人生比作舞台上的数个角色，从婴儿一直演到暮年。",
+      "source": "https://www.folger.edu/explore/shakespeares-works/as-you-like-it/read/2/7/"
+    },
+    {
+      "language": "法语",
+      "text": "Le cœur a ses raisons, que la raison ne connaît point.",
+      "work": "帕斯卡《思想录》",
+      "translation": "心有自己的理由，理性却未必知道。",
+      "explanation": "帕斯卡在这里谈信仰，借同一个词的两种意思，区分内心体会和理性推论。",
+      "source": "https://fr.wikisource.org/wiki/Pensées_(Pascal)/2e_éd._Desprez/Texte_entier"
+    },
+    {
+      "language": "德语",
+      "text": "Ueber allen Gipfeln ist Ruh’.",
+      "work": "歌德《漫游者的夜歌》其二",
+      "translation": "所有山峰之上，一片静谧。",
+      "explanation": "山尖、树梢和鸟渐渐安静，诗把这份静也留给了赶路人。",
+      "source": "https://goethecloud.com/de/goethe/gedichte/ein-gleiches/"
+    },
+    {
+      "language": "中文",
+      "text": "学而不思则罔，思而不学则殆。",
+      "work": "《论语·为政》",
+      "translation": "只学不想会迷惘，只想不学容易陷入困惑。",
+      "explanation": "拿一个例子验证自己的想法，再回头检验书上的说法。",
+      "source": "https://zh.wikisource.org/wiki/論語/爲政第二"
+    },
+    {
+      "language": "英语",
+      "text": "The truth is rarely pure and never simple.",
+      "work": "奥斯卡·王尔德《不可儿戏》第一幕",
+      "translation": "真相少有纯粹的时候，从来不简单。",
+      "explanation": "这句俏皮话出现在双重身份被发现之后，给复杂的人际关系添了一笔。",
+      "source": "https://www.gutenberg.org/files/844/844-h/844-h.htm"
+    },
+    {
+      "language": "法语",
+      "text": "On a souvent besoin d’un plus petit que soi.",
+      "work": "拉封丹《狮子与老鼠》",
+      "translation": "我们也常常需要比自己弱小的人帮忙。",
+      "explanation": "狮子挣不开网，小老鼠却能咬断网绳。",
+      "source": "https://www.fable-de-la-fontaine.fr/pdf/le-lion-et-le-rat-texte-original-jean-de-la-fontaine.pdf"
+    },
+    {
+      "language": "德语",
+      "text": "Ein Fichtenbaum steht einsam",
+      "work": "海涅《歌集·抒情插曲》",
+      "translation": "一棵云杉孤独地站着。",
+      "explanation": "在北方的云杉梦见远方的棕榈，两棵树写出了相隔遥远的思念。",
+      "source": "https://de.wikisource.org/wiki/Ein_Fichtenbaum_steht_einsam"
+    },
+    {
+      "language": "中文",
+      "text": "见贤思齐焉，见不贤而内自省也。",
+      "work": "《论语·里仁》",
+      "translation": "见人有长处就想学习，见人有不足就反省自己。",
+      "explanation": "观察别人，最后把目光收回到自己身上。",
+      "source": "https://zh.wikisource.org/wiki/論語/里仁第四"
+    },
+    {
+      "language": "英语",
+      "text": "Our life is frittered away by detail.",
+      "work": "梭罗《瓦尔登湖》〈我生活的地方及为何生活〉",
+      "translation": "我们的生活在琐碎细节里消耗掉了。",
+      "explanation": "梭罗搬到湖畔尝试简单生活，想弄清注意力被什么带走了。",
+      "source": "https://www.gutenberg.org/files/205/205-h/205-h.htm"
+    },
+    {
+      "language": "法语",
+      "text": "Tout flatteur vit aux dépens de celui qui l’écoute.",
+      "work": "拉封丹《乌鸦和狐狸》",
+      "translation": "奉承者靠听他奉承的人获利。",
+      "explanation": "狐狸夸乌鸦会唱歌，乌鸦一开口就掉了奶酪。",
+      "source": "https://fr.wikisource.org/wiki/Le_Corbeau_et_le_Renard"
+    },
+    {
+      "language": "德语",
+      "text": "Zwey Seelen wohnen, ach! in meiner Brust",
+      "work": "歌德《浮士德》第一部〈城门前〉",
+      "translation": "唉，我胸中住着两个灵魂。",
+      "explanation": "一个留恋眼前世界，一个渴望越过它。浮士德直说自己受着两股力量的牵引。",
+      "source": "https://de.wikisource.org/wiki/Faust_-_Der_Tragödie_erster_Teil"
+    },
+    {
+      "language": "中文",
+      "text": "不积跬步，无以至千里。",
+      "work": "荀子《劝学》",
+      "translation": "不积累一个个小步，就走不到千里之外。",
+      "explanation": "长远的本领，可以从今天练熟的一个动作开始。",
+      "source": "https://zh.wikisource.org/wiki/荀子/勸學篇"
+    },
+    {
+      "language": "英语",
+      "text": "I could easily forgive his pride, if he had not mortified mine.",
+      "work": "简·奥斯汀《傲慢与偏见》第五章",
+      "translation": "要不是他伤了我的自尊，我倒很容易原谅他的傲慢。",
+      "explanation": "伊丽莎白嘲讽达西时，也坦白了自己的判断里有一份赌气。",
+      "source": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+    },
+    {
+      "language": "法语",
+      "text": "Ah ! insensé, qui crois que je ne suis pas toi !",
+      "work": "维克多·雨果《沉思集》序",
+      "translation": "啊，你这糊涂人，竟以为我和你毫无相通之处！",
+      "explanation": "雨果回应对诗人老说自己的抱怨，认为自己的经历也能照见读者。",
+      "source": "https://fr.wikisource.org/wiki/Page:Hugo_-_Les_Contemplations,_Nelson,_1856.djvu/12"
+    },
+    {
+      "language": "德语",
+      "text": "Die Axt im Haus erspart den Zimmermann.",
+      "work": "席勒《威廉·退尔》第三幕第一场",
+      "translation": "家里有斧子，就省得请木匠。",
+      "explanation": "退尔在家修东西时说出这句，意思是有工具也会动手，就能自己解决一些麻烦。",
+      "source": "https://de.wikisource.org/wiki/Wilhelm_Tell/Dritter_Aufzug"
+    },
+    {
+      "language": "中文",
+      "text": "学而时习之，不亦说乎？",
+      "work": "《论语·学而》",
+      "translation": "学到东西后适时练习，难道不愉快吗？",
+      "explanation": "这里的「说」读 yuè。做得熟了，自有练习带来的乐趣。",
+      "source": "https://zh.wikisource.org/wiki/論語/學而第一"
+    },
+    {
+      "language": "英语",
+      "text": "We are such stuff as dreams are made on",
+      "work": "莎士比亚《暴风雨》第四幕第一场",
+      "translation": "我们是和梦一样的材料做成的。",
+      "explanation": "普洛斯彼罗散去幻景后想到，人及其创造的壮丽景象同样短暂。",
+      "source": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/4/1/"
+    },
+    {
+      "language": "法语",
+      "text": "Patience et longueur de temps font plus que force ni que rage.",
+      "work": "拉封丹《狮子与老鼠》",
+      "translation": "耐心加上时间，比蛮力和急躁更能成事。",
+      "explanation": "老鼠一点点咬绳，解开了狮子用力挣扎也脱不开的网。",
+      "source": "https://www.fable-de-la-fontaine.fr/pdf/le-lion-et-le-rat-texte-original-jean-de-la-fontaine.pdf"
+    },
+    {
+      "language": "德语",
+      "text": "Wer jetzt kein Haus hat baut sich keines mehr.",
+      "work": "里尔克《秋日》",
+      "translation": "此刻还没有房屋的人，已来不及造一所了。",
+      "explanation": "诗从夏末写到秋意，借房屋和独处写季节转换里失去的机会。",
+      "source": "https://de.wikisource.org/wiki/Herbsttag"
+    },
+    {
+      "language": "中文",
+      "text": "三人行，必有我师焉。",
+      "work": "《论语·述而》",
+      "translation": "几个人同行，其中一定有人能给我启发。",
+      "explanation": "同伴的长处和短处，都可以让人看清自己。",
+      "source": "https://zh.wikisource.org/wiki/論語/述而第七"
+    },
+    {
+      "language": "英语",
+      "text": "It was the best of times, it was the worst of times",
+      "work": "狄更斯《双城记》第一卷第一章",
+      "translation": "那是最好的时代，也是最坏的时代。",
+      "explanation": "这对矛盾开场，让繁盛与不安同时出现在同一个时代。",
+      "source": "https://www.gutenberg.org/files/98/98-h/98-h.htm"
+    },
+    {
+      "language": "法语",
+      "text": "La raison du plus fort est toujours la meilleure.",
+      "work": "拉封丹《狼和小羊》",
+      "translation": "强者的道理总能占上风。",
+      "explanation": "狼不断编造借口。寓言用反讽揭示强权怎么把歪理说成道理。",
+      "source": "https://fr.wikisource.org/wiki/Le_Loup_et_l’Agneau"
+    },
+    {
+      "language": "德语",
+      "text": "Grau, theurer Freund, ist alle Theorie",
+      "work": "歌德《浮士德》第一部〈书斋〉",
+      "translation": "亲爱的朋友，所有理论都是灰色的。",
+      "explanation": "梅菲斯特对学生说，生活之树常青。台词把抽象道理和活生生的经验摆在一起。",
+      "source": "https://de.wikisource.org/wiki/Faust_-_Der_Tragödie_erster_Teil"
+    },
+    {
+      "language": "中文",
+      "text": "君子和而不同，小人同而不和。",
+      "work": "《论语·子路》",
+      "translation": "君子能和睦相处，也容得下不同意见。",
+      "explanation": "意见有分歧时，依然可以认真听对方讲完。",
+      "source": "https://zh.wikisource.org/wiki/論語/子路第十三"
+    },
+    {
+      "language": "英语",
+      "text": "Trust thyself: every heart vibrates to that iron string.",
+      "work": "爱默生《自立》",
+      "translation": "相信自己，每颗心都会与那根铁弦共鸣。",
+      "explanation": "这里的铁弦比喻内在的信念。爱默生鼓励人认真听自己的判断。",
+      "source": "https://www.gutenberg.org/files/16643/16643-h/16643-h.htm"
+    },
+    {
+      "language": "法语",
+      "text": "L’homme n’est qu’un roseau, le plus faible de la nature, mais c’est un roseau pensant.",
+      "work": "帕斯卡《思想录》",
+      "translation": "人不过是一根脆弱的芦苇，但他是一根会思考的芦苇。",
+      "explanation": "帕斯卡用身体的渺小衬托意识与思考的尊严。",
+      "source": "https://fr.wikisource.org/wiki/Page:Pascal_-_Pensées,_éd._Didiot,_1896.djvu/104"
+    },
+    {
+      "language": "德语",
+      "text": "Ich weiß nicht, was soll es bedeuten",
+      "work": "海涅《歌集·还乡》〈罗蕾莱〉",
+      "translation": "我不知道，这究竟意味着什么。",
+      "explanation": "诗从说不清的忧愁开场，再引出莱茵河上流传的故事。",
+      "source": "https://www.heinrich-heine.net/lorelei.html"
+    },
+    {
+      "language": "中文",
+      "text": "千里之行，始于足下。",
+      "work": "《道德经》第六十四章",
+      "translation": "千里远行，是从脚下的第一步开始的。",
+      "explanation": "目标太远时，可以先决定今天迈哪一步。",
+      "source": "https://zh.wikisource.org/wiki/道德經_(王弼本)#六十四章"
+    },
+    {
+      "language": "英语",
+      "text": "There is nothing either good or bad but thinking makes it so.",
+      "work": "莎士比亚《哈姆雷特》第二幕第二场",
+      "translation": "事物的好坏，常因人怎样想而定。",
+      "explanation": "哈姆雷特视丹麦为牢笼，朋友的感受却不同。这句讲的是看待处境的角度。",
+      "source": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/2/2/"
+    },
+    {
+      "language": "法语",
+      "text": "Tel est pris qui croyait prendre.",
+      "work": "拉封丹《老鼠与牡蛎》",
+      "translation": "自以为要捉住别人的，自己反被捉住了。",
+      "explanation": "老鼠兴冲冲要吃牡蛎，反倒被合上的壳夹住。",
+      "source": "https://www.texteslibres.fr/pdf/oeuvre/39#page=14"
+    },
+    {
+      "language": "德语",
+      "text": "Der Starke ist am mächtigsten allein.",
+      "work": "席勒《威廉·退尔》第一幕第三场",
+      "translation": "强者独处时最有力量。",
+      "explanation": "这是退尔对独立行事的看法，同伴随后用团结的力量反问他。",
+      "source": "https://de.wikisource.org/wiki/Wilhelm_Tell/Erster_Aufzug"
+    },
+    {
+      "language": "中文",
+      "text": "知之为知之，不知为不知，是知也。",
+      "work": "《论语·为政》",
+      "translation": "知道就说知道，不知道就承认不知道，这才是明智。",
+      "explanation": "说清楚自己还卡在哪儿，才容易找到下一条线索。",
+      "source": "https://zh.wikisource.org/wiki/論語/爲政第二"
+    },
+    {
+      "language": "英语",
+      "text": "Simplify, simplify.",
+      "work": "梭罗《瓦尔登湖》〈我生活的地方及为何生活〉",
+      "translation": "简化，再简化。",
+      "explanation": "这句跟在减少琐事的建议后面，邀请人清理不重要的事。",
+      "source": "https://www.gutenberg.org/files/205/205-h/205-h.htm"
+    },
+    {
+      "language": "中文",
+      "text": "知之者不如好之者，好之者不如乐之者。",
+      "work": "《论语·雍也》",
+      "translation": "懂得的人赶不上喜爱的人，喜爱的人又赶不上乐在其中的人。",
+      "explanation": "尝试找到一个自己真想弄懂的问题，学习会更有劲。",
+      "source": "https://zh.wikisource.org/wiki/論語/雍也第六"
+    },
+    {
+      "language": "英语",
+      "text": "The course of true love never did run smooth.",
+      "work": "莎士比亚《仲夏夜之梦》第一幕第一场",
+      "translation": "真爱的道路从来不平坦。",
+      "explanation": "莱桑德在恋情受阻时安慰赫米娅，他们接着商量怎么应对。",
+      "source": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/1/1/"
+    },
+    {
+      "language": "中文",
+      "text": "锲而不舍，金石可镂。",
+      "work": "荀子《劝学》",
+      "translation": "坚持刻下去，金属和石头也能刻出纹样。",
+      "explanation": "荀子用雕刻比学习，强调一段时间里持续用力。",
+      "source": "https://zh.wikisource.org/wiki/荀子/勸學篇"
+    },
+    {
+      "language": "英语",
+      "text": "A foolish consistency is the hobgoblin of little minds.",
+      "work": "爱默生《自立》",
+      "translation": "愚蠢地求一致，会把人的思想困住。",
+      "explanation": "有了新认识之后，也可以修正曾经公开说过的话。",
+      "source": "https://www.gutenberg.org/files/16643/16643-h/16643-h.htm"
+    },
+    {
+      "language": "中文",
+      "text": "三军可夺帅也，匹夫不可夺志也。",
+      "work": "《论语·子罕》",
+      "translation": "军队的主帅可以被夺走，普通人的志向却难被强夺。",
+      "explanation": "再平凡的人，也能守住自己认定的目标。",
+      "source": "https://zh.wikisource.org/wiki/論語/子罕第九"
+    },
+    {
+      "language": "英语",
+      "text": "Well done is better than well said.",
+      "work": "本杰明·富兰克林《穷理查年鉴》选录",
+      "translation": "做得好胜过说得好。",
+      "explanation": "与其把计划说得很漂亮，可以先交付一个能用的小结果。",
+      "source": "https://www.gutenberg.org/files/36151/36151-h/36151-h.htm"
+    },
+    {
+      "language": "中文",
+      "text": "不患人之不己知，患其不能也。",
+      "work": "《论语·宪问》",
+      "translation": "不担心别人不了解自己，担心的是自己本事还没练到家。",
+      "explanation": "把等评价的时间用来补上一个薄弱环节。",
+      "source": "https://zh.wikisource.org/wiki/論語/憲問第十四"
+    },
+    {
+      "language": "英语",
+      "text": "Some are born great, some achieve greatness, and some have greatness thrust upon ’em.",
+      "work": "莎士比亚《第十二夜》第二幕第五场",
+      "translation": "有人生来显赫，有人做出成就，也有人被推到显赫的位置。",
+      "explanation": "马伏里奥把恶作剧信里的夸奖当真，观众知道有个陷阱在等他。",
+      "source": "https://www.folger.edu/explore/shakespeares-works/twelfth-night/read/2/5/"
+    }
+  ],
+  "jokes": [
+    "老师问我「你这小狐狸有什么用？」\n我说「老师，您上周也问过。」",
+    "我给光崽加了记忆功能。\n答辩前我叮嘱它「紧张就说昨天练过的那句。」\n它点点头。「老师，能再给我们一天吗？」",
+    "我让光崽看家。\n回来的时候，家还在。它说一眼都没敢眨。",
+    "答辩老师说「可以演示一下异常情况吗？」\n组长把鼠标递给了他。",
+    "我在图书馆听见有人打呼，推了推旁边的同学。\n他说「没事，你刚才也打，我没叫你。」",
+    "我把闹钟设成了自己的声音。\n今天早上，床上的我和手机里的我商量好了，再睡五分钟。",
+    "光崽第一次照镜子，悄悄往左挪了一步。\n「我就知道，它也想从这边出去。」",
+    "室友说他背单词从不半途而废。\n我一翻他的词书，abandon 旁边写着「已复习 86 次」。",
+    "我问守门员「扑点球之前，你怎么看出对方要踢哪边？」\n他说「看慢动作回放」。",
+    "组长问「谁愿意讲最熟的部分？」\n四个人同时翻到了致谢。",
+    "我让光崽把桌上最没用的东西藏起来。\n它默默关掉了自己的使用说明。",
+    "打印店老板问「单面还是双面？」\n我说「老师要求十页以上。」\n他点点头，「懂了，字号调大。」",
+    "我把零食放在够不着的地方，逼自己站起来运动。\n现在我会用两把尺子当筷子了。",
+    "光崽说自己会隐身。\n我让它演示。它说「你先把屏幕亮度调到零。」",
+    "我问学长「实验报告里的误差分析怎么写？」\n他想了想，「先把你刚才那句『差不多就行』写进去。」",
+    "摄影师说「你放松点，就当我不存在。」\n于是我转头问同学「这人到底会不会拍？」",
+    "我跟光崽玩捉迷藏，它每次都躲在桌子底下。\n「你就不能换个地方？」\n「那你还能这么快找到我吗？」",
+    "室友还伞的时候说「你这把伞漏雨。」\n我说「我借给你的时候还是把遮阳伞。」",
+    "老师说「有问题随时来找我。」\n我问「周六可以吗？」\n老师说「很好，还有别的问题吗？」",
+    "面试官问「你说你临场应变能力强，有例子吗？」\n我说「有。其实我今天来是给室友送简历的。」",
+    "光崽让我给它拍张证件照。\n拍了十几张，它都不满意。\n「尾巴也得拍进去，那是我最像我的地方。」",
+    "宿舍群里有人发「谁的衣服在洗衣机里？洗完了。」\n群里瞬间出现三条「帮我晾一下」。",
+    "我说「今天一定把这本书看完。」\n光崽翻到最后一页，伸出爪子按住了「完」字。",
+    "组长说「把最终版发我，别发错。」\n我把文件夹截了个图发给他，「你指的是哪个月的最终版？」",
+    "我问食堂阿姨「今天这个菜叫什么？」\n她看了半天，转头喊「小王，你刚才炒的叫什么？」",
+    "我对光崽说「我数到三你就跳。」\n「一、二……」\n它跳了。「昨天你也说数到三，数完就关机了。」",
+    "室友问「你怎么做到每天早上六点都在群里发早安？」\n我说「发完就睡啊。」",
+    "我让光崽给我写一句有分量的评语。\n它在纸上踩了四个爪印，说「我整只都压上去了。」",
+    "自习室门上写着「请把手机调成静音」。\n我照做了。十分钟后，电脑替手机接了个视频电话。",
+    "演示结束，老师问「它离开电脑还能工作吗？」\n光崽看着我说「要不先问问他？」"
+  ],
+  "riddles": [
+    [
+      "有个汉字，给它添一个「口」，它反而不出声了。原来是什么字？",
+      [
+        "木",
+        "亚",
+        "门"
+      ],
+      1,
+      "「亚」左边加「口」就是「哑」。"
+    ],
+    [
+      "17 只狐狸单打淘汰，输一场就出局。决出冠军，一共打几场？",
+      [
+        "16 场",
+        "17 场",
+        "18 场"
+      ],
+      0,
+      "一场淘汰一只。留下一个冠军，就得淘汰 16 只。"
+    ],
+    [
+      "一笔都不添，怎样让纸上的「千」变成「十」？",
+      [
+        "把纸倒过来",
+        "左右对折",
+        "遮住最上面一撇"
+      ],
+      2,
+      "只说不能添笔，没说不能拿爪子挡住一笔。"
+    ],
+    [
+      "哪一个数，横着一躺就大得没边了？",
+      [
+        "0",
+        "3",
+        "8"
+      ],
+      2,
+      "8 横过来像 ∞。我只是让它躺一会儿，它就变成了无穷大。"
+    ],
+    [
+      "我有哥哥，也有弟弟。哥哥说他只有一个弟弟。我们三人是什么关系？",
+      [
+        "我是妹妹也是姐姐",
+        "我是二弟",
+        "我是大姐"
+      ],
+      0,
+      "哥哥唯一的弟弟就是我弟弟。所以我是中间的女孩。"
+    ],
+    [
+      "光崽从一楼走到三楼用 20 秒。每层楼梯一样多，匀速走到六楼共用多久？",
+      [
+        "40 秒",
+        "50 秒",
+        "60 秒"
+      ],
+      1,
+      "从一楼到三楼走了两段。到六楼要走五段，每段 10 秒。"
+    ],
+    [
+      "光崽面朝北，没转身，往前走了三步却向南移动了。它踩在什么上面？",
+      [
+        "往南走得更快的传送带",
+        "向北开的车",
+        "静止的地面"
+      ],
+      0,
+      "它相对传送带向北走，传送带却把它往南送得更远。"
+    ],
+    [
+      "桌上两杯同样多的水和茶。舀一勺水到茶里，搅匀再舀等量回来。哪边混入的异物更多？",
+      [
+        "茶里的水",
+        "水里的茶",
+        "一样多"
+      ],
+      2,
+      "两杯液面都回到原位。水杯少掉多少水，就正好由多少茶补上。"
+    ],
+    [
+      "小白狐把一个正方形纸片的一角直直剪掉，切口两端在相邻边的中间。剩下几个角？",
+      [
+        "3 个",
+        "5 个",
+        "4 个"
+      ],
+      1,
+      "剪掉一个旧角，切口两端却长出两个新角。"
+    ],
+    [
+      "我举起左爪照镜子。如果镜子里的狐狸是正面对着我的同伴，它举的是哪只爪？",
+      [
+        "两只",
+        "左爪",
+        "右爪"
+      ],
+      2,
+      "你和同伴面对面。你左边那只爪，在对方自己看来是右爪。"
+    ],
+    [
+      "我把一张照片撕成两半，两张上面却都有完整的我。拍照时我旁边有什么？",
+      [
+        "一面镜子",
+        "一块黑布",
+        "一只相机包"
+      ],
+      0,
+      "从我和镜像之间撕开。半张留着我，另半张留着镜子里的我。"
+    ],
+    [
+      "有两位爸爸和两个儿子去钓鱼。每人钓一条，共三条。谁有两重身份？",
+      [
+        "爷爷",
+        "爸爸",
+        "孙子"
+      ],
+      1,
+      "中间那位既是爷爷的儿子，也是孙子的爸爸。"
+    ],
+    [
+      "电子钟从 09:59 跳到 10:00，四个数字里有几位变了？",
+      [
+        "2 位",
+        "3 位",
+        "4 位"
+      ],
+      2,
+      "最左边的 0 也算。四位分别发生了 0→1、9→0、5→0、9→0。"
+    ],
+    [
+      "我把「昨天」和「明天」两个词说反了。我说「明天的后天」，实际是哪天？",
+      [
+        "昨天",
+        "明天",
+        "今天"
+      ],
+      1,
+      "我嘴里的「明天」是昨天。昨天再往后推两天，就是明天。"
+    ],
+    [
+      "有一本书，第一页写 1，最后一页写 100。撕掉第 9 页所在的纸，紧跟第 8 页的是哪一页？",
+      [
+        "第 11 页",
+        "第 10 页",
+        "第 12 页"
+      ],
+      0,
+      "普通书的奇数页在正面。撕下 9，背面的 10 也跟着走了。"
+    ],
+    [
+      "小白狐坐在车里，车轮一直转，它和路边同一棵树的距离却始终不变。怎么开的？",
+      [
+        "直线倒车",
+        "匀速直行",
+        "绕树画圆"
+      ],
+      2,
+      "把树当圆心，狐狸沿圆周走，离树就一直是一个半径。"
+    ],
+    [
+      "光崽站在镜子前两米处，向镜子走半米。它和镜子里的自己相距多远？",
+      [
+        "1.5 米",
+        "3 米",
+        "3.5 米"
+      ],
+      1,
+      "镜外还剩 1.5 米，镜内也有 1.5 米。"
+    ],
+    [
+      "小白狐把招牌从右往左贴反了，店主却一个字也不用改。原文是哪句？",
+      [
+        "上海自来水来自海上",
+        "山西运煤车",
+        "西湖龙井茶"
+      ],
+      0,
+      "从两头往中间读，水字两边的字恰好对称。"
+    ],
+    [
+      "光崽给一根长绳打了四个结，在每两个相邻结之间各剪一刀。绳子变成几段？",
+      [
+        "3 段",
+        "5 段",
+        "4 段"
+      ],
+      2,
+      "四个结之间只有三个空隙。剪三刀，得到四段。"
+    ],
+    [
+      "小白狐把一张纸对折两次，四层完全重叠。在远离折痕的地方打一个圆孔，展开有几个孔？",
+      [
+        "4 个",
+        "2 个",
+        "8 个"
+      ],
+      0,
+      "打孔器只响了一声，四层纸却都挨了一下。"
+    ],
+    [
+      "光崽在终点前超过了最后一名，没人退赛。哪种赛道能让这事发生？",
+      [
+        "直道百米",
+        "环形多圈赛",
+        "单程泳道"
+      ],
+      1,
+      "它领先整整一圈，又从后面追上了最后一名。"
+    ],
+    [
+      "桌上有两个玻璃杯，一个倒扣，一个正放。每次必须把两只杯子同时翻转。能让它们同时正放吗？",
+      [
+        "翻一次就行",
+        "翻两次就行",
+        "永远不行"
+      ],
+      2,
+      "不管翻多少次，它们只会交换谁朝上，始终一正一反。"
+    ],
+    [
+      "把「日」字变瘦一点，再在里面添一横，就能看见什么？",
+      [
+        "眼睛",
+        "嘴巴",
+        "耳朵"
+      ],
+      0,
+      "「日」里再添一横就成了「目」。"
+    ],
+    [
+      "光崽把「明天」写在纸上。过了两天，那张纸上写的是哪天？",
+      [
+        "昨天",
+        "明天",
+        "今天"
+      ],
+      1,
+      "问的是纸上写的字。日历翻了两页，纸上的「明天」可没变。"
+    ],
+    [
+      "有一种东西，你把它说出来的那一刻，房间里就不再有它了。是什么？",
+      [
+        "回声",
+        "秘密",
+        "安静"
+      ],
+      2,
+      "只要出声，安静就被打破。秘密说给自己听，还能是秘密。"
+    ],
+    [
+      "光崽有一篮苹果，分给三个人，每人一个，最后篮里还有一个。最少要几个苹果？",
+      [
+        "3 个",
+        "4 个",
+        "5 个"
+      ],
+      0,
+      "最后一个人连篮子一起拿走，第三个苹果还在篮子里。"
+    ],
+    [
+      "一张写着「背面这句话是真的」的卡片，背面只有一句话。写什么会让两句话无法同时判定真假？",
+      [
+        "正面是真的",
+        "正面是假的",
+        "今天下雨了"
+      ],
+      1,
+      "正面说反面真，反面说正面假。无论从哪边假设，都会绕回矛盾。"
+    ],
+    [
+      "钟面上，时针和分针刚好都指着 12。过半小时，它们的夹角是多少？",
+      [
+        "180°",
+        "150°",
+        "165°"
+      ],
+      2,
+      "分针走了 180°，时针也悄悄走了 15°。"
+    ],
+    [
+      "光崽问「有个英文单词，往后添两个字母就变得更短了。」哪个？",
+      [
+        "short",
+        "small",
+        "long"
+      ],
+      0,
+      "short 后面加 er，成了 shorter，意思正是「更短」。"
+    ],
+    [
+      "桌上正反交替排着六枚硬币。光崽同时翻转全部硬币，再把整排顺序倒过来。结果怎样？",
+      [
+        "全变反面",
+        "和最初一样",
+        "每枚都相反"
+      ],
+      1,
+      "偶数个正反交替，倒序恰好相当于整体翻面。两次变化抵消了。"
+    ]
+  ],
+  "facts": {
+    "name": "称呼",
+    "like": "偏好",
+    "habit": "习惯",
+    "plan": "计划",
+    "note": "便签"
+  },
+  "eventLabels": {
+    "trip": "七站来信",
+    "echo_win": "萤火回声",
+    "archive": "收起记忆",
+    "pat": "摸摸头",
+    "feed": "投喂",
+    "play": "开始玩耍",
+    "play_done": "完成玩耍",
+    "sleep": "睡觉",
+    "wake": "醒来",
+    "focus_start": "开始自习",
+    "focus_done": "完成自习",
+    "focus_stop": "结束计时",
+    "chat": "对话",
+    "gesture": "挥手",
+    "level": "成长",
+    "unlock": "解锁",
+    "joke": "听笑话",
+    "riddle": "脑筋急转弯",
+    "quote": "读金句",
+    "bond_level": "关系进展",
+    "variety": "陪伴奖励"
+  },
+  "dailyGoals": [
+    [
+      "pat",
+      "摸头",
+      2
+    ],
+    [
+      "feed",
+      "投喂",
+      1
+    ],
+    [
+      "chat",
+      "聊天",
+      2
+    ],
+    [
+      "focus_done",
+      "自习分钟",
+      25
+    ]
+  ]
+}

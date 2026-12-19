@@ -1,0 +1,43 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({channel:'msedge'});
+ try{
+  const p=await b.newPage({viewport:{width:1366,height:768}});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  p.setDefaultTimeout(9000);
+  await p.goto(process.argv[2]);
+  await p.waitForSelector('#needs strong');
+  const [v]=await Promise.all([p.waitForEvent('popup'),p.click('#projection')]);
+  await v.waitForSelector('#actor canvas');
+  const shot=async(name)=>{if(process.env.TT)await p.screenshot({path:process.env.TT+'/'+name+'.jpg',quality:90})};
+  await p.waitForTimeout(500);await shot('desk');
+  await p.click('#ai-toggle');await p.waitForSelector('#ai-kind:enabled');
+  await shot('ai');
+  assert.equal(await v.locator('[id^=ai-]').count(),0);
+  assert.equal(await p.inputValue('#profile-mode'),'demo');
+  await p.selectOption('#ai-kind','custom');
+  await p.fill('#ai-endpoint',process.argv[3]);
+  await p.fill('#ai-model','test-model');
+  await p.fill('#ai-key','test-only');
+  await p.click('#ai-enable');
+  await p.waitForSelector('#ai-dialog',{state:'hidden'});
+  assert.equal(await p.inputValue('#ai-key'),'');
+  assert.equal(await p.inputValue('#profile-mode'),'life');
+  assert.equal(await p.getAttribute('#ai-toggle','aria-pressed'),'true');
+  await p.fill('#say','最近迷上了水彩画');await p.click('#send');await p.waitForSelector('#send:enabled');
+  assert.match(await p.innerText('#chat-reply'),/模拟/);
+  assert.equal(await p.evaluate(()=>JSON.stringify(localStorage).includes('test-only')),false);
+  await p.click('#ai-toggle');await p.click('#ai-disable');
+  assert.equal(await p.getAttribute('#ai-toggle','aria-pressed'),'false');
+  await p.selectOption('#profile-mode','demo');await p.click('#ai-toggle');
+  await p.waitForSelector('#ai-kind:enabled');await p.selectOption('#ai-kind','custom');
+  await p.fill('#ai-endpoint',process.argv[3]);await p.fill('#ai-key','test-only');
+  await p.fill('#ai-model','test-model');await p.click('#ai-enable');
+  await p.waitForFunction(()=>document.querySelector('#ai-result').textContent.includes('未收到'));
+  assert.equal(await p.inputValue('#profile-mode'),'demo');
+  await p.keyboard.press('Escape');assert.equal(await p.inputValue('#ai-key'),'');
+  assert.deepEqual(errors,[]);
+  console.log('PASS on-page API setup, isolation, test failure, chat and clearing');
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
